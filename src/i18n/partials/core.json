@@ -1,0 +1,560 @@
+{
+  "app.tagline": {
+    "es": "Finanzas locales",
+    "en": "Local finance",
+    "pt": "Finanças locais",
+    "fr": "Finances locales"
+  },
+  "app.loading": {
+    "es": "Preparando tu espacio financiero…",
+    "en": "Preparing your financial space…",
+    "pt": "Preparando seu espaço financeiro…",
+    "fr": "Préparation de votre espace financier…"
+  },
+  "app.localOnly": {
+    "es": "Tus datos nunca salen de este dispositivo.",
+    "en": "Your data never leaves this device.",
+    "pt": "Seus dados nunca saem deste dispositivo.",
+    "fr": "Vos données ne quittent jamais cet appareil."
+  },
+  "nav.dashboard": {
+    "es": "Panel",
+    "en": "Dashboard",
+    "pt": "Painel",
+    "fr": "Tableau de bord"
+  },
+  "nav.transactions": {
+    "es": "Movimientos",
+    "en": "Transactions",
+    "pt": "Transações",
+    "fr": "Opérations"
+  },
+  "nav.accounts": {
+    "es": "Cuentas",
+    "en": "Accounts",
+    "pt": "Contas",
+    "fr": "Comptes"
+  },
+  "nav.budgets": {
+    "es": "Presupuestos",
+    "en": "Budgets",
+    "pt": "Orçamentos",
+    "fr": "Budgets"
+  },
+  "nav.recurring": {
+    "es": "Recurrentes",
+    "en": "Recurring",
+    "pt": "Recorrentes",
+    "fr": "Récurrents"
+  },
+  "nav.goals": {
+    "es": "Metas",
+    "en": "Goals",
+    "pt": "Metas",
+    "fr": "Objectifs"
+  },
+  "nav.debts": {
+    "es": "Deudas",
+    "en": "Debts",
+    "pt": "Dívidas",
+    "fr": "Dettes"
+  },
+  "nav.reports": {
+    "es": "Informes",
+    "en": "Reports",
+    "pt": "Relatórios",
+    "fr": "Rapports"
+  },
+  "nav.settings": {
+    "es": "Ajustes",
+    "en": "Settings",
+    "pt": "Configurações",
+    "fr": "Paramètres"
+  },
+  "common.save": {
+    "es": "Guardar",
+    "en": "Save",
+    "pt": "Salvar",
+    "fr": "Enregistrer"
+  },
+  "common.cancel": {
+    "es": "Cancelar",
+    "en": "Cancel",
+    "pt": "Cancelar",
+    "fr": "Annuler"
+  },
+  "common.delete": {
+    "es": "Eliminar",
+    "en": "Delete",
+    "pt": "Excluir",
+    "fr": "Supprimer"
+  },
+  "common.remove": {
+    "es": "Quitar",
+    "en": "Remove",
+    "pt": "Remover",
+    "fr": "Retirer"
+  },
+  "common.edit": {
+    "es": "Editar",
+    "en": "Edit",
+    "pt": "Editar",
+    "fr": "Modifier"
+  },
+  "common.add": {
+    "es": "Añadir",
+    "en": "Add",
+    "pt": "Adicionar",
+    "fr": "Ajouter"
+  },
+  "common.create": {
+    "es": "Crear",
+    "en": "Create",
+    "pt": "Criar",
+    "fr": "Créer"
+  },
+  "common.new": {
+    "es": "Nuevo",
+    "en": "New",
+    "pt": "Novo",
+    "fr": "Nouveau"
+  },
+  "common.close": {
+    "es": "Cerrar",
+    "en": "Close",
+    "pt": "Fechar",
+    "fr": "Fermer"
+  },
+  "common.back": {
+    "es": "Atrás",
+    "en": "Back",
+    "pt": "Voltar",
+    "fr": "Retour"
+  },
+  "common.next": {
+    "es": "Siguiente",
+    "en": "Next",
+    "pt": "Próximo",
+    "fr": "Suivant"
+  },
+  "common.previous": {
+    "es": "Anterior",
+    "en": "Previous",
+    "pt": "Anterior",
+    "fr": "Précédent"
+  },
+  "common.continue": {
+    "es": "Continuar",
+    "en": "Continue",
+    "pt": "Continuar",
+    "fr": "Continuer"
+  },
+  "common.confirm": {
+    "es": "Confirmar",
+    "en": "Confirm",
+    "pt": "Confirmar",
+    "fr": "Confirmer"
+  },
+  "common.search": {
+    "es": "Buscar",
+    "en": "Search",
+    "pt": "Buscar",
+    "fr": "Rechercher"
+  },
+  "common.all": {
+    "es": "Todos",
+    "en": "All",
+    "pt": "Todos",
+    "fr": "Tous"
+  },
+  "common.none": {
+    "es": "Ninguno",
+    "en": "None",
+    "pt": "Nenhum",
+    "fr": "Aucun"
+  },
+  "common.yes": {
+    "es": "Sí",
+    "en": "Yes",
+    "pt": "Sim",
+    "fr": "Oui"
+  },
+  "common.no": {
+    "es": "No",
+    "en": "No",
+    "pt": "Não",
+    "fr": "Non"
+  },
+  "common.loading": {
+    "es": "Cargando…",
+    "en": "Loading…",
+    "pt": "Carregando…",
+    "fr": "Chargement…"
+  },
+  "common.today": {
+    "es": "Hoy",
+    "en": "Today",
+    "pt": "Hoje",
+    "fr": "Aujourd'hui"
+  },
+  "common.total": {
+    "es": "Total",
+    "en": "Total",
+    "pt": "Total",
+    "fr": "Total"
+  },
+  "common.actions": {
+    "es": "Acciones",
+    "en": "Actions",
+    "pt": "Ações",
+    "fr": "Actions"
+  },
+  "common.name": {
+    "es": "Nombre",
+    "en": "Name",
+    "pt": "Nome",
+    "fr": "Nom"
+  },
+  "common.color": {
+    "es": "Color",
+    "en": "Color",
+    "pt": "Cor",
+    "fr": "Couleur"
+  },
+  "common.icon": {
+    "es": "Icono",
+    "en": "Icon",
+    "pt": "Ícone",
+    "fr": "Icône"
+  },
+  "common.date": {
+    "es": "Fecha",
+    "en": "Date",
+    "pt": "Data",
+    "fr": "Date"
+  },
+  "common.amount": {
+    "es": "Importe",
+    "en": "Amount",
+    "pt": "Valor",
+    "fr": "Montant"
+  },
+  "common.notes": {
+    "es": "Notas",
+    "en": "Notes",
+    "pt": "Observações",
+    "fr": "Notes"
+  },
+  "common.description": {
+    "es": "Descripción",
+    "en": "Description",
+    "pt": "Descrição",
+    "fr": "Description"
+  },
+  "common.optional": {
+    "es": "opcional",
+    "en": "optional",
+    "pt": "opcional",
+    "fr": "facultatif"
+  },
+  "common.required": {
+    "es": "obligatorio",
+    "en": "required",
+    "pt": "obrigatório",
+    "fr": "obligatoire"
+  },
+  "common.account": {
+    "es": "Cuenta",
+    "en": "Account",
+    "pt": "Conta",
+    "fr": "Compte"
+  },
+  "common.accounts": {
+    "es": "Cuentas",
+    "en": "Accounts",
+    "pt": "Contas",
+    "fr": "Comptes"
+  },
+  "common.currency": {
+    "es": "Moneda",
+    "en": "Currency",
+    "pt": "Moeda",
+    "fr": "Devise"
+  },
+  "common.type": {
+    "es": "Tipo",
+    "en": "Type",
+    "pt": "Tipo",
+    "fr": "Type"
+  },
+  "common.category": {
+    "es": "Categoría",
+    "en": "Category",
+    "pt": "Categoria",
+    "fr": "Catégorie"
+  },
+  "common.categories": {
+    "es": "Categorías",
+    "en": "Categories",
+    "pt": "Categorias",
+    "fr": "Catégories"
+  },
+  "common.tags": {
+    "es": "Etiquetas",
+    "en": "Tags",
+    "pt": "Etiquetas",
+    "fr": "Étiquettes"
+  },
+  "common.balance": {
+    "es": "Saldo",
+    "en": "Balance",
+    "pt": "Saldo",
+    "fr": "Solde"
+  },
+  "common.income": {
+    "es": "Ingresos",
+    "en": "Income",
+    "pt": "Receitas",
+    "fr": "Revenus"
+  },
+  "common.expense": {
+    "es": "Gastos",
+    "en": "Expenses",
+    "pt": "Despesas",
+    "fr": "Dépenses"
+  },
+  "common.transfer": {
+    "es": "Transferencia",
+    "en": "Transfer",
+    "pt": "Transferência",
+    "fr": "Virement"
+  },
+  "common.theme": {
+    "es": "Tema",
+    "en": "Theme",
+    "pt": "Tema",
+    "fr": "Thème"
+  },
+  "common.language": {
+    "es": "Idioma",
+    "en": "Language",
+    "pt": "Idioma",
+    "fr": "Langue"
+  },
+  "common.light": {
+    "es": "Claro",
+    "en": "Light",
+    "pt": "Claro",
+    "fr": "Clair"
+  },
+  "common.dark": {
+    "es": "Oscuro",
+    "en": "Dark",
+    "pt": "Escuro",
+    "fr": "Sombre"
+  },
+  "common.system": {
+    "es": "Sistema",
+    "en": "System",
+    "pt": "Sistema",
+    "fr": "Système"
+  },
+  "common.auto": {
+    "es": "Automático",
+    "en": "Automatic",
+    "pt": "Automático",
+    "fr": "Automatique"
+  },
+  "common.custom": {
+    "es": "Personalizado",
+    "en": "Custom",
+    "pt": "Personalizado",
+    "fr": "Personnalisé"
+  },
+  "common.default": {
+    "es": "Predeterminado",
+    "en": "Default",
+    "pt": "Padrão",
+    "fr": "Par défaut"
+  },
+  "common.download": {
+    "es": "Descargar",
+    "en": "Download",
+    "pt": "Baixar",
+    "fr": "Télécharger"
+  },
+  "common.upload": {
+    "es": "Subir",
+    "en": "Upload",
+    "pt": "Enviar",
+    "fr": "Téléverser"
+  },
+  "common.import": {
+    "es": "Importar",
+    "en": "Import",
+    "pt": "Importar",
+    "fr": "Importer"
+  },
+  "common.export": {
+    "es": "Exportar",
+    "en": "Export",
+    "pt": "Exportar",
+    "fr": "Exporter"
+  },
+  "common.reset": {
+    "es": "Restablecer",
+    "en": "Reset",
+    "pt": "Redefinir",
+    "fr": "Réinitialiser"
+  },
+  "common.enabled": {
+    "es": "Activado",
+    "en": "Enabled",
+    "pt": "Ativado",
+    "fr": "Activé"
+  },
+  "common.disabled": {
+    "es": "Desactivado",
+    "en": "Disabled",
+    "pt": "Desativado",
+    "fr": "Désactivé"
+  },
+  "common.week": {
+    "es": "Semana",
+    "en": "Week",
+    "pt": "Semana",
+    "fr": "Semaine"
+  },
+  "common.month": {
+    "es": "Mes",
+    "en": "Month",
+    "pt": "Mês",
+    "fr": "Mois"
+  },
+  "common.year": {
+    "es": "Año",
+    "en": "Year",
+    "pt": "Ano",
+    "fr": "Année"
+  },
+  "common.day": {
+    "es": "Día",
+    "en": "Day",
+    "pt": "Dia",
+    "fr": "Jour"
+  },
+  "common.of": {
+    "es": "de",
+    "en": "of",
+    "pt": "de",
+    "fr": "sur"
+  },
+  "common.and": {
+    "es": "y",
+    "en": "and",
+    "pt": "e",
+    "fr": "et"
+  },
+  "common.viewAll": {
+    "es": "Ver todo",
+    "en": "View all",
+    "pt": "Ver tudo",
+    "fr": "Tout voir"
+  },
+  "common.showMore": {
+    "es": "Mostrar más",
+    "en": "Show more",
+    "pt": "Mostrar mais",
+    "fr": "Afficher plus"
+  },
+  "common.showLess": {
+    "es": "Mostrar menos",
+    "en": "Show less",
+    "pt": "Mostrar menos",
+    "fr": "Afficher moins"
+  },
+  "common.noneFound": {
+    "es": "Sin resultados",
+    "en": "No results",
+    "pt": "Sem resultados",
+    "fr": "Aucun résultat"
+  },
+  "common.unknown": {
+    "es": "Desconocido",
+    "en": "Unknown",
+    "pt": "Desconhecido",
+    "fr": "Inconnu"
+  },
+  "common.select": {
+    "es": "Seleccionar",
+    "en": "Select",
+    "pt": "Selecionar",
+    "fr": "Sélectionner"
+  },
+  "common.copy": {
+    "es": "Copiar",
+    "en": "Copy",
+    "pt": "Copiar",
+    "fr": "Copier"
+  },
+  "common.apply": {
+    "es": "Aplicar",
+    "en": "Apply",
+    "pt": "Aplicar",
+    "fr": "Appliquer"
+  },
+  "common.done": {
+    "es": "Hecho",
+    "en": "Done",
+    "pt": "Concluído",
+    "fr": "Terminé"
+  },
+  "common.never": {
+    "es": "Nunca",
+    "en": "Never",
+    "pt": "Nunca",
+    "fr": "Jamais"
+  },
+  "common.always": {
+    "es": "Siempre",
+    "en": "Always",
+    "pt": "Sempre",
+    "fr": "Toujours"
+  },
+  "general.languageHint": {
+    "es": "Cambia el idioma de toda la interfaz. Los importes y las fechas usarán el formato regional que elijas.",
+    "en": "Changes the language of the whole interface. Amounts and dates use the regional format you choose.",
+    "pt": "Muda o idioma de toda a interface. Valores e datas usam o formato regional escolhido.",
+    "fr": "Change la langue de toute l'interface. Les montants et les dates utilisent le format régional choisi."
+  },
+  "general.languageUpdated": {
+    "es": "Idioma actualizado",
+    "en": "Language updated",
+    "pt": "Idioma atualizado",
+    "fr": "Langue mise à jour"
+  },
+  "general.languageUpdatedDetail": {
+    "es": "La interfaz ahora está en {language}.",
+    "en": "The interface is now in {language}.",
+    "pt": "A interface agora está em {language}.",
+    "fr": "L'interface est maintenant en {language}."
+  },
+  "general.regionalFormat": {
+    "es": "Formato regional",
+    "en": "Regional format",
+    "pt": "Formato regional",
+    "fr": "Format régional"
+  },
+  "general.regionalFormatHint": {
+    "es": "Afecta a cómo se escriben los números, la moneda y las fechas.",
+    "en": "Affects how numbers, currency and dates are written.",
+    "pt": "Afeta como números, moeda e datas são escritos.",
+    "fr": "Détermine l'écriture des nombres, des montants et des dates."
+  },
+  "onboarding.defaultAccountName": {
+    "es": "Cuenta principal",
+    "en": "Main account",
+    "pt": "Conta principal",
+    "fr": "Compte principal"
+  }
+}

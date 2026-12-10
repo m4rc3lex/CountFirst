@@ -15,7 +15,8 @@ import { useAppStore } from '../store/useAppStore';
 import { newId } from '../lib/id';
 import { parseAmount, toAmountInput, formatMoney, convertAmount } from '../lib/money';
 import { accountBalance, accountBalanceAtDate, netWorth } from '../lib/finance';
-import { CURRENCIES } from '../lib/currencies';
+import { CURRENCIES, currencyName } from '../lib/currencies';
+import { tActive } from '../i18n';
 import { isoDate, todayISO } from '../lib/dates';
 import { AppIcon } from '../lib/icons';
 import {
@@ -38,7 +39,8 @@ import { TransferForm } from '../features/transactions/TransferForm';
 import { toast } from '../store/useToast';
 
 function accountTypeLabel(type: AccountType): string {
-  return ACCOUNT_TYPES.find((t) => t.value === type)?.label ?? 'Cuenta';
+  const option = ACCOUNT_TYPES.find((item) => item.value === type);
+  return option ? tActive(option.labelKey) : tActive('accountType.other');
 }
 
 export function AccountForm({
@@ -175,9 +177,9 @@ export function AccountForm({
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Tipo">
             <Select value={type} onChange={(e) => setType(e.target.value as AccountType)}>
-              {ACCOUNT_TYPES.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
+              {ACCOUNT_TYPES.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {tActive(option.labelKey)}
                 </option>
               ))}
             </Select>
@@ -190,7 +192,7 @@ export function AccountForm({
             >
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.code} — {c.name}
+                  {c.code} — {currencyName(c.code)}
                 </option>
               ))}
             </Select>

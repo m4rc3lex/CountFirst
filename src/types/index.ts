@@ -1,3 +1,5 @@
+import type { Language } from '../i18n/config';
+
 export type ID = string;
 
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -14,6 +16,9 @@ export type DebtType = 'debt' | 'receivable';
 
 export interface Settings {
   baseCurrency: string;
+  /** Interface language. */
+  language: Language;
+  /** Regional format used for numbers, money and dates. */
   locale: string;
   theme: ThemeMode;
   weekStartsOn: 0 | 1;
@@ -182,14 +187,14 @@ export const APP_VERSION = 1;
 
 export const ACCOUNT_TYPES: {
   value: AccountType;
-  label: string;
+  labelKey: string;
   icon: string;
-  hint: string;
+  hintKey: string;
 }[] = [
-  { value: 'bank', label: 'Cuenta bancaria', icon: 'landmark', hint: 'Cuenta corriente' },
-  { value: 'savings', label: 'Ahorro', icon: 'piggy-bank', hint: 'Hucha o cuenta de ahorro' },
-  { value: 'credit', label: 'Tarjeta de crédito', icon: 'credit-card', hint: 'Saldo negativo = deuda' },
-  { value: 'cash', label: 'Efectivo', icon: 'banknote', hint: 'Dinero en mano' },
-  { value: 'investment', label: 'Inversión', icon: 'trending-up', hint: 'Fondos, bolsa, cripto…' },
-  { value: 'other', label: 'Otra', icon: 'wallet', hint: 'Cualquier otra cuenta' },
+  { value: 'bank', labelKey: 'accountType.bank', icon: 'landmark', hintKey: 'accountType.bankHint' },
+  { value: 'savings', labelKey: 'accountType.savings', icon: 'piggy-bank', hintKey: 'accountType.savingsHint' },
+  { value: 'credit', labelKey: 'accountType.credit', icon: 'credit-card', hintKey: 'accountType.creditHint' },
+  { value: 'cash', labelKey: 'accountType.cash', icon: 'banknote', hintKey: 'accountType.cashHint' },
+  { value: 'investment', labelKey: 'accountType.investment', icon: 'trending-up', hintKey: 'accountType.investmentHint' },
+  { value: 'other', labelKey: 'accountType.other', icon: 'wallet', hintKey: 'accountType.otherHint' },
 ];

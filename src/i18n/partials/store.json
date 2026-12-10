@@ -1,0 +1,140 @@
+{
+  "store.noKey": {
+    "es": "No hay clave de cifrado disponible.",
+    "en": "No encryption key is available.",
+    "pt": "Não há chave de criptografia disponível.",
+    "fr": "Aucune clé de chiffrement n'est disponible."
+  },
+  "store.saveFailed": {
+    "es": "No se pudieron guardar los datos en este navegador.",
+    "en": "Your data could not be saved in this browser.",
+    "pt": "Não foi possível salvar os dados neste navegador.",
+    "fr": "Impossible d'enregistrer les données dans ce navigateur."
+  },
+  "store.readFailed": {
+    "es": "No se pudo leer la base de datos local. Puedes restablecer la aplicación.",
+    "en": "The local database could not be read. You can reset the app.",
+    "pt": "Não foi possível ler o banco de dados local. Você pode redefinir o aplicativo.",
+    "fr": "La base de données locale n'a pas pu être lue. Vous pouvez réinitialiser l'application."
+  },
+  "store.vaultUnavailable": {
+    "es": "El almacén cifrado no está disponible.",
+    "en": "The encrypted vault is not available.",
+    "pt": "O cofre criptografado não está disponível.",
+    "fr": "Le coffre chiffré n'est pas disponible."
+  },
+  "store.wrongPassword": {
+    "es": "Contraseña incorrecta. Vuelve a intentarlo.",
+    "en": "Incorrect password. Please try again.",
+    "pt": "Senha incorreta. Tente novamente.",
+    "fr": "Mot de passe incorrect. Réessayez."
+  },
+  "store.backupRestored": {
+    "es": "Copia restaurada",
+    "en": "Backup restored",
+    "pt": "Backup restaurado",
+    "fr": "Sauvegarde restaurée"
+  },
+  "store.backupRestoredFile": {
+    "es": "Se han recuperado tus datos desde {name}.",
+    "en": "Your data has been recovered from {name}.",
+    "pt": "Seus dados foram recuperados de {name}.",
+    "fr": "Vos données ont été récupérées depuis {name}."
+  },
+  "store.backupRestoredEncrypted": {
+    "es": "Se han recuperado tus datos desde la copia automática cifrada.",
+    "en": "Your data has been recovered from the encrypted automatic backup.",
+    "pt": "Seus dados foram recuperados do backup automático criptografado.",
+    "fr": "Vos données ont été récupérées depuis la sauvegarde automatique chiffrée."
+  },
+  "store.encryptionOn": {
+    "es": "Cifrado activado",
+    "en": "Encryption enabled",
+    "pt": "Criptografia ativada",
+    "fr": "Chiffrement activé"
+  },
+  "store.encryptionOnDetail": {
+    "es": "A partir de ahora tus datos se guardan cifrados.",
+    "en": "From now on your data is stored encrypted.",
+    "pt": "A partir de agora seus dados são armazenados criptografados.",
+    "fr": "Désormais, vos données sont stockées chiffrées."
+  },
+  "store.encryptionOff": {
+    "es": "Cifrado desactivado",
+    "en": "Encryption disabled",
+    "pt": "Criptografia desativada",
+    "fr": "Chiffrement désactivé"
+  },
+  "store.encryptionOffDetail": {
+    "es": "Los datos se guardan ahora sin cifrar.",
+    "en": "Your data is now stored unencrypted.",
+    "pt": "Agora os dados são armazenados sem criptografia.",
+    "fr": "Vos données sont désormais stockées sans chiffrement."
+  },
+  "store.passwordUpdated": {
+    "es": "Contraseña actualizada",
+    "en": "Password updated",
+    "pt": "Senha atualizada",
+    "fr": "Mot de passe mis à jour"
+  },
+  "store.autoBackupUpdated": {
+    "es": "Copia actualizada",
+    "en": "Backup updated",
+    "pt": "Backup atualizado",
+    "fr": "Sauvegarde mise à jour"
+  },
+  "store.autoBackupUpdatedDetail": {
+    "es": "El archivo de respaldo se ha actualizado.",
+    "en": "The backup file has been updated.",
+    "pt": "O arquivo de backup foi atualizado.",
+    "fr": "Le fichier de sauvegarde a été mis à jour."
+  },
+  "store.autoBackupFailed": {
+    "es": "No se pudo actualizar la copia",
+    "en": "The backup could not be updated",
+    "pt": "Não foi possível atualizar o backup",
+    "fr": "La sauvegarde n'a pas pu être mise à jour"
+  },
+  "store.autoBackupPermission": {
+    "es": "Concede permiso al archivo desde Ajustes → Datos.",
+    "en": "Grant permission to the file from Settings → Data.",
+    "pt": "Conceda permissão ao arquivo em Configurações → Dados.",
+    "fr": "Accordez l'autorisation au fichier depuis Paramètres → Données."
+  },
+  "store.unexpectedError": {
+    "es": "Ha ocurrido un error inesperado.",
+    "en": "An unexpected error occurred.",
+    "pt": "Ocorreu um erro inesperado.",
+    "fr": "Une erreur inattendue s'est produite."
+  },
+  "store.recurringPosted": {
+    "es": "Movimientos recurrentes",
+    "en": "Recurring transactions",
+    "pt": "Transações recorrentes",
+    "fr": "Opérations récurrentes"
+  },
+  "store.recurringPostedDetail": {
+    "es": "Se han registrado {count} movimientos automáticamente.",
+    "en": "{count} transactions were recorded automatically.",
+    "pt": "{count} transações foram registradas automaticamente.",
+    "fr": "{count} opérations ont été enregistrées automatiquement."
+  },
+  "store.weeklyBackup": {
+    "es": "Copia de seguridad semanal",
+    "en": "Weekly backup",
+    "pt": "Backup semanal",
+    "fr": "Sauvegarde hebdomadaire"
+  },
+  "store.weeklyBackupDetail": {
+    "es": "Se ha descargado una copia automática en tu carpeta de descargas.",
+    "en": "An automatic backup has been downloaded to your downloads folder.",
+    "pt": "Um backup automático foi baixado para a sua pasta de downloads.",
+    "fr": "Une sauvegarde automatique a été téléchargée dans votre dossier de téléchargements."
+  },
+  "store.unsupportedBrowser": {
+    "es": "Este navegador no permite escribir archivos automáticamente.",
+    "en": "This browser does not allow automatic file writing.",
+    "pt": "Este navegador não permite gravar arquivos automaticamente.",
+    "fr": "Ce navigateur ne permet pas d'écrire des fichiers automatiquement."
+  }
+}

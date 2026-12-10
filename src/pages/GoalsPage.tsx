@@ -6,7 +6,7 @@ import { useAppStore } from '../store/useAppStore';
 import { newId } from '../lib/id';
 import { parseAmount, toAmountInput, formatMoney, formatPercent, convertAmount } from '../lib/money';
 import { goalProgress } from '../lib/finance';
-import { CURRENCIES } from '../lib/currencies';
+import { CURRENCIES, currencyName } from '../lib/currencies';
 import { formatDate, todayISO } from '../lib/dates';
 import { AppIcon } from '../lib/icons';
 import {
@@ -159,7 +159,7 @@ function GoalForm({
             <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.code} — {c.name}
+                  {c.code} — {currencyName(c.code)}
                 </option>
               ))}
             </Select>

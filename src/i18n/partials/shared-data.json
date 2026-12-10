@@ -1,0 +1,260 @@
+{
+  "accountType.bank": {
+    "es": "Cuenta bancaria",
+    "en": "Bank account",
+    "pt": "Conta bancária",
+    "fr": "Compte bancaire"
+  },
+  "accountType.bankHint": {
+    "es": "Cuenta corriente",
+    "en": "Checking account",
+    "pt": "Conta corrente",
+    "fr": "Compte courant"
+  },
+  "accountType.savings": {
+    "es": "Ahorro",
+    "en": "Savings",
+    "pt": "Poupança",
+    "fr": "Épargne"
+  },
+  "accountType.savingsHint": {
+    "es": "Hucha o cuenta de ahorro",
+    "en": "Savings account or piggy bank",
+    "pt": "Cofre ou conta poupança",
+    "fr": "Tirelire ou compte d'épargne"
+  },
+  "accountType.credit": {
+    "es": "Tarjeta de crédito",
+    "en": "Credit card",
+    "pt": "Cartão de crédito",
+    "fr": "Carte de crédit"
+  },
+  "accountType.creditHint": {
+    "es": "Saldo negativo = deuda",
+    "en": "Negative balance = debt",
+    "pt": "Saldo negativo = dívida",
+    "fr": "Solde négatif = dette"
+  },
+  "accountType.cash": {
+    "es": "Efectivo",
+    "en": "Cash",
+    "pt": "Dinheiro",
+    "fr": "Espèces"
+  },
+  "accountType.cashHint": {
+    "es": "Dinero en mano",
+    "en": "Money on hand",
+    "pt": "Dinheiro em mãos",
+    "fr": "Argent liquide"
+  },
+  "accountType.investment": {
+    "es": "Inversión",
+    "en": "Investment",
+    "pt": "Investimento",
+    "fr": "Investissement"
+  },
+  "accountType.investmentHint": {
+    "es": "Fondos, bolsa, cripto…",
+    "en": "Funds, stocks, crypto…",
+    "pt": "Fundos, ações, cripto…",
+    "fr": "Fonds, bourse, crypto…"
+  },
+  "accountType.other": {
+    "es": "Otra",
+    "en": "Other",
+    "pt": "Outra",
+    "fr": "Autre"
+  },
+  "accountType.otherHint": {
+    "es": "Cualquier otra cuenta",
+    "en": "Any other account",
+    "pt": "Qualquer outra conta",
+    "fr": "Tout autre compte"
+  },
+  "frequency.daily": {
+    "es": "Cada día",
+    "en": "Every day",
+    "pt": "Todos os dias",
+    "fr": "Chaque jour"
+  },
+  "frequency.dailyShort": {
+    "es": "diario",
+    "en": "daily",
+    "pt": "diário",
+    "fr": "quotidien"
+  },
+  "frequency.weekly": {
+    "es": "Cada semana",
+    "en": "Every week",
+    "pt": "Toda semana",
+    "fr": "Chaque semaine"
+  },
+  "frequency.weeklyShort": {
+    "es": "semanal",
+    "en": "weekly",
+    "pt": "semanal",
+    "fr": "hebdomadaire"
+  },
+  "frequency.biweekly": {
+    "es": "Cada 2 semanas",
+    "en": "Every 2 weeks",
+    "pt": "A cada 2 semanas",
+    "fr": "Toutes les 2 semaines"
+  },
+  "frequency.biweeklyShort": {
+    "es": "quincenal",
+    "en": "biweekly",
+    "pt": "quinzenal",
+    "fr": "bimensuel"
+  },
+  "frequency.monthly": {
+    "es": "Cada mes",
+    "en": "Every month",
+    "pt": "Todo mês",
+    "fr": "Chaque mois"
+  },
+  "frequency.monthlyShort": {
+    "es": "mensual",
+    "en": "monthly",
+    "pt": "mensal",
+    "fr": "mensuel"
+  },
+  "frequency.quarterly": {
+    "es": "Cada trimestre",
+    "en": "Every quarter",
+    "pt": "A cada trimestre",
+    "fr": "Chaque trimestre"
+  },
+  "frequency.quarterlyShort": {
+    "es": "trimestral",
+    "en": "quarterly",
+    "pt": "trimestral",
+    "fr": "trimestriel"
+  },
+  "frequency.yearly": {
+    "es": "Cada año",
+    "en": "Every year",
+    "pt": "Todo ano",
+    "fr": "Chaque année"
+  },
+  "frequency.yearlyShort": {
+    "es": "anual",
+    "en": "yearly",
+    "pt": "anual",
+    "fr": "annuel"
+  },
+  "seed.food": {
+    "es": "Alimentación",
+    "en": "Groceries",
+    "pt": "Alimentação",
+    "fr": "Alimentation"
+  },
+  "seed.restaurants": {
+    "es": "Restaurantes",
+    "en": "Restaurants",
+    "pt": "Restaurantes",
+    "fr": "Restaurants"
+  },
+  "seed.housing": {
+    "es": "Vivienda",
+    "en": "Housing",
+    "pt": "Moradia",
+    "fr": "Logement"
+  },
+  "seed.utilities": {
+    "es": "Suministros",
+    "en": "Utilities",
+    "pt": "Contas de casa",
+    "fr": "Charges"
+  },
+  "seed.transport": {
+    "es": "Transporte",
+    "en": "Transport",
+    "pt": "Transporte",
+    "fr": "Transport"
+  },
+  "seed.health": {
+    "es": "Salud",
+    "en": "Health",
+    "pt": "Saúde",
+    "fr": "Santé"
+  },
+  "seed.leisure": {
+    "es": "Ocio",
+    "en": "Leisure",
+    "pt": "Lazer",
+    "fr": "Loisirs"
+  },
+  "seed.shopping": {
+    "es": "Compras",
+    "en": "Shopping",
+    "pt": "Compras",
+    "fr": "Achats"
+  },
+  "seed.education": {
+    "es": "Educación",
+    "en": "Education",
+    "pt": "Educação",
+    "fr": "Éducation"
+  },
+  "seed.travel": {
+    "es": "Viajes",
+    "en": "Travel",
+    "pt": "Viagens",
+    "fr": "Voyages"
+  },
+  "seed.insurance": {
+    "es": "Seguros",
+    "en": "Insurance",
+    "pt": "Seguros",
+    "fr": "Assurances"
+  },
+  "seed.taxes": {
+    "es": "Impuestos",
+    "en": "Taxes",
+    "pt": "Impostos",
+    "fr": "Impôts"
+  },
+  "seed.pets": {
+    "es": "Mascotas",
+    "en": "Pets",
+    "pt": "Animais",
+    "fr": "Animaux"
+  },
+  "seed.otherExpense": {
+    "es": "Otros gastos",
+    "en": "Other expenses",
+    "pt": "Outras despesas",
+    "fr": "Autres dépenses"
+  },
+  "seed.salary": {
+    "es": "Nómina",
+    "en": "Salary",
+    "pt": "Salário",
+    "fr": "Salaire"
+  },
+  "seed.freelance": {
+    "es": "Freelance",
+    "en": "Freelance",
+    "pt": "Freelance",
+    "fr": "Freelance"
+  },
+  "seed.investments": {
+    "es": "Inversiones",
+    "en": "Investments",
+    "pt": "Investimentos",
+    "fr": "Investissements"
+  },
+  "seed.gifts": {
+    "es": "Regalos",
+    "en": "Gifts",
+    "pt": "Presentes",
+    "fr": "Cadeaux"
+  },
+  "seed.otherIncome": {
+    "es": "Otros ingresos",
+    "en": "Other income",
+    "pt": "Outras receitas",
+    "fr": "Autres revenus"
+  }
+}

@@ -10,9 +10,33 @@ import {
   startOfMonth,
   startOfWeek,
 } from 'date-fns';
-import { es } from 'date-fns/locale';
+import type { Locale } from 'date-fns';
+import { DATE_PATTERNS, dateLocaleFor, languageFromLocale, type DatePatterns, type Language } from '../i18n/config';
 
-export const LOCALE = es;
+let activeLocale: Locale = dateLocaleFor('es-ES');
+let activeLocaleTag = 'es-ES';
+let activePatterns: DatePatterns = DATE_PATTERNS.es;
+let activeLanguage: Language = 'es';
+
+/** Applies the regional locale to all date helpers (month names, week days…). */
+export function setActiveDateLocale(localeTag: string): void {
+  activeLocaleTag = localeTag;
+  activeLocale = dateLocaleFor(localeTag);
+  activeLanguage = languageFromLocale(localeTag);
+  activePatterns = DATE_PATTERNS[activeLanguage];
+}
+
+export function getActiveLocaleTag(): string {
+  return activeLocaleTag;
+}
+
+export function getActiveDateLocale(): Locale {
+  return activeLocale;
+}
+
+export function getActiveDateLanguage(): Language {
+  return activeLanguage;
+}
 
 export function isoDate(date: Date): string {
   return format(date, 'yyyy-MM-dd');
@@ -26,21 +50,34 @@ export function parseISODate(iso: string): Date {
   return parseISO(iso);
 }
 
-export function formatDate(iso: string, pattern = "d 'de' MMM yyyy"): string {
+export function formatDate(iso: string, pattern?: string): string {
   if (!iso) return '';
-  return format(parseISO(iso), pattern, { locale: LOCALE });
-}
-
-export function formatDateShort(iso: string): string {
-  return formatDate(iso, 'd MMM');
+  const resolved = pattern ?? activePatterns.medium;
+  return format(parseISO(iso), resolved, { locale: activeLocale });
 }
 
 export function formatDateLong(iso: string): string {
-  return formatDate(iso, "EEEE, d 'de' MMMM 'de' yyyy");
+  return formatDate(iso, activePatterns.long);
+}
+
+export function formatDateMedium(iso: string): string {
+  return formatDate(iso, activePatterns.medium);
+}
+
+export function formatDateShort(iso: string): string {
+  return formatDate(iso, activePatterns.short);
+}
+
+export function formatWeekdayDate(iso: string): string {
+  return formatDate(iso, activePatterns.weekdayDate);
+}
+
+export function formatDayMonth(iso: string): string {
+  return formatDate(iso, activePatterns.dayMonth);
 }
 
 export function formatWeekday(iso: string): string {
-  return formatDate(iso, 'EEEE');
+  return formatDate(iso, activePatterns.weekday);
 }
 
 export function monthKey(date: Date | string = new Date()): string {
@@ -52,14 +89,14 @@ export function monthKeyFromISO(iso: string): string {
   return iso.slice(0, 7);
 }
 
-export function monthLabel(key: string, pattern = "MMMM 'de' yyyy"): string {
+export function monthLabel(key: string, pattern?: string): string {
   const d = parseISO(`${key}-01`);
-  const label = format(d, pattern, { locale: LOCALE });
+  const label = format(d, pattern ?? activePatterns.month, { locale: activeLocale });
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 export function monthShortLabel(key: string): string {
-  return format(parseISO(`${key}-01`), 'MMM yy', { locale: LOCALE });
+  return format(parseISO(`${key}-01`), activePatterns.monthShort, { locale: activeLocale });
 }
 
 export function monthStartISO(key: string): string {
@@ -114,9 +151,29 @@ export function calendarWeeks(key: string, weekStartsOn: 0 | 1 = 1): string[][] 
   return weeks;
 }
 
-export const WEEKDAY_LABELS: Record<0 | 1, string[]> = {
-  0: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
-  1: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
-};
+/** Narrow weekday initials for the active language, starting on Monday or Sunday. */
+export function weekdayInitials(weekStartsOn: 0 | 1): string[] {
+  const monday = new Date(2024, 0, 1); // 1 Jan 2024 is a Monday.
+  const labels: string[] = [];
+  for (let i = 0; i < 7; i += 1) {
+    const day = new Date(monday);
+    day.setDate(monday.getDate() + i);
+    labels.push(format(day, 'EEEEE', { locale: activeLocale }));
+  }
+  return weekStartsOn === 1 ? labels : [labels[6], ...labels.slice(0, 6)];
+}
+
+/** Short weekday names ("lun", "Mon"…) for the active language. */
+export function weekdayNames(weekStartsOn: 0 | 1): string[] {
+  const monday = new Date(2024, 0, 1);
+  const labels: string[] = [];
+  for (let i = 0; i < 7; i += 1) {
+    const day = new Date(monday);
+    day.setDate(monday.getDate() + i);
+    const label = format(day, 'EEE', { locale: activeLocale });
+    labels.push(label.charAt(0).toUpperCase() + label.slice(1));
+  }
+  return weekStartsOn === 1 ? labels : [labels[6], ...labels.slice(0, 6)];
+}
 
 export { isToday, isSameMonth, startOfMonth, endOfMonth, differenceInCalendarDays, differenceInCalendarMonths };

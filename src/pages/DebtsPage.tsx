@@ -16,7 +16,7 @@ import { useAppStore } from '../store/useAppStore';
 import { newId } from '../lib/id';
 import { parseAmount, toAmountInput, formatMoney, formatPercent, convertAmount } from '../lib/money';
 import { debtPaid, debtRemaining } from '../lib/finance';
-import { CURRENCIES } from '../lib/currencies';
+import { CURRENCIES, currencyName } from '../lib/currencies';
 import { buildCategoryOptions } from '../lib/categoryTree';
 import { formatDate, todayISO } from '../lib/dates';
 import {
@@ -214,7 +214,7 @@ function DebtForm({
             <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.code} — {c.name}
+                  {c.code} — {currencyName(c.code)}
                 </option>
               ))}
             </Select>

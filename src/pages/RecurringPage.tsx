@@ -18,6 +18,7 @@ import { parseAmount, toAmountInput, formatMoney, convertAmount } from '../lib/m
 import { buildCategoryOptions } from '../lib/categoryTree';
 import { todayISO, formatDate } from '../lib/dates';
 import { FREQUENCY_OPTIONS, frequencyLabel, pendingRecurring } from '../lib/recurring';
+import { tActive } from '../i18n';
 import {
   Badge,
   Button,
@@ -306,7 +307,7 @@ function RecurringForm({
             <Select value={frequency} onChange={(e) => setFrequency(e.target.value as Frequency)}>
               {FREQUENCY_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {tActive(option.labelKey)}
                 </option>
               ))}
             </Select>

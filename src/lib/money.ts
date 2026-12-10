@@ -1,4 +1,5 @@
 import { currencyInfo } from './currencies';
+import { getActiveLocaleTag } from './dates';
 import type { ExchangeRate } from '../types';
 
 export function formatMoney(
@@ -12,7 +13,7 @@ export function formatMoney(
     showSymbol?: boolean;
   } = {},
 ): string {
-  const { locale = 'es-ES', signed = false, compact = false, decimals, showSymbol = true } = options;
+  const { locale = getActiveLocaleTag(), signed = false, compact = false, decimals, showSymbol = true } = options;
   const info = currencyInfo(currency);
   if (compact && Math.abs(value) >= 10_000) {
     return new Intl.NumberFormat(locale, {
@@ -32,14 +33,14 @@ export function formatMoney(
   return formatted;
 }
 
-export function formatNumber(value: number, decimals = 2, locale = 'es-ES'): string {
+export function formatNumber(value: number, decimals = 2, locale = getActiveLocaleTag()): string {
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: 0,
     maximumFractionDigits: decimals,
   }).format(value);
 }
 
-export function formatPercent(value: number, decimals = 0, locale = 'es-ES'): string {
+export function formatPercent(value: number, decimals = 0, locale = getActiveLocaleTag()): string {
   return new Intl.NumberFormat(locale, {
     style: 'percent',
     minimumFractionDigits: decimals,

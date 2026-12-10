@@ -1,18 +1,20 @@
 import { addDays, addMonths, addWeeks, addYears, format, parseISO } from 'date-fns';
 import type { Frequency, RecurringRule } from '../types';
 import { todayISO } from './dates';
+import { tActive } from '../i18n';
 
-export const FREQUENCY_OPTIONS: { value: Frequency; label: string; short: string }[] = [
-  { value: 'daily', label: 'Cada día', short: 'diario' },
-  { value: 'weekly', label: 'Cada semana', short: 'semanal' },
-  { value: 'biweekly', label: 'Cada 2 semanas', short: 'quincenal' },
-  { value: 'monthly', label: 'Cada mes', short: 'mensual' },
-  { value: 'quarterly', label: 'Cada trimestre', short: 'trimestral' },
-  { value: 'yearly', label: 'Cada año', short: 'anual' },
+export const FREQUENCY_OPTIONS: { value: Frequency; labelKey: string; shortKey: string }[] = [
+  { value: 'daily', labelKey: 'frequency.daily', shortKey: 'frequency.dailyShort' },
+  { value: 'weekly', labelKey: 'frequency.weekly', shortKey: 'frequency.weeklyShort' },
+  { value: 'biweekly', labelKey: 'frequency.biweekly', shortKey: 'frequency.biweeklyShort' },
+  { value: 'monthly', labelKey: 'frequency.monthly', shortKey: 'frequency.monthlyShort' },
+  { value: 'quarterly', labelKey: 'frequency.quarterly', shortKey: 'frequency.quarterlyShort' },
+  { value: 'yearly', labelKey: 'frequency.yearly', shortKey: 'frequency.yearlyShort' },
 ];
 
 export function frequencyLabel(frequency: Frequency): string {
-  return FREQUENCY_OPTIONS.find((f) => f.value === frequency)?.short ?? frequency;
+  const option = FREQUENCY_OPTIONS.find((f) => f.value === frequency);
+  return option ? tActive(option.shortKey) : frequency;
 }
 
 export function advanceDate(iso: string, frequency: Frequency, interval = 1): string {

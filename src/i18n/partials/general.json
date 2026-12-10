@@ -1,0 +1,104 @@
+{
+  "general.regionalTitle": {
+    "es": "Preferencias regionales",
+    "en": "Regional preferences",
+    "pt": "Preferências regionais",
+    "fr": "Préférences régionales"
+  },
+  "general.baseCurrency": {
+    "es": "Moneda base",
+    "en": "Base currency",
+    "pt": "Moeda base",
+    "fr": "Devise de référence"
+  },
+  "general.baseCurrencyHint": {
+    "es": "Se usa para consolidar cuentas, presupuestos e informes.",
+    "en": "Used to consolidate accounts, budgets and reports.",
+    "pt": "Usada para consolidar contas, orçamentos e relatórios.",
+    "fr": "Sert à consolider les comptes, budgets et rapports."
+  },
+  "general.weekStarts": {
+    "es": "La semana empieza en",
+    "en": "Week starts on",
+    "pt": "A semana começa em",
+    "fr": "La semaine commence le"
+  },
+  "general.monday": {
+    "es": "Lunes",
+    "en": "Monday",
+    "pt": "Segunda-feira",
+    "fr": "Lundi"
+  },
+  "general.sunday": {
+    "es": "Domingo",
+    "en": "Sunday",
+    "pt": "Domingo",
+    "fr": "Dimanche"
+  },
+  "general.currencyUpdated": {
+    "es": "Moneda base actualizada",
+    "en": "Base currency updated",
+    "pt": "Moeda base atualizada",
+    "fr": "Devise de référence mise à jour"
+  },
+  "general.currencyUpdatedDetail": {
+    "es": "Los informes se muestran ahora en {currency}.",
+    "en": "Reports are now shown in {currency}.",
+    "pt": "Os relatórios agora são exibidos em {currency}.",
+    "fr": "Les rapports sont désormais affichés en {currency}."
+  },
+  "general.appearance": {
+    "es": "Tema",
+    "en": "Theme",
+    "pt": "Tema",
+    "fr": "Thème"
+  },
+  "general.appearanceHint": {
+    "es": "Elige el aspecto de la aplicación. El modo sistema sigue la configuración del dispositivo.",
+    "en": "Choose how the app looks. System mode follows your device settings.",
+    "pt": "Escolha a aparência do aplicativo. O modo sistema segue as configurações do dispositivo.",
+    "fr": "Choisissez l'apparence de l'application. Le mode système suit les réglages de l'appareil."
+  },
+  "general.about": {
+    "es": "Acerca de CountFirst",
+    "en": "About CountFirst",
+    "pt": "Sobre o CountFirst",
+    "fr": "À propos de CountFirst"
+  },
+  "general.version": {
+    "es": "Versión",
+    "en": "Version",
+    "pt": "Versão",
+    "fr": "Version"
+  },
+  "general.localFirst": {
+    "es": "Aplicación local-first",
+    "en": "Local-first application",
+    "pt": "Aplicativo local-first",
+    "fr": "Application local-first"
+  },
+  "general.privacy": {
+    "es": "Tus datos se guardan exclusivamente en el almacenamiento del navegador (IndexedDB). No hay servidores, cuentas ni analítica.",
+    "en": "Your data is stored only in your browser's storage (IndexedDB). There are no servers, accounts or analytics.",
+    "pt": "Seus dados são armazenados exclusivamente no armazenamento do navegador (IndexedDB). Não há servidores, contas nem análise.",
+    "fr": "Vos données sont stockées uniquement dans le stockage de votre navigateur (IndexedDB). Aucun serveur, compte ni analyse."
+  },
+  "general.backupAdvice": {
+    "es": "Guarda copias de seguridad periódicas desde",
+    "en": "Save regular backups from",
+    "pt": "Faça backups regulares em",
+    "fr": "Effectuez des sauvegardes régulières depuis"
+  },
+  "general.backupAdviceEnd": {
+    "es": "para no perder tu información si borras los datos del navegador.",
+    "en": "so you don't lose your information if you clear your browser data.",
+    "pt": "para não perder suas informações se limpar os dados do navegador.",
+    "fr": "pour ne pas perdre vos informations si vous effacez les données du navigateur."
+  },
+  "general.dataTab": {
+    "es": "Datos",
+    "en": "Data",
+    "pt": "Dados",
+    "fr": "Données"
+  }
+}

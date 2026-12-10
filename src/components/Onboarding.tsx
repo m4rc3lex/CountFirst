@@ -10,7 +10,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
-import { CURRENCIES } from '../lib/currencies';
+import { CURRENCIES, currencyName } from '../lib/currencies';
 import { ACCOUNT_TYPES, type AccountType } from '../types';
 import { newId } from '../lib/id';
 import { parseAmount, toAmountInput } from '../lib/money';
@@ -19,6 +19,8 @@ import { Button, Card, Field, IconPicker, Input, Select, ColorPicker, cn } from 
 import { RestoreBackupDialog } from './RestoreBackupDialog';
 import { toast } from '../store/useToast';
 import { applyTheme } from '../lib/theme';
+import { useI18n } from '../i18n/useI18n';
+import { LANGUAGES, localeForLanguage, type Language } from '../i18n/config';
 
 const FEATURES = [
   { icon: Wallet, title: 'Cuentas y transferencias', text: 'Bancos, efectivo, tarjetas e inversión.' },
@@ -31,10 +33,11 @@ export function Onboarding() {
   const data = useAppStore((s) => s.data);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const mutate = useAppStore((s) => s.mutate);
+  const { t, language } = useI18n();
   const [step, setStep] = useState(0);
   const [baseCurrency, setBaseCurrency] = useState(data?.settings.baseCurrency ?? 'EUR');
   const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(data?.settings.theme ?? 'system');
-  const [name, setName] = useState('Cuenta principal');
+  const [name, setName] = useState(() => t('onboarding.defaultAccountName'));
   const [type, setType] = useState<AccountType>('bank');
   const [currency, setCurrency] = useState(baseCurrency);
   const [initial, setInitial] = useState('0');
@@ -50,7 +53,7 @@ export function Onboarding() {
       mutate((draft) => {
         draft.accounts.push({
           id: newId(),
-          name: name.trim() || 'Cuenta principal',
+          name: name.trim() || t('onboarding.defaultAccountName'),
           type,
           currency,
           initialBalance: amount,
@@ -140,11 +143,26 @@ export function Onboarding() {
               </p>
 
               <div className="mt-6 space-y-3">
+                <Field label={t('common.language')}>
+                  <Select
+                    value={language}
+                    onChange={(e) => {
+                      const value = e.target.value as Language;
+                      updateSettings({ language: value, locale: localeForLanguage(value) });
+                    }}
+                  >
+                    {LANGUAGES.map((item) => (
+                      <option key={item.code} value={item.code}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
                 <Field label="Moneda base">
                   <Select value={baseCurrency} onChange={(e) => setBaseCurrency(e.target.value)}>
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code}>
-                        {c.code} — {c.name}
+                        {c.code} — {currencyName(c.code)}
                       </option>
                     ))}
                   </Select>
@@ -209,9 +227,9 @@ export function Onboarding() {
                     onChange={(e) => setType(e.target.value as AccountType)}
                     className="border-white/10 bg-white/[0.05] text-white"
                   >
-                    {ACCOUNT_TYPES.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
+                    {ACCOUNT_TYPES.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {t(option.labelKey)}
                       </option>
                     ))}
                   </Select>

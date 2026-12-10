@@ -33,9 +33,26 @@ export const CURRENCIES: CurrencyInfo[] = [
   { code: 'AED', name: 'Dirham emiratí', symbol: 'AED', decimals: 2 },
 ];
 
+import { getActiveLocaleTag } from './dates';
+
 export const CURRENCY_MAP: Record<string, CurrencyInfo> = Object.fromEntries(
   CURRENCIES.map((c) => [c.code, c]),
 );
+
+/** Currency name in the active (or given) locale, via Intl when available. */
+export function currencyName(code: string, locale?: string): string {
+  const fallback = currencyInfo(code).name;
+  if (typeof Intl === 'undefined' || typeof Intl.DisplayNames !== 'function') return fallback;
+  try {
+    const display = new Intl.DisplayNames([locale ?? getActiveLocaleTag()], {
+      type: 'currency',
+      style: 'long',
+    });
+    return display.of(code) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export function currencyInfo(code: string): CurrencyInfo {
   return (

@@ -22,6 +22,7 @@ import {
   writeAutoBackup,
 } from '../lib/autoBackup';
 import { inspectBackupJson } from '../lib/backup';
+import { applyLocale, readStoredLocale, tActive } from '../i18n';
 
 export type AppStatus = 'loading' | 'locked' | 'unlocked' | 'error';
 
@@ -151,7 +152,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       .then(async () => {
         const plain = JSON.stringify(snapshot);
         if (encrypted) {
-          if (!key || !saltValue) throw new Error('No hay clave de cifrado disponible.');
+          if (!key || !saltValue) throw new Error(tActive('store.noKey'));
           const payload = await encryptWithKey(plain, key);
           await db.vault.put({
             key: VAULT_KEY,
@@ -178,7 +179,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       })
       .catch((err) => {
         console.error('Error guardando los datos', err);
-        set({ error: 'No se pudieron guardar los datos en este navegador.' });
+        set({ error: tActive('store.saveFailed') });
       });
     return writeChain;
   };
@@ -201,6 +202,8 @@ export const useAppStore = create<AppStore>((set, get) => {
       if (initPromise) return initPromise;
       initPromise = (async () => {
         try {
+          const stored = readStoredLocale();
+          if (stored) applyLocale(stored.language, stored.locale, false);
           const row = await db.vault.get(VAULT_KEY);
           if (!row) {
             // A missing vault can mean that browser storage was cleared. If an
@@ -217,6 +220,7 @@ export const useAppStore = create<AppStore>((set, get) => {
                     payload: JSON.stringify(payload.data),
                     updatedAt: Date.now(),
                   });
+                  applyLocale(payload.data.settings.language, payload.data.settings.locale);
                   set({
                     status: 'unlocked',
                     data: payload.data,
@@ -226,8 +230,8 @@ export const useAppStore = create<AppStore>((set, get) => {
                     recoveryMode: false,
                   });
                   toast.success(
-                    'Copia restaurada',
-                    `Se han recuperado tus datos desde ${auto.name}.`,
+                    tActive('store.backupRestored'),
+                    tActive('store.backupRestoredFile', { name: auto.name }),
                   );
                   return;
                 }
@@ -256,6 +260,7 @@ export const useAppStore = create<AppStore>((set, get) => {
             }
 
             const data = createEmptyData();
+            applyLocale(data.settings.language, data.settings.locale);
             await db.vault.put({
               key: VAULT_KEY,
               version: APP_VERSION,
@@ -279,12 +284,13 @@ export const useAppStore = create<AppStore>((set, get) => {
             return;
           }
           const data = ensureDataShape(JSON.parse(row.payload) as AppData);
+          applyLocale(data.settings.language, data.settings.locale);
           set({ status: 'unlocked', data, encrypted: false, cryptoKey: null, error: null });
         } catch (err) {
           console.error(err);
           set({
             status: 'error',
-            error: 'No se pudo leer la base de datos local. Puedes restablecer la aplicación.',
+            error: tActive('store.readFailed'),
           });
         }
       })();
@@ -294,7 +300,7 @@ export const useAppStore = create<AppStore>((set, get) => {
     unlock: async (password) => {
       const row = pendingVault ?? (await db.vault.get(VAULT_KEY));
       if (!row || !row.encrypted || !row.salt) {
-        set({ error: 'El almacén cifrado no está disponible.' });
+        set({ error: tActive('store.vaultUnavailable') });
         return false;
       }
       try {
@@ -305,11 +311,12 @@ export const useAppStore = create<AppStore>((set, get) => {
         salt = row.salt;
         pendingVault = null;
         pendingRestore = false;
+        applyLocale(data.settings.language, data.settings.locale);
         if (restored) {
           await enqueueWrite(data, true, key, row.salt);
           toast.success(
-            'Copia restaurada',
-            'Se han recuperado tus datos desde la copia automática cifrada.',
+            tActive('store.backupRestored'),
+            tActive('store.backupRestoredEncrypted'),
           );
         }
         set({
@@ -322,7 +329,7 @@ export const useAppStore = create<AppStore>((set, get) => {
         });
         return true;
       } catch {
-        set({ error: 'Contraseña incorrecta. Vuelve a intentarlo.' });
+        set({ error: tActive('store.wrongPassword') });
         return false;
       }
     },
@@ -341,7 +348,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       salt = newSalt;
       await enqueueWrite(data, true, key, newSalt);
       set({ encrypted: true, cryptoKey: key, error: null });
-      toast.success('Cifrado activado', 'A partir de ahora tus datos se guardan cifrados.');
+      toast.success(tActive('store.encryptionOn'), tActive('store.encryptionOnDetail'));
     },
 
     disableEncryption: async (password) => {
@@ -360,7 +367,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       salt = null;
       set({ encrypted: false, cryptoKey: null });
       await enqueueWrite(get().data as AppData, false, null, null);
-      toast.success('Cifrado desactivado', 'Los datos se guardan ahora sin cifrar.');
+      toast.success(tActive('store.encryptionOff'), tActive('store.encryptionOffDetail'));
       return true;
     },
 
@@ -371,7 +378,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       salt = newSalt;
       await enqueueWrite(data, true, key, newSalt);
       set({ encrypted: true, cryptoKey: key, error: null });
-      toast.success('Contraseña actualizada');
+      toast.success(tActive('store.passwordUpdated'));
     },
 
     wipeAndReset: async () => {
@@ -382,6 +389,7 @@ export const useAppStore = create<AppStore>((set, get) => {
         console.error('No se pudo desactivar la copia automática', err);
       }
       const data = createResetData(get().data?.settings);
+      applyLocale(data.settings.language, data.settings.locale);
       pendingVault = null;
       pendingRestore = false;
       salt = null;
@@ -412,6 +420,7 @@ export const useAppStore = create<AppStore>((set, get) => {
     },
 
     restoreBackup: (data, encryption) => {
+      applyLocale(data.settings.language, data.settings.locale);
       if (encryption) {
         salt = encryption.salt;
         set({
@@ -437,6 +446,7 @@ export const useAppStore = create<AppStore>((set, get) => {
         console.error('No se pudo desactivar la copia automática', err);
       }
       const data = createResetData(get().data?.settings);
+      applyLocale(data.settings.language, data.settings.locale);
       set({ data, error: null });
       await persistCurrent(data);
     },
@@ -447,6 +457,8 @@ export const useAppStore = create<AppStore>((set, get) => {
       get().mutate((draft) => {
         draft.settings = { ...draft.settings, ...patch };
       });
+      const settings = get().data?.settings;
+      if (settings) applyLocale(settings.language, settings.locale);
     },
 
     flush: async () => {
@@ -466,18 +478,18 @@ export const useAppStore = create<AppStore>((set, get) => {
           requestPermission: true,
         });
         if (ok) {
-          toast.success('Copia actualizada', 'El archivo de respaldo se ha actualizado.');
+          toast.success(tActive('store.autoBackupUpdated'), tActive('store.autoBackupUpdatedDetail'));
         } else {
           toast.error(
-            'No se pudo actualizar la copia',
-            'Concede permiso al archivo desde Ajustes → Datos.',
+            tActive('store.autoBackupFailed'),
+            tActive('store.autoBackupPermission'),
           );
         }
         return ok;
       } catch (err) {
         toast.error(
-          'No se pudo actualizar la copia',
-          err instanceof Error ? err.message : 'Ha ocurrido un error inesperado.',
+          tActive('store.autoBackupFailed'),
+          err instanceof Error ? err.message : tActive('store.unexpectedError'),
         );
         return false;
       }
@@ -649,8 +661,8 @@ export const useAppStore = create<AppStore>((set, get) => {
       });
       if (posted > 0) {
         toast.info(
-          'Movimientos recurrentes',
-          `Se han registrado ${posted} movimiento${posted === 1 ? '' : 's'} automáticamente.`,
+          tActive('store.recurringPosted'),
+          tActive('store.recurringPostedDetail', { count: posted }),
         );
       }
     },
