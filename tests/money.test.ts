@@ -98,6 +98,12 @@ describe('exchange rates', () => {
     expect(rateBetween('USD', 'EUR', rates, 'EUR', '2026-03-01')).toBe(0.92);
   });
 
+  it('falls back to the nearest future rate for older amounts', () => {
+    const future = [rate('USD', 'EUR', 0.9, '2026-02-01')];
+    expect(rateBetween('USD', 'EUR', future, 'EUR', '2026-01-15')).toBe(0.9);
+    expect(convertAmount(40, 'USD', 'EUR', future, 'EUR', '2026-01-15')).toBeCloseTo(36, 6);
+  });
+
   it('computes the inverse when only one direction exists', () => {
     const inverse = rateBetween('EUR', 'USD', rates, 'EUR', '2026-01-01');
     expect(inverse).toBeCloseTo(1 / 0.9, 6);

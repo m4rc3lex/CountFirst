@@ -107,12 +107,17 @@ function latestRate(
   date?: string,
 ): number | null {
   let best: ExchangeRate | null = null;
+  let next: ExchangeRate | null = null;
   for (const r of rates) {
     if (r.from !== from || r.to !== to) continue;
-    if (date && r.date > date) continue;
+    if (date && r.date > date) {
+      if (!next || r.date < next.date) next = r;
+      continue;
+    }
     if (!best || r.date > best.date) best = r;
   }
-  return best ? best.rate : null;
+  const chosen = best ?? next;
+  return chosen ? chosen.rate : null;
 }
 
 export function rateBetween(

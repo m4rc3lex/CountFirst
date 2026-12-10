@@ -14,7 +14,6 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { format, isToday, isYesterday } from 'date-fns';
 import type { Category, Tag, Transaction } from '../types';
 import { useAppStore } from '../store/useAppStore';
 import {
@@ -38,6 +37,8 @@ import {
   monthStartISO,
   shiftMonthKey,
   todayISO,
+  isTodayISO,
+  isYesterdayISO,
 } from '../lib/dates';
 import { AppIcon } from '../lib/icons';
 import {
@@ -462,9 +463,9 @@ export function TransactionsPage() {
               <div key={date}>
                 <div className="sticky top-14 z-10 flex items-center justify-between border-b border-ink-100 bg-white/95 px-4 py-2 backdrop-blur dark:border-white/[0.05] dark:bg-[#0d1222]/95 lg:top-0">
                   <p className="text-xs font-semibold text-ink-600 dark:text-ink-300">
-                    {isToday(new Date(date))
+                    {isTodayISO(date)
                       ? t('common.today')
-                      : isYesterday(new Date(date))
+                      : isYesterdayISO(date)
                         ? t('common.yesterday')
                         : formatWeekdayDate(date)}
                   </p>

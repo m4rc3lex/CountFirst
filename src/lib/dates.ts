@@ -46,6 +46,17 @@ export function todayISO(): string {
   return isoDate(new Date());
 }
 
+/** Compares against the local calendar day; never parses "YYYY-MM-DD" as UTC. */
+export function isTodayISO(iso: string): boolean {
+  return iso === todayISO();
+}
+
+export function isYesterdayISO(iso: string): boolean {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  return iso === isoDate(yesterday);
+}
+
 export function parseISODate(iso: string): Date {
   return parseISO(iso);
 }

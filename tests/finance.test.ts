@@ -129,6 +129,20 @@ describe('totals', () => {
     });
   });
 
+  it('converts mixed-currency income with a rate recorded after the transaction', () => {
+    const cup = account({ id: 'cup', currency: 'CUP', initialBalance: 0 });
+    const usd = account({ id: 'usd', currency: 'USD', initialBalance: 0 });
+    const rates: ExchangeRate[] = [
+      { id: 'r1', date: '2026-12-10', from: 'USD', to: 'CUP', rate: 980 },
+    ];
+    const mixed = [
+      tx({ accountId: 'cup', date: '2026-12-05', kind: 'income', amount: 5000 }),
+      tx({ accountId: 'usd', date: '2026-12-01', kind: 'income', amount: 40 }),
+    ];
+    const totals = totalsForRange(mixed, [cup, usd], rates, 'CUP', '2026-12-01', '2026-12-31');
+    expect(totals.income).toBeCloseTo(5000 + 40 * 980, 6);
+  });
+
   it('computes savings rate safely', () => {
     expect(savingsRate({ income: 1000, expense: 400, net: 600 })).toBeCloseTo(0.6);
     expect(savingsRate({ income: 0, expense: 100, net: -100 })).toBe(0);
