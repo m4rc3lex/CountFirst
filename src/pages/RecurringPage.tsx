@@ -16,7 +16,7 @@ import { useAppStore } from '../store/useAppStore';
 import { newId } from '../lib/id';
 import { parseAmount, toAmountInput, formatMoney, convertAmount } from '../lib/money';
 import { buildCategoryOptions } from '../lib/categoryTree';
-import { todayISO, formatDate } from '../lib/dates';
+import { formatDate, formatDateMedium, todayISO } from '../lib/dates';
 import { FREQUENCY_OPTIONS, frequencyLabel, pendingRecurring } from '../lib/recurring';
 import { tActive } from '../i18n';
 import {
@@ -35,6 +35,8 @@ import {
   cn,
 } from '../components/ui';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 const MONTHLY_FACTOR: Record<Frequency, number> = {
   daily: 30,
@@ -108,23 +110,23 @@ function RecurringForm({
     event.preventDefault();
     const value = parseAmount(amount);
     if (!name.trim()) {
-      setError('Ponle un nombre a la recurrencia.');
+      setError(t('recurringPage.ponle-un-nombre-a-la-recurrencia'));
       return;
     }
     if (!accountId) {
-      setError('Selecciona una cuenta.');
+      setError(t('recurringPage.selecciona-una-cuenta'));
       return;
     }
     if (value === null || value <= 0) {
-      setError('El importe debe ser mayor que cero.');
+      setError(t('recurringPage.el-importe-debe-ser-mayor-que-cero'));
       return;
     }
     if (kind === 'transfer' && (!toAccountId || toAccountId === accountId)) {
-      setError('Selecciona una cuenta de destino distinta.');
+      setError(t('recurringPage.selecciona-una-cuenta-de-destino-distinta'));
       return;
     }
     if (endDate && endDate < startDate) {
-      setError('La fecha de fin no puede ser anterior al inicio.');
+      setError(t('recurringPage.la-fecha-de-fin-no-puede-ser-anterior-al-inicio'));
       return;
     }
     const destValue = kind === 'transfer' ? parseAmount(toAmount) || value : undefined;
@@ -153,7 +155,7 @@ function RecurringForm({
           };
         }
       });
-      toast.success('Recurrencia actualizada');
+      toast.success(t('recurringPage.recurrencia-actualizada'));
     } else {
       mutate((draft) => {
         draft.recurring.push({
@@ -179,7 +181,7 @@ function RecurringForm({
           createdAt: new Date().toISOString(),
         });
       });
-      toast.success('Recurrencia creada');
+      toast.success(t('recurringPage.recurrencia-creada'));
     }
     onClose();
   };
@@ -188,16 +190,16 @@ function RecurringForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={rule ? 'Editar recurrencia' : 'Nueva recurrencia'}
-      description="Nóminas, alquileres, suscripciones y transferencias periódicas."
+      title={rule ? t('recurringPage.editar-recurrencia') : t('recurringPage.nueva-recurrencia')}
+      description={t('recurringPage.nominas-alquileres-suscripciones-y-transferencia')}
       size="lg"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="recurring-form">
-            {rule ? 'Guardar cambios' : 'Crear recurrencia'}
+            {rule ? t('categories.guardar-cambios') : 'Crear recurrencia'}
           </Button>
         </>
       }
@@ -206,9 +208,9 @@ function RecurringForm({
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { value: 'expense', label: 'Gasto' },
-              { value: 'income', label: 'Ingreso' },
-              { value: 'transfer', label: 'Transferencia' },
+              { value: 'expense', label: t('recurringPage.gasto') },
+              { value: 'income', label: t('recurringPage.ingreso') },
+              { value: 'transfer', label: t('common.transfer') },
             ] as const
           ).map((option) => (
             <button
@@ -231,14 +233,14 @@ function RecurringForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nombre" required>
+          <Field label={t('common.name')} required>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ej. Alquiler"
+              placeholder={t('recurringPage.ej-alquiler')}
             />
           </Field>
-          <Field label="Importe" required>
+          <Field label={t('common.amount')} required>
             <Input
               inputMode="decimal"
               value={amount}
@@ -252,7 +254,7 @@ function RecurringForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={kind === 'transfer' ? 'Cuenta origen' : 'Cuenta'} required>
+          <Field label={kind === 'transfer' ? t('transfer.cuenta-origen') : t('common.account')} required>
             <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -262,7 +264,7 @@ function RecurringForm({
             </Select>
           </Field>
           {kind === 'transfer' ? (
-            <Field label="Cuenta destino" required>
+            <Field label={t('recurringPage.cuenta-destino')} required>
               <Select value={toAccountId} onChange={(e) => setToAccountId(e.target.value)}>
                 {accounts
                   .filter((a) => a.id !== accountId)
@@ -274,9 +276,9 @@ function RecurringForm({
               </Select>
             </Field>
           ) : (
-            <Field label="Categoría">
+            <Field label={t('common.category')}>
               <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-                <option value="">Sin categoría</option>
+                <option value="">{t('recurringPage.sin-categoria')}</option>
                 {categoryOptions.map((option) => (
                   <option key={option.id} value={option.id}>
                     {'· '.repeat(option.depth)}
@@ -290,8 +292,8 @@ function RecurringForm({
 
         {kind === 'transfer' && !sameCurrency && (
           <Field
-            label={`Importe recibido${toAccount ? ` (${toAccount.currency})` : ''}`}
-            hint="Conversión que se aplicará en cada movimiento."
+            label={`${t('transfer.receivedAmount')}${toAccount ? ` (${toAccount.currency})` : ''}`}
+            hint={t('recurringPage.conversion-que-se-aplicara-en-cada-movimiento')}
           >
             <Input
               inputMode="decimal"
@@ -303,7 +305,7 @@ function RecurringForm({
         )}
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Frecuencia">
+          <Field label={t('recurringPage.frecuencia')}>
             <Select value={frequency} onChange={(e) => setFrequency(e.target.value as Frequency)}>
               {FREQUENCY_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -312,7 +314,7 @@ function RecurringForm({
               ))}
             </Select>
           </Field>
-          <Field label="Cada">
+          <Field label={t('recurringPage.cada')}>
             <Input
               type="number"
               min={1}
@@ -320,37 +322,36 @@ function RecurringForm({
               onChange={(e) => setInterval(e.target.value)}
             />
           </Field>
-          <Field label="Fecha de inicio">
+          <Field label={t('recurringPage.fecha-de-inicio')}>
             <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </Field>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Fecha de fin" hint="Opcional. Sin fecha, se repite indefinidamente.">
+          <Field label={t('recurringPage.fecha-de-fin')} hint={t('recurringPage.opcional-sin-fecha-se-repite-indefinidamente')}>
             <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
           </Field>
-          <Field label="Beneficiario / descripción">
+          <Field label={t('recurringPage.beneficiario-descripcion')}>
             <Input
               value={payee}
               onChange={(e) => setPayee(e.target.value)}
-              placeholder="Ej. Inmobiliaria"
+              placeholder={t('recurringPage.ej-inmobiliaria')}
             />
           </Field>
         </div>
 
-        <Field label="Notas">
+        <Field label={t('common.notes')}>
           <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} />
         </Field>
 
         <div className="flex flex-col gap-3 rounded-xl border border-ink-200 p-3.5 dark:border-white/10 sm:flex-row sm:gap-8">
-          <Toggle checked={autoPost} onChange={setAutoPost} label="Registrar automáticamente" />
-          <Toggle checked={active} onChange={setActive} label="Activa" />
+          <Toggle checked={autoPost} onChange={setAutoPost} label={t('recurringPage.registrar-automaticamente')} />
+          <Toggle checked={active} onChange={setActive} label={t('recurringPage.activa')} />
         </div>
 
         {rule && (
           <p className="text-xs text-ink-500 dark:text-ink-400">
-            Próximo movimiento programado: <strong>{formatDate(rule.nextDate)}</strong>. Al cambiar la
-            frecuencia, el próximo movimiento mantiene la fecha actual programada.
+            {t('recurringPage.proximo-movimiento-programado')} <strong>{formatDate(rule.nextDate)}</strong>{t('recurringPage.al-cambiar-la-frecuencia-el-proximo-movimiento-m')}
           </p>
         )}
 
@@ -410,19 +411,21 @@ export function RecurringPage() {
     const count = postRecurring(rule.id);
     if (count > 0) {
       toast.success(
-        'Recurrencia registrada',
-        `${rule.name}: ${count} movimiento${count === 1 ? '' : 's'} creado${count === 1 ? '' : 's'}.`,
+        t('recurringPage.recurrencia-registrada'),
+        count === 1
+          ? t('recurringPage.createdDetailOne', { name: rule.name, count })
+          : t('recurringPage.createdDetailOther', { name: rule.name, count }),
       );
     } else {
-      toast.info('No hay movimientos pendientes', 'La próxima fecha aún no ha llegado.');
+      toast.info(t('recurringPage.no-hay-movimientos-pendientes'), t('recurringPage.la-proxima-fecha-aun-no-ha-llegado'));
     }
   };
 
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Recurrentes"
-        subtitle="Automatiza nóminas, alquileres, suscripciones y traspasos periódicos."
+        title={t('nav.recurring')}
+        subtitle={t('recurringPage.automatiza-nominas-alquileres-suscripciones-y-tr')}
         actions={
           <Button
             onClick={() => {
@@ -431,7 +434,7 @@ export function RecurringPage() {
             }}
             icon={<Plus className="h-4 w-4" />}
           >
-            Nueva recurrencia
+            {t('recurringPage.nueva-recurrencia')}
           </Button>
         }
       />
@@ -439,29 +442,29 @@ export function RecurringPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Ingresos mensuales
+            {t('recurringPage.ingresos-mensuales')}
           </p>
           <p className="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">
             {formatMoney(monthly.income, base)}
           </p>
-          <p className="mt-0.5 text-[11px] text-ink-400">estimado según recurrencias activas</p>
+          <p className="mt-0.5 text-[11px] text-ink-400">{t('recurringPage.estimado-segun-recurrencias-activas')}</p>
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Gastos mensuales
+            {t('recurringPage.gastos-mensuales')}
           </p>
           <p className="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400">
             {formatMoney(monthly.expense, base)}
           </p>
           <p className="mt-0.5 text-[11px] text-ink-400">
             {monthly.transfers > 0
-              ? `+ ${formatMoney(monthly.transfers, base)} en transferencias`
-              : 'estimado según recurrencias activas'}
+              ? t('recurringPage.transfersEstimate', { amount: formatMoney(monthly.transfers, base) })
+              : t('recurringPage.estimado-segun-recurrencias-activas')}
           </p>
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Balance recurrente
+            {t('recurringPage.balance-recurrente')}
           </p>
           <p
             className={cn(
@@ -471,7 +474,7 @@ export function RecurringPage() {
           >
             {formatMoney(monthly.net, base)}
           </p>
-          <p className="mt-0.5 text-[11px] text-ink-400">ingresos menos gastos</p>
+          <p className="mt-0.5 text-[11px] text-ink-400">{t('recurringPage.ingresos-menos-gastos')}</p>
         </Card>
       </div>
 
@@ -479,8 +482,8 @@ export function RecurringPage() {
         <Card>
           <EmptyState
             icon="calendar-clock"
-            title="Sin movimientos recurrentes"
-            description="Crea reglas para tus gastos e ingresos fijos. CountFirst llevará el control de las fechas y podrá registrarlos automáticamente."
+            title={t('recurringPage.sin-movimientos-recurrentes')}
+            description={t('recurringPage.crea-reglas-para-tus-gastos-e-ingresos-fijos-cou')}
             action={
               <Button
                 onClick={() => {
@@ -489,7 +492,7 @@ export function RecurringPage() {
                 }}
                 icon={<Plus className="h-4 w-4" />}
               >
-                Crear recurrencia
+                {t('recurringPage.crear-recurrencia')}
               </Button>
             }
           />
@@ -524,19 +527,19 @@ export function RecurringPage() {
                         <p className="truncate text-sm font-semibold text-ink-900 dark:text-white">
                           {rule.name}
                         </p>
-                        {pending && <Badge tone="warning">Pendiente</Badge>}
-                        {!rule.active && <Badge tone="neutral">Pausada</Badge>}
-                        {!rule.autoPost && rule.active && <Badge tone="neutral">Manual</Badge>}
+                        {pending && <Badge tone="warning">{t('recurringPage.pendiente')}</Badge>}
+                        {!rule.active && <Badge tone="neutral">{t('recurringPage.pausada')}</Badge>}
+                        {!rule.autoPost && rule.active && <Badge tone="neutral">{t('recurringPage.manual')}</Badge>}
                         <Badge tone="brand">
                           {rule.interval > 1 ? `cada ${rule.interval} ` : ''}
                           {frequencyLabel(rule.frequency)}
                         </Badge>
                       </div>
                       <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">
-                        {account ? `${account.name}${toAccount ? ` → ${toAccount.name}` : ''}` : 'Cuenta'}
+                        {account ? `${account.name}${toAccount ? ` → ${toAccount.name}` : ''}` : t('common.account')}
                         {category ? ` · ${category.name}` : ''}
                         {' · '}
-                        Próximo: <strong>{formatDate(rule.nextDate, 'd MMM yyyy')}</strong>
+                        {t('recurringPage.proximo')} <strong>{formatDateMedium(rule.nextDate)}</strong>
                       </p>
                     </div>
                   </div>
@@ -558,12 +561,12 @@ export function RecurringPage() {
                     <div className="flex items-center gap-1">
                       {pending && rule.active && (
                         <Button size="sm" variant="outline" onClick={() => register(rule)} icon={<Check className="h-3.5 w-3.5" />}>
-                          Registrar
+                          {t('recurringPage.registrar')}
                         </Button>
                       )}
                       {pending && (
                         <Button size="sm" variant="ghost" onClick={() => skipRecurring(rule.id)} icon={<SkipForward className="h-3.5 w-3.5" />}>
-                          Saltar
+                          {t('recurringPage.saltar')}
                         </Button>
                       )}
                       <Button
@@ -573,7 +576,7 @@ export function RecurringPage() {
                           setEditing(rule);
                           setFormOpen(true);
                         }}
-                        aria-label="Editar"
+                        aria-label={t('common.edit')}
                       >
                         <Pencil className="h-4 w-4" />
                       </Button>
@@ -586,7 +589,7 @@ export function RecurringPage() {
                             if (target) target.active = !target.active;
                           })
                         }
-                        aria-label={rule.active ? 'Pausar' : 'Reanudar'}
+                        aria-label={rule.active ? t('recurringPage.pause') : t('recurringPage.resume')}
                       >
                         {rule.active ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                       </Button>
@@ -595,7 +598,7 @@ export function RecurringPage() {
                         size="icon-sm"
                         className="hover:text-rose-600"
                         onClick={() => setDeleting(rule)}
-                        aria-label="Eliminar"
+                        aria-label={t('common.delete')}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -618,11 +621,11 @@ export function RecurringPage() {
           mutate((draft) => {
             draft.recurring = draft.recurring.filter((r) => r.id !== deleting.id);
           });
-          toast.success('Recurrencia eliminada');
+          toast.success(t('recurringPage.recurrencia-eliminada'));
           setDeleting(null);
         }}
-        title="Eliminar recurrencia"
-        message="Los movimientos ya registrados se conservarán. Solo se eliminará la regla futura."
+        title={t('recurringPage.eliminar-recurrencia')}
+        message={t('recurringPage.los-movimientos-ya-registrados-se-conservaran-so')}
       />
     </div>
   );

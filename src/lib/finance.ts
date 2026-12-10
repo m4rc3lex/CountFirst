@@ -11,6 +11,9 @@ import type {
 } from '../types';
 import { convertAmount } from './money';
 import { monthEndISO, monthStartISO } from './dates';
+import { t } from '../i18n';
+import { tActive } from '../i18n';
+
 
 export function txSignedAmount(tx: Transaction): number {
   if (tx.kind === 'income') return tx.amount;
@@ -301,7 +304,7 @@ export function savingsRate(totals: Totals): number {
 }
 
 export function categoryPath(categories: Category[], categoryId: string | null): string {
-  if (!categoryId) return 'Sin categoría';
+  if (!categoryId) return t('recurringPage.sin-categoria');
   const map = new Map(categories.map((c) => [c.id, c]));
   const parts: string[] = [];
   let current = map.get(categoryId);
@@ -311,5 +314,5 @@ export function categoryPath(categories: Category[], categoryId: string | null):
     current = current.parentId ? map.get(current.parentId) : undefined;
     guard += 1;
   }
-  return parts.join(' › ') || 'Sin categoría';
+  return parts.join(' › ') || tActive('recurringPage.sin-categoria');
 }

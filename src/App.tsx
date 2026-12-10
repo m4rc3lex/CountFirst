@@ -18,6 +18,8 @@ import { DebtsPage } from './pages/DebtsPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { Button, Card, Toasts } from './components/ui';
+import { t } from './i18n';
+
 
 function Splash() {
   return (
@@ -32,7 +34,7 @@ function Splash() {
           <p className="text-2xl font-bold text-white">
             Count<span className="text-brand-300">First</span>
           </p>
-          <p className="mt-1 text-sm text-ink-400">Preparando tu espacio financiero…</p>
+          <p className="mt-1 text-sm text-ink-400">{t('app.loading')}</p>
         </div>
         <Loader2 className="h-5 w-5 animate-spin text-brand-300" />
       </div>
@@ -51,14 +53,13 @@ function ErrorScreen() {
           <AlertTriangle className="h-6 w-6" />
         </span>
         <h1 className="mt-4 text-lg font-bold text-ink-900 dark:text-white">
-          No se pudieron cargar los datos
+          {t('app.no-se-pudieron-cargar-los-datos')}
         </h1>
         <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
-          {error ?? 'Ha ocurrido un error inesperado al leer el almacenamiento local.'}
+          {error ?? t('app.ha-ocurrido-un-error-inesperado-al-leer-el-almac')}
         </p>
         <p className="mt-2 text-xs text-ink-400">
-          Restablecer borrará esta base de datos local. Si tienes una copia de seguridad, podrás
-          restaurarla después desde Ajustes.
+          {t('app.restablecer-borrara-esta-base-de-datos-local-si')}
         </p>
         <Button
           className="mt-5"
@@ -66,7 +67,7 @@ function ErrorScreen() {
           onClick={() => void wipeAndReset()}
           icon={<RotateCcw className="h-4 w-4" />}
         >
-          Restablecer aplicación
+          {t('app.restablecer-aplicacion')}
         </Button>
       </Card>
     </div>
@@ -113,8 +114,8 @@ function MainApp() {
     downloadBackup(data);
     updateSettings({ lastBackupAt: new Date().toISOString() });
     toast.info(
-      'Copia de seguridad semanal',
-      'Se ha descargado una copia automática en tu carpeta de descargas.',
+      t('store.weeklyBackup'),
+      t('store.weeklyBackupDetail'),
     );
   }, [status, data, encrypted, updateSettings]);
 

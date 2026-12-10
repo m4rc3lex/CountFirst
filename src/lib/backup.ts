@@ -2,6 +2,8 @@ import type { AppData } from '../types';
 import { ensureDataShape } from './seed';
 import { downloadFile } from './csv';
 import { decryptWithKey, deriveKeyFromSalt, encryptWithKey } from './crypto';
+import { t } from '../i18n';
+
 
 export const BACKUP_APP = 'countfirst';
 
@@ -26,10 +28,10 @@ function parseObject(text: string): Record<string, unknown> {
   try {
     parsed = JSON.parse(text);
   } catch {
-    throw new Error('El archivo no es un JSON válido.');
+    throw new Error(t('lib.el-archivo-no-es-un-json-valido'));
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error('El archivo no contiene datos de CountFirst.');
+    throw new Error(t('lib.el-archivo-no-contiene-datos-de-countfirst'));
   }
   return parsed as Record<string, unknown>;
 }
@@ -40,11 +42,11 @@ function isEncryptedEnvelope(obj: Record<string, unknown>): boolean {
 
 function validateData(raw: unknown): AppData {
   if (!raw || typeof raw !== 'object') {
-    throw new Error('El archivo no contiene datos de CountFirst.');
+    throw new Error(t('lib.el-archivo-no-contiene-datos-de-countfirst'));
   }
   const candidate = raw as Partial<AppData>;
   if (!Array.isArray(candidate.accounts)) {
-    throw new Error('El archivo no parece una copia de seguridad de CountFirst.');
+    throw new Error(t('lib.el-archivo-no-parece-una-copia-de-seguridad-de-c'));
   }
   const data = ensureDataShape(candidate);
   if (
@@ -52,7 +54,7 @@ function validateData(raw: unknown): AppData {
     data.transactions.length === 0 &&
     data.categories.length === 0
   ) {
-    throw new Error('La copia de seguridad está vacía o dañada.');
+    throw new Error(t('lib.la-copia-de-seguridad-esta-vacia-o-danada'));
   }
   return data;
 }
@@ -120,7 +122,7 @@ export function inspectBackupJson(text: string): BackupPayload {
 export function parseBackupJson(text: string): AppData {
   const payload = inspectBackupJson(text);
   if (payload.kind === 'encrypted') {
-    throw new Error('La copia está cifrada. Introduce la contraseña maestra para restaurarla.');
+    throw new Error(t('lib.la-copia-esta-cifrada-introduce-la-contrasena-ma'));
   }
   return payload.data;
 }
@@ -139,13 +141,13 @@ export async function decryptBackupJson(
   try {
     plain = await decryptWithKey(payload.payload, key);
   } catch {
-    throw new Error('Contraseña incorrecta o copia de seguridad dañada.');
+    throw new Error(t('lib.contrasena-incorrecta-o-copia-de-seguridad-danad'));
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(plain);
   } catch {
-    throw new Error('La copia de seguridad está dañada.');
+    throw new Error(t('lib.la-copia-de-seguridad-esta-danada'));
   }
   return { data: validateData(parsed), encryption: { key, salt: payload.salt } };
 }

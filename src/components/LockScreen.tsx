@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { KeyRound, ShieldAlert, Trash2, Loader2 } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { Button, Input, Modal } from './ui';
+import { t } from '../i18n';
+
 
 export function LockScreen() {
   const unlock = useAppStore((s) => s.unlock);
@@ -37,8 +39,8 @@ export function LockScreen() {
           </h1>
           <p className="mt-1 max-w-xs text-center text-sm text-ink-400">
             {recoveryMode
-              ? 'Hemos encontrado una copia de seguridad cifrada. Introduce su contraseña para restaurarla.'
-              : 'Tus finanzas, cifradas y solo tuyas.'}
+              ? t('lock.hemos-encontrado-una-copia-de-seguridad-cifrada')
+              : t('lock.tus-finanzas-cifradas-y-solo-tuyas')}
           </p>
         </div>
 
@@ -50,14 +52,14 @@ export function LockScreen() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
               <KeyRound className="h-4 w-4" />
             </span>
-            Introduce tu contraseña
+            {t('lock.introduce-tu-contrasena')}
           </div>
           <Input
             autoFocus
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Contraseña maestra"
+            placeholder={t('lock.contrasena-maestra')}
             autoComplete="current-password"
             className="border-white/10 bg-white/[0.05] text-white placeholder:text-ink-500 focus:border-brand-400"
           />
@@ -67,7 +69,7 @@ export function LockScreen() {
             </p>
           )}
           <Button type="submit" className="mt-4 w-full" size="lg" loading={busy} disabled={!password}>
-            Desbloquear
+            {t('lock.desbloquear')}
           </Button>
         </form>
 
@@ -76,51 +78,50 @@ export function LockScreen() {
           onClick={() => setShowWipe(true)}
           className="mx-auto mt-6 block text-xs text-ink-500 underline-offset-4 hover:text-ink-300 hover:underline"
         >
-          He olvidado la contraseña
+          {t('lock.he-olvidado-la-contrasena')}
         </button>
         <p className="mt-2 flex items-center justify-center gap-1.5 text-center text-[11px] text-ink-600">
           <Loader2 className="h-3 w-3 opacity-0" />
-          Sin la contraseña no es posible recuperar los datos.
+          {t('lock.sin-la-contrasena-no-es-posible-recuperar-los-da')}
         </p>
       </div>
 
       <Modal
         open={showWipe}
         onClose={() => setShowWipe(false)}
-        title="Restablecer la aplicación"
+        title={t('lock.restablecer-la-aplicacion')}
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setShowWipe(false)}>
-              Cancelar
+              {t('common.cancel')}
             </Button>
             <Button
               variant="danger"
-              disabled={confirmText !== 'BORRAR'}
+              disabled={confirmText !== t('lock.borrar')}
               onClick={async () => {
                 await wipeAndReset();
                 setShowWipe(false);
               }}
               icon={<Trash2 className="h-4 w-4" />}
             >
-              Borrar todo
+              {t('lock.borrar-todo')}
             </Button>
           </>
         }
       >
         <p className="text-sm text-ink-600 dark:text-ink-300">
-          Si no recuerdas la contraseña, la única salida es borrar el almacén cifrado y empezar de
-          cero. <strong>Esta acción es irreversible.</strong>
+          {t('lock.si-no-recuerdas-la-contrasena-la-unica-salida-es')} <strong>{t('lock.esta-accion-es-irreversible')}</strong>
         </p>
         <div className="mt-4">
           <label className="label" htmlFor="wipe-confirm">
-            Escribe <span className="font-mono text-rose-500">BORRAR</span> para confirmar
+            {t('lock.escribe')} <span className="font-mono text-rose-500">{t('lock.borrar')}</span> {t('lock.para-confirmar')}
           </label>
           <Input
             id="wipe-confirm"
             value={confirmText}
             onChange={(e) => setConfirmText(e.target.value)}
-            placeholder="BORRAR"
+            placeholder={t('lock.borrar')}
           />
         </div>
       </Modal>

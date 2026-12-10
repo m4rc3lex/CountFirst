@@ -14,7 +14,7 @@ import {
 import { useAppStore } from '../../store/useAppStore';
 import { downloadBackup } from '../../lib/backup';
 import { downloadFile, transactionsToCsv } from '../../lib/csv';
-import { formatDate } from '../../lib/dates';
+import { formatDateMedium, getActiveLocaleTag } from '../../lib/dates';
 import {
   chooseAutoBackupFile,
   disableAutoBackup,
@@ -26,16 +26,18 @@ import { Badge, Button, Card, ConfirmDialog } from '../../components/ui';
 import { RestoreBackupDialog } from '../../components/RestoreBackupDialog';
 import { toast } from '../../store/useToast';
 import { ImportWizard } from '../import/ImportWizard';
+import { t } from '../../i18n';
+
 
 function formatBytes(bytes: number): string {
-  if (!bytes) return '0 KB';
+  if (!bytes) return t('data.0-kb');
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function formatDateTime(iso: string | null): string {
-  if (!iso) return 'Todavía no se ha escrito';
-  return new Date(iso).toLocaleString('es-ES', {
+  if (!iso) return t('data.todavia-no-se-ha-escrito');
+  return new Date(iso).toLocaleString(getActiveLocaleTag(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
@@ -80,7 +82,7 @@ export function DataSettings() {
   const backup = () => {
     downloadBackup(data);
     updateSettings({ lastBackupAt: new Date().toISOString() });
-    toast.success('Copia de seguridad descargada', 'Guárdala en un lugar seguro.');
+    toast.success(t('data.copia-de-seguridad-descargada'), t('data.guardala-en-un-lugar-seguro'));
   };
 
   const exportCsv = () => {
@@ -90,7 +92,7 @@ export function DataSettings() {
       csv,
       'text/csv;charset=utf-8',
     );
-    toast.success('Movimientos exportados', 'Se ha descargado el CSV completo.');
+    toast.success(t('data.movimientos-exportados'), t('data.se-ha-descargado-el-csv-completo'));
   };
 
   const enableAutoBackup = async () => {
@@ -100,14 +102,14 @@ export function DataSettings() {
       await writeAutoBackupNow();
       await refreshAuto();
       toast.success(
-        'Copia automática activada',
-        'El archivo se actualizará después de cada cambio.',
+        t('data.copia-automatica-activada'),
+        t('data.el-archivo-se-actualizara-despues-de-cada-cambio'),
       );
     } catch (err) {
       if (!(err instanceof DOMException) || err.name !== 'AbortError') {
         toast.error(
-          'No se pudo activar la copia',
-          err instanceof Error ? err.message : 'Ha ocurrido un error inesperado.',
+          t('data.no-se-pudo-activar-la-copia'),
+          err instanceof Error ? err.message : t('store.unexpectedError'),
         );
       }
     } finally {
@@ -131,8 +133,8 @@ export function DataSettings() {
       await disableAutoBackup();
       await refreshAuto();
       toast.info(
-        'Copia automática desactivada',
-        'El archivo existente se conserva en tu disco.',
+        t('data.copia-automatica-desactivada'),
+        t('data.el-archivo-existente-se-conserva-en-tu-disco'),
       );
     } finally {
       setAutoBusy(false);
@@ -143,10 +145,10 @@ export function DataSettings() {
     const enabled = !data.settings.autoDownloadBackup;
     updateSettings({ autoDownloadBackup: enabled });
     toast.success(
-      enabled ? 'Descarga semanal activada' : 'Descarga semanal desactivada',
+      enabled ? t('data.weeklyOn') : t('data.weeklyOff'),
       enabled
-        ? 'Se descargará una copia al abrir la app si han pasado 7 días.'
-        : 'Puedes seguir descargando copias manualmente.',
+        ? t('data.se-descargara-una-copia-al-abrir-la-app-si-han-p')
+        : t('data.manualStillAvailable'),
     );
   };
 
@@ -156,7 +158,7 @@ export function DataSettings() {
       await resetData();
       setResetOpen(false);
       await refreshAuto();
-      toast.success('Aplicación restablecida', 'Puedes empezar de cero.');
+      toast.success(t('data.aplicacion-restablecida'), t('data.puedes-empezar-de-cero'));
     } finally {
       setResetting(false);
     }
@@ -174,19 +176,25 @@ export function DataSettings() {
             <HardDrive className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Almacenamiento local</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('data.almacenamiento-local')}</h3>
             <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-              Todo se guarda en la base de datos del navegador. Borrar los datos del navegador
-              elimina la aplicación.
+              {t('data.todo-se-guarda-en-la-base-de-datos-del-navegador')}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
               <Badge tone="brand">
-                <Database className="h-3 w-3" /> {data.transactions.length} movimientos
+                <Database className="h-3 w-3" />{' '}
+                {data.transactions.length === 1
+                  ? t('tx.countOne', { count: data.transactions.length })
+                  : t('tx.countOther', { count: data.transactions.length })}
               </Badge>
-              <Badge tone="neutral">{data.accounts.length} cuentas</Badge>
+              <Badge tone="neutral">
+                {data.accounts.length === 1
+                  ? t('accounts.countOne', { count: data.accounts.length })
+                  : t('accounts.countOther', { count: data.accounts.length })}
+              </Badge>
               {storage && (
                 <span className="text-ink-500 dark:text-ink-400">
-                  Uso aproximado: {formatBytes(storage.usage)} de {formatBytes(storage.quota)}
+                  {t('data.uso-aproximado')} {formatBytes(storage.usage)} de {formatBytes(storage.quota)}
                 </span>
               )}
             </div>
@@ -202,27 +210,24 @@ export function DataSettings() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
-                Copia automática en disco
+                {t('data.copia-automatica-en-disco')}
               </h3>
               {autoRow && (
                 <Badge tone={needsPermission ? 'warning' : 'success'}>
-                  {needsPermission ? 'Reconectar' : 'Activa'}
+                  {needsPermission ? t('data.reconnect') : t('common.active')}
                 </Badge>
               )}
-              {autoRow && encrypted && <Badge tone="brand">Cifrada</Badge>}
+              {autoRow && encrypted && <Badge tone="brand">{t('data.cifrada')}</Badge>}
             </div>
             <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-              CountFirst actualiza un archivo JSON fuera del navegador después de cada cambio. El
-              archivo sobrevive aunque borres los datos del navegador.
+              {t('data.countfirst-actualiza-un-archivo-json-fuera-del-n')}
             </p>
 
             {!supported ? (
               <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-500/20 dark:bg-amber-500/10">
                 <p className="text-xs text-amber-800 dark:text-amber-200">
-                  Este navegador no permite escribir archivos automáticamente. Para la copia
-                  automática usa <strong>Chrome</strong> o <strong>Edge</strong>. Como alternativa
-                  puedes activar una descarga de seguridad cada 7 días
-                  {encrypted ? ' (se pausa mientras el cifrado esté activo)' : ''}.
+                  {t('data.este-navegador-no-permite-escribir-archivos-auto')} <strong>{t('data.chrome')}</strong> o <strong>{t('data.edge')}</strong>{t('data.como-alternativa-puedes-activar-una-descarga-de')}
+                  {encrypted ? t('data.se-pausa-mientras-el-cifrado-este-activo') : ''}.
                 </p>
                 <Button
                   variant={data.settings.autoDownloadBackup ? 'primary' : 'outline'}
@@ -231,8 +236,8 @@ export function DataSettings() {
                   icon={<Download className="h-4 w-4" />}
                 >
                   {data.settings.autoDownloadBackup
-                    ? 'Descarga semanal activada'
-                    : 'Activar descarga semanal'}
+                    ? t('data.weeklyOn')
+                    : t('data.weeklyEnable')}
                 </Button>
               </div>
             ) : autoRow ? (
@@ -242,11 +247,11 @@ export function DataSettings() {
                     {autoRow.name}
                   </p>
                   <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">
-                    Última escritura: {formatDateTime(autoRow.lastWriteAt)}
+                    {t('data.ultima-escritura')} {formatDateTime(autoRow.lastWriteAt)}
                   </p>
                   {needsPermission && (
                     <p className="mt-1 text-[11px] font-medium text-amber-600 dark:text-amber-300">
-                      El navegador necesita que vuelvas a conceder permiso al archivo.
+                      {t('data.el-navegador-necesita-que-vuelvas-a-conceder-per')}
                     </p>
                   )}
                   {autoRow.lastError && (
@@ -261,21 +266,21 @@ export function DataSettings() {
                     loading={autoBusy}
                     icon={<RefreshCw className="h-4 w-4" />}
                   >
-                    {needsPermission ? 'Reconectar y guardar' : 'Guardar ahora'}
+                    {needsPermission ? t('data.reconectar-y-guardar') : t('data.guardar-ahora')}
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => void enableAutoBackup()}
                     disabled={autoBusy}
                   >
-                    Cambiar archivo
+                    {t('data.cambiar-archivo')}
                   </Button>
                   <Button
                     variant="ghost"
                     onClick={() => void disableAuto()}
                     disabled={autoBusy}
                   >
-                    Desactivar
+                    {t('data.desactivar')}
                   </Button>
                 </div>
               </div>
@@ -286,15 +291,13 @@ export function DataSettings() {
                   loading={autoBusy}
                   icon={<FolderOpen className="h-4 w-4" />}
                 >
-                  Elegir archivo y activar
+                  {t('data.elegir-archivo-y-activar')}
                 </Button>
               </div>
             )}
 
             <p className="mt-3 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
-              Guarda el archivo en una carpeta segura (por ejemplo, Documentos). Si borras todos los
-              datos del navegador, vuelve a CountFirst y restaura la copia una vez. La copia
-              automática sigue el cifrado de la app.
+              {t('data.guarda-el-archivo-en-una-carpeta-segura-por-ejem')}
             </p>
           </div>
         </div>
@@ -307,33 +310,31 @@ export function DataSettings() {
               <FileJson className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Copia manual</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('data.copia-manual')}</h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Exporta todos tus datos en JSON. Incluye cuentas, movimientos, categorías,
-                presupuestos, metas, deudas y tasas.
+                {t('data.exporta-todos-tus-datos-en-json-incluye-cuentas')}
               </p>
             </div>
           </div>
           {data.settings.lastBackupAt && (
             <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
-              Última copia: {formatDate(data.settings.lastBackupAt.slice(0, 10), "d 'de' MMMM 'de' yyyy")}
+              {t('data.ultima-copia')} {formatDateMedium(data.settings.lastBackupAt.slice(0, 10))}
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
             <Button onClick={backup} icon={<Download className="h-4 w-4" />}>
-              Descargar backup JSON
+              {t('data.descargar-backup-json')}
             </Button>
             <Button
               variant="outline"
               onClick={() => setRestoreOpen(true)}
               icon={<Upload className="h-4 w-4" />}
             >
-              Restaurar copia
+              {t('data.restaurar-copia')}
             </Button>
           </div>
           <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
-            La restauración reemplaza todos los datos actuales. Las copias manuales no están
-            cifradas, aunque el cifrado esté activo.
+            {t('data.la-restauracion-reemplaza-todos-los-datos-actual')}
           </p>
         </Card>
 
@@ -343,23 +344,22 @@ export function DataSettings() {
               <FileSpreadsheet className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">CSV</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('data.csv')}</h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Exporta movimientos para Excel o importa el extracto de tu banco con el asistente
-                de columnas.
+                {t('data.exporta-movimientos-para-excel-o-importa-el-extr')}
               </p>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button variant="outline" onClick={exportCsv} icon={<Download className="h-4 w-4" />}>
-              Exportar movimientos
+              {t('data.exportar-movimientos')}
             </Button>
             <Button onClick={() => setImportWizardOpen(true)} icon={<Upload className="h-4 w-4" />}>
-              Importar CSV
+              {t('data.importar-csv')}
             </Button>
           </div>
           <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
-            El asistente detecta fechas e importes automáticamente y evita duplicados.
+            {t('data.el-asistente-detecta-fechas-e-importes-automatic')}
           </p>
         </Card>
       </div>
@@ -370,10 +370,9 @@ export function DataSettings() {
             <Trash2 className="h-5 w-5" />
           </span>
           <div className="flex-1">
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Zona de peligro</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('data.zona-de-peligro')}</h3>
             <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-              Restablece CountFirst a su estado inicial. Se eliminarán todas las cuentas,
-              movimientos, presupuestos, metas y deudas.
+              {t('data.restablece-countfirst-a-su-estado-inicial-se-eli')}
             </p>
             <Button
               variant="danger"
@@ -381,7 +380,7 @@ export function DataSettings() {
               onClick={() => setResetOpen(true)}
               icon={<RotateCcw className="h-4 w-4" />}
             >
-              Restablecer aplicación
+              {t('app.restablecer-aplicacion')}
             </Button>
           </div>
         </div>
@@ -395,28 +394,26 @@ export function DataSettings() {
         onClose={() => setResetOpen(false)}
         onConfirm={() => void confirmReset()}
         loading={resetting}
-        title="Restablecer todos los datos"
-        confirmLabel="Sí, borrar todo"
+        title={t('data.restablecer-todos-los-datos')}
+        confirmLabel={t('data.si-borrar-todo')}
         message={
           <div>
             <p>
-              Se eliminarán <strong>todas tus cuentas y movimientos</strong>, además de
-              presupuestos, metas y deudas.
+              {t('data.se-eliminaran')} <strong>{t('data.todas-tus-cuentas-y-movimientos')}</strong>{t('data.ademas-de-presupuestos-metas-y-deudas')}
             </p>
             <p className="mt-2 text-xs text-ink-500">
-              Las categorías y los ajustes se conservan. La copia automática se desactivará, pero el
-              archivo existente no se borrará.
+              {t('data.las-categorias-y-los-ajustes-se-conservan-la-cop')}
             </p>
             <p className="mt-2 text-xs text-ink-500">
               {data.settings.lastBackupAt
-                ? 'Puedes restaurar la última copia manual desde este panel.'
-                : 'No hay ninguna copia de seguridad manual reciente.'}
+                ? t('data.puedes-restaurar-la-ultima-copia-manual-desde-es')
+                : t('data.no-hay-ninguna-copia-de-seguridad-manual-recient')}
             </p>
           </div>
         }
       />
 
-      <p className="sr-only">Datos almacenados localmente.</p>
+      <p className="sr-only">{t('data.datos-almacenados-localmente')}</p>
     </div>
   );
 }

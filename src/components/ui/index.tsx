@@ -28,6 +28,9 @@ import { AppIcon, ICON_NAMES } from '../../lib/icons';
 import { COLOR_PALETTE } from '../../lib/currencies';
 import { useToastStore } from '../../store/useToast';
 import { formatMoney } from '../../lib/money';
+import { t } from '../../i18n';
+import { getActiveLocaleTag } from '../../lib/dates';
+
 
 export const cn = (...values: Parameters<typeof clsx>): string => clsx(values);
 
@@ -247,7 +250,7 @@ export function SearchInput({
           type="button"
           onClick={() => onChange('')}
           className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-400 hover:bg-ink-100 dark:hover:bg-white/10"
-          aria-label="Limpiar búsqueda"
+          aria-label={t('ui.limpiar-busqueda')}
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -335,7 +338,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/10 dark:hover:text-white"
-                aria-label="Cerrar"
+                aria-label={t('common.close')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -360,7 +363,7 @@ export function ConfirmDialog({
   onConfirm,
   title,
   message,
-  confirmLabel = 'Eliminar',
+  confirmLabel = t('common.delete'),
   tone = 'danger',
   loading,
 }: {
@@ -382,7 +385,7 @@ export function ConfirmDialog({
       footer={
         <>
           <Button variant="ghost" onClick={onClose} disabled={loading}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={onConfirm} loading={loading}>
             {confirmLabel}
@@ -598,7 +601,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (col
             value === color && 'ring-2 ring-ink-400 dark:ring-white/50',
           )}
           style={{ backgroundColor: color }}
-          aria-label={`Color ${color}`}
+          aria-label={t('ui.colorLabel', { color })}
         >
           {value === color && <Check className="h-4 w-4 text-white drop-shadow" />}
         </button>
@@ -709,24 +712,24 @@ export function Toasts() {
   const dismiss = useToastStore((s) => s.dismiss);
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[70] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:right-6 sm:left-auto sm:items-end">
-      {toasts.map((t) => (
+      {toasts.map((item) => (
         <div
-          key={t.id}
+          key={item.id}
           className={cn(
             'pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border bg-white p-3.5 shadow-xl animate-slide-up dark:bg-[#111728]',
-            toastStyles[t.kind].wrap,
+            toastStyles[item.kind].wrap,
           )}
         >
-          <div className="mt-0.5 shrink-0">{toastStyles[t.kind].icon}</div>
+          <div className="mt-0.5 shrink-0">{toastStyles[item.kind].icon}</div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-ink-900 dark:text-white">{t.title}</p>
-            {t.message && <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{t.message}</p>}
+            <p className="text-sm font-semibold text-ink-900 dark:text-white">{item.title}</p>
+            {item.message && <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{item.message}</p>}
           </div>
           <button
             type="button"
-            onClick={() => dismiss(t.id)}
+            onClick={() => dismiss(item.id)}
             className="shrink-0 rounded-md p-1 text-ink-400 hover:bg-ink-100 dark:hover:bg-white/10"
-            aria-label="Cerrar aviso"
+            aria-label={t('ui.cerrar-aviso')}
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -785,7 +788,7 @@ export function Tooltip({
 /*                              Date helpers UI                               */
 /* -------------------------------------------------------------------------- */
 
-const localeContext = createContext('es-ES');
+const localeContext = createContext(getActiveLocaleTag());
 export function LocaleProvider({ locale, children }: { locale: string; children: ReactNode }) {
   return <localeContext.Provider value={locale}>{children}</localeContext.Provider>;
 }

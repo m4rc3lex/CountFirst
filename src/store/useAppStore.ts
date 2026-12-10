@@ -178,7 +178,7 @@ export const useAppStore = create<AppStore>((set, get) => {
         });
       })
       .catch((err) => {
-        console.error('Error guardando los datos', err);
+        console.error(tActive('store.error-guardando-los-datos'), err);
         set({ error: tActive('store.saveFailed') });
       });
     return writeChain;
@@ -255,7 +255,7 @@ export const useAppStore = create<AppStore>((set, get) => {
                 });
                 return;
               } catch (err) {
-                console.error('No se pudo leer la copia automática', err);
+                console.error(tActive('store.no-se-pudo-leer-la-copia-automatica'), err);
               }
             }
 
@@ -386,7 +386,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       try {
         await disableAutoBackup();
       } catch (err) {
-        console.error('No se pudo desactivar la copia automática', err);
+        console.error(tActive('store.no-se-pudo-desactivar-la-copia-automatica'), err);
       }
       const data = createResetData(get().data?.settings);
       applyLocale(data.settings.language, data.settings.locale);
@@ -443,7 +443,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       try {
         await disableAutoBackup();
       } catch (err) {
-        console.error('No se pudo desactivar la copia automática', err);
+        console.error(tActive('store.no-se-pudo-desactivar-la-copia-automatica'), err);
       }
       const data = createResetData(get().data?.settings);
       applyLocale(data.settings.language, data.settings.locale);

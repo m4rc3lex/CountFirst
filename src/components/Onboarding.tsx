@@ -23,10 +23,10 @@ import { useI18n } from '../i18n/useI18n';
 import { LANGUAGES, localeForLanguage, type Language } from '../i18n/config';
 
 const FEATURES = [
-  { icon: Wallet, title: 'Cuentas y transferencias', text: 'Bancos, efectivo, tarjetas e inversión.' },
-  { icon: PieChart, title: 'Presupuestos y gráficas', text: 'Controla tus gastos con informes claros.' },
-  { icon: CloudOff, title: 'Todo local', text: 'Sin cuentas, sin nube y sin telemetría.' },
-  { icon: ShieldCheck, title: 'Cifrado opcional', text: 'Protege tus datos con una contraseña.' },
+  { icon: Wallet, titleKey: 'onboarding.cuentas-y-transferencias', textKey: 'onboarding.bancos-efectivo-tarjetas-e-inversion' },
+  { icon: PieChart, titleKey: 'onboarding.presupuestos-y-graficas', textKey: 'onboarding.controla-tus-gastos-con-informes-claros' },
+  { icon: CloudOff, titleKey: 'onboarding.todo-local', textKey: 'onboarding.sin-cuentas-sin-nube-y-sin-telemetria' },
+  { icon: ShieldCheck, titleKey: 'onboarding.cifrado-opcional', textKey: 'onboarding.protege-tus-datos-con-una-contrasena' },
 ];
 
 export function Onboarding() {
@@ -63,9 +63,9 @@ export function Onboarding() {
           createdAt: new Date().toISOString(),
         });
       });
-      toast.success('¡Todo listo!', 'Tu primera cuenta se ha creado.');
+      toast.success(t('onboarding.todo-listo'), t('onboarding.tu-primera-cuenta-se-ha-creado'));
     } else {
-      toast.success('¡Bienvenido a CountFirst!', 'Puedes crear tu primera cuenta cuando quieras.');
+      toast.success(t('onboarding.bienvenido-a-countfirst'), t('onboarding.puedes-crear-tu-primera-cuenta-cuando-quieras'));
     }
   };
 
@@ -84,29 +84,28 @@ export function Onboarding() {
               <p className="text-lg font-bold text-white">
                 Count<span className="text-brand-300">First</span>
               </p>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-ink-400">Finanzas locales</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-ink-400">{t('app.tagline')}</p>
             </div>
           </div>
           <h1 className="mt-16 max-w-md text-4xl font-bold leading-tight text-white text-balance">
-            Toma el control de tu dinero, sin renunciar a tu privacidad.
+            {t('onboarding.toma-el-control-de-tu-dinero-sin-renunciar-a-tu')}
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-300">
-            Un gestor de finanzas completo que funciona íntegramente en tu navegador. Sin registros,
-            sin servidores y sin sorpresas.
+            {t('onboarding.un-gestor-de-finanzas-completo-que-funciona-inte')}
           </p>
 
           <div className="mt-10 grid max-w-md grid-cols-2 gap-3">
             {FEATURES.map((feature) => (
-              <div key={feature.title} className="rounded-xl border border-white/[0.07] bg-white/[0.04] p-3.5">
+              <div key={feature.titleKey} className="rounded-xl border border-white/[0.07] bg-white/[0.04] p-3.5">
                 <feature.icon className="h-4.5 w-4.5 text-brand-300" style={{ height: 18, width: 18 }} />
-                <p className="mt-2 text-xs font-semibold text-white">{feature.title}</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-ink-400">{feature.text}</p>
+                <p className="mt-2 text-xs font-semibold text-white">{t(feature.titleKey)}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-ink-400">{t(feature.textKey)}</p>
               </div>
             ))}
           </div>
         </div>
         <p className="relative text-[11px] text-ink-500">
-          CountFirst v1.0 — Tus datos nunca salen de este dispositivo.
+          {t('onboarding.countfirst-v1-0-tus-datos-nunca-salen-de-este-di')}
         </p>
       </div>
 
@@ -134,12 +133,11 @@ export function Onboarding() {
           {step === 0 && (
             <div className="animate-fade-in">
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3 py-1 text-[11px] font-semibold text-brand-300">
-                <Sparkles className="h-3 w-3" /> Empieza en menos de un minuto
+                <Sparkles className="h-3 w-3" /> {t('onboarding.empieza-en-menos-de-un-minuto')}
               </div>
-              <h2 className="text-2xl font-bold text-white">Bienvenido a CountFirst</h2>
+              <h2 className="text-2xl font-bold text-white">{t('onboarding.bienvenido-a-countfirst-2')}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-300">
-                Configura lo esencial y empieza a registrar movimientos. Podrás cambiar todo esto
-                más tarde desde Ajustes.
+                {t('onboarding.configura-lo-esencial-y-empieza-a-registrar-movi')}
               </p>
 
               <div className="mt-6 space-y-3">
@@ -158,7 +156,7 @@ export function Onboarding() {
                     ))}
                   </Select>
                 </Field>
-                <Field label="Moneda base">
+                <Field label={t('general.baseCurrency')}>
                   <Select value={baseCurrency} onChange={(e) => setBaseCurrency(e.target.value)}>
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -167,7 +165,7 @@ export function Onboarding() {
                     ))}
                   </Select>
                 </Field>
-                <Field label="Tema">
+                <Field label={t('common.theme')}>
                   <div className="grid grid-cols-3 gap-2">
                     {(['light', 'dark', 'system'] as const).map((option) => (
                       <button
@@ -181,7 +179,7 @@ export function Onboarding() {
                             : 'border-white/10 text-ink-300 hover:bg-white/5',
                         )}
                       >
-                        {option === 'light' ? 'Claro' : option === 'dark' ? 'Oscuro' : 'Sistema'}
+                        {option === 'light' ? t('common.light') : option === 'dark' ? t('common.dark') : t('common.system')}
                       </button>
                     ))}
                   </div>
@@ -189,39 +187,38 @@ export function Onboarding() {
               </div>
 
               <Button className="mt-6 w-full" size="lg" onClick={() => setStep(1)} icon={<ArrowRight className="h-4 w-4" />}>
-                Continuar
+                {t('common.continue')}
               </Button>
               <p className="mt-3 text-center text-[11px] text-ink-500">
-                La moneda base se usa para consolidar tus informes. Cada cuenta puede tener su propia
-                moneda.
+                {t('onboarding.la-moneda-base-se-usa-para-consolidar-tus-inform')}
               </p>
               <button
                 type="button"
                 onClick={() => setRestoreOpen(true)}
                 className="mt-4 w-full text-center text-xs text-ink-400 underline-offset-4 hover:text-white hover:underline"
               >
-                ¿Ya usabas CountFirst? Restaurar copia de seguridad
+                {t('onboarding.ya-usabas-countfirst-restaurar-copia-de-segurida')}
               </button>
             </div>
           )}
 
           {step === 1 && (
             <div className="animate-fade-in">
-              <h2 className="text-2xl font-bold text-white">Tu primera cuenta</h2>
+              <h2 className="text-2xl font-bold text-white">{t('onboarding.tu-primera-cuenta')}</h2>
               <p className="mt-2 text-sm text-ink-300">
-                Crea la cuenta desde la que quieres empezar. Puedes añadir más después.
+                {t('onboarding.crea-la-cuenta-desde-la-que-quieres-empezar-pued')}
               </p>
 
               <div className="mt-5 space-y-4">
-                <Field label="Nombre" required>
+                <Field label={t('common.name')} required>
                   <Input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Cuenta principal"
+                    placeholder={t('onboarding.defaultAccountName')}
                     className="border-white/10 bg-white/[0.05] text-white placeholder:text-ink-500"
                   />
                 </Field>
-                <Field label="Tipo">
+                <Field label={t('common.type')}>
                   <Select
                     value={type}
                     onChange={(e) => setType(e.target.value as AccountType)}
@@ -235,7 +232,7 @@ export function Onboarding() {
                   </Select>
                 </Field>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="Moneda">
+                  <Field label={t('common.currency')}>
                     <Select
                       value={currency}
                       onChange={(e) => setCurrency(e.target.value)}
@@ -248,7 +245,7 @@ export function Onboarding() {
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Saldo inicial" hint="Puede ser negativo">
+                  <Field label={t('onboarding.saldo-inicial')} hint={t('onboarding.puede-ser-negativo')}>
                     <Input
                       inputMode="decimal"
                       value={initial}
@@ -258,10 +255,10 @@ export function Onboarding() {
                   </Field>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Field label="Color">
+                  <Field label={t('common.color')}>
                     <ColorPicker value={color} onChange={setColor} />
                   </Field>
-                  <Field label="Icono">
+                  <Field label={t('common.icon')}>
                     <IconPicker value={icon} onChange={setIcon} />
                   </Field>
                 </div>
@@ -269,10 +266,10 @@ export function Onboarding() {
 
               <div className="mt-6 flex gap-2">
                 <Button variant="ghost" onClick={() => setStep(0)} icon={<ArrowLeft className="h-4 w-4" />} className="text-ink-300 hover:bg-white/10 hover:text-white">
-                  Atrás
+                  {t('common.back')}
                 </Button>
                 <Button className="flex-1" size="lg" onClick={() => setStep(2)} icon={<ArrowRight className="h-4 w-4" />}>
-                  Continuar
+                  {t('common.continue')}
                 </Button>
               </div>
               <button
@@ -280,7 +277,7 @@ export function Onboarding() {
                 onClick={() => setStep(2)}
                 className="mt-3 w-full text-center text-xs text-ink-500 underline-offset-4 hover:text-ink-300 hover:underline"
               >
-                Omitir por ahora
+                {t('onboarding.omitir-por-ahora')}
               </button>
             </div>
           )}
@@ -290,44 +287,44 @@ export function Onboarding() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-300">
                 <Check className="h-6 w-6" />
               </div>
-              <h2 className="mt-4 text-2xl font-bold text-white">Todo preparado</h2>
+              <h2 className="mt-4 text-2xl font-bold text-white">{t('onboarding.todo-preparado')}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-300">
-                Tu moneda base será <strong className="text-white">{baseCurrency}</strong>
+                {t('onboarding.tu-moneda-base-sera')} <strong className="text-white">{baseCurrency}</strong>
                 {name.trim() ? (
                   <>
                     {' '}
-                    y tu primera cuenta <strong className="text-white">{name}</strong> ({currency}).
+                    {t('onboarding.y-tu-primera-cuenta')} <strong className="text-white">{name}</strong> ({currency}).
                   </>
                 ) : null}
               </p>
               <Card className="mt-5 space-y-2 border-white/[0.08] bg-white/[0.04] p-4">
                 <p className="flex items-center gap-2 text-xs text-ink-300">
                   <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  Sin registros ni conexiones: todo se guarda en este navegador.
+                  {t('onboarding.sin-registros-ni-conexiones-todo-se-guarda-en-es')}
                 </p>
                 <p className="flex items-center gap-2 text-xs text-ink-300">
                   <CloudOff className="h-4 w-4 text-brand-300" />
-                  Activa la copia automática en disco desde Ajustes → Datos.
+                  {t('onboarding.activa-la-copia-automatica-en-disco-desde-ajuste')}
                 </p>
                 <p className="flex items-center gap-2 text-xs text-ink-300">
                   <ShieldCheck className="h-4 w-4 text-amber-300" />
-                  Puedes activar el cifrado con contraseña en Ajustes → Seguridad.
+                  {t('onboarding.puedes-activar-el-cifrado-con-contrasena-en-ajus')}
                 </p>
               </Card>
 
               <Button className="mt-6 w-full" size="lg" onClick={() => finish(true)} icon={<Sparkles className="h-4 w-4" />}>
-                Entrar en CountFirst
+                {t('onboarding.entrar-en-countfirst')}
               </Button>
               <div className="mt-3 flex gap-2">
                 <Button variant="ghost" className="flex-1 text-ink-300 hover:bg-white/10 hover:text-white" onClick={() => setStep(1)} icon={<ArrowLeft className="h-4 w-4" />}>
-                  Atrás
+                  {t('common.back')}
                 </Button>
                 <Button variant="outline" className="flex-1 border-white/10 text-ink-300 hover:bg-white/5" onClick={() => finish(false)}>
-                  Empezar sin cuenta
+                  {t('onboarding.empezar-sin-cuenta')}
                 </Button>
               </div>
               <p className="mt-3 text-center text-[11px] text-ink-500">
-                Saldo inicial: {toAmountInput(parseAmount(initial) ?? 0)} {currency}
+                {t('onboarding.saldo-inicial-2')} {toAmountInput(parseAmount(initial) ?? 0)} {currency}
               </p>
             </div>
           )}

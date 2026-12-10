@@ -1,0 +1,608 @@
+{
+  "ui.colorLabel": {
+    "es": "Color {color}",
+    "en": "Color {color}",
+    "pt": "Cor {color}",
+    "fr": "Couleur {color}"
+  },
+  "import.column": {
+    "es": "Columna {number}",
+    "en": "Column {number}",
+    "pt": "Coluna {number}",
+    "fr": "Colonne {number}"
+  },
+  "import.summaryOne": {
+    "es": "{count} movimiento importado en {account}.",
+    "en": "{count} transaction imported to {account}.",
+    "pt": "{count} movimento importado em {account}.",
+    "fr": "{count} transaction importée dans {account}."
+  },
+  "import.summaryOther": {
+    "es": "{count} movimientos importados en {account}.",
+    "en": "{count} transactions imported to {account}.",
+    "pt": "{count} movimentos importados em {account}.",
+    "fr": "{count} transactions importées dans {account}."
+  },
+  "transfer.sentAmount": {
+    "es": "Importe enviado",
+    "en": "Amount sent",
+    "pt": "Valor enviado",
+    "fr": "Montant envoyé"
+  },
+  "transfer.receivedAmount": {
+    "es": "Importe recibido",
+    "en": "Amount received",
+    "pt": "Valor recebido",
+    "fr": "Montant reçu"
+  },
+  "transfer.fee": {
+    "es": "Comisión",
+    "en": "Fee",
+    "pt": "Comissão",
+    "fr": "Frais"
+  },
+  "accounts.deleteTitle": {
+    "es": "Eliminar {name}",
+    "en": "Delete {name}",
+    "pt": "Excluir {name}",
+    "fr": "Supprimer {name}"
+  },
+  "dash.postedDetailOne": {
+    "es": "{name} · {count} apunte",
+    "en": "{name} · {count} entry",
+    "pt": "{name} · {count} lançamento",
+    "fr": "{name} · {count} écriture"
+  },
+  "dash.postedDetailOther": {
+    "es": "{name} · {count} apuntes",
+    "en": "{name} · {count} entries",
+    "pt": "{name} · {count} lançamentos",
+    "fr": "{name} · {count} écritures"
+  },
+  "debts.payTo": {
+    "es": "Pagar a {name}",
+    "en": "Pay {name}",
+    "pt": "Pagar a {name}",
+    "fr": "Payer {name}"
+  },
+  "debts.collectFrom": {
+    "es": "Cobrar de {name}",
+    "en": "Collect from {name}",
+    "pt": "Cobrar de {name}",
+    "fr": "Encaisser de {name}"
+  },
+  "debts.pendingAmount": {
+    "es": "Pendiente: {amount}",
+    "en": "Pending: {amount}",
+    "pt": "Pendente: {amount}",
+    "fr": "En attente : {amount}"
+  },
+  "debts.dueDate": {
+    "es": "· vence {date}",
+    "en": "· due {date}",
+    "pt": "· vence {date}",
+    "fr": "· échéance {date}"
+  },
+  "debts.annualRate": {
+    "es": "· {rate}% anual",
+    "en": "· {rate}% per year",
+    "pt": "· {rate}% ao ano",
+    "fr": "· {rate}% par an"
+  },
+  "debts.settled": {
+    "es": "Saldada",
+    "en": "Settled",
+    "pt": "Liquidada",
+    "fr": "Réglée"
+  },
+  "debts.paidPercent": {
+    "es": "{percent} pagado",
+    "en": "{percent} paid",
+    "pt": "{percent} pago",
+    "fr": "{percent} payé"
+  },
+  "goals.contributeTo": {
+    "es": "Aportar a {name}",
+    "en": "Contribute to {name}",
+    "pt": "Contribuir para {name}",
+    "fr": "Verser sur {name}"
+  },
+  "goals.remainingToGoal": {
+    "es": "Te faltan {amount} para completar la meta.",
+    "en": "You need {amount} more to reach the goal.",
+    "pt": "Faltam {amount} para completar a meta.",
+    "fr": "Il vous manque {amount} pour atteindre l'objectif."
+  },
+  "goals.daysOverdue": {
+    "es": "Vencida hace {count} d",
+    "en": "Overdue by {count} d",
+    "pt": "Vencida há {count} d",
+    "fr": "En retard de {count} j"
+  },
+  "goals.daysLeftOne": {
+    "es": "{count} día",
+    "en": "{count} day",
+    "pt": "{count} dia",
+    "fr": "{count} jour"
+  },
+  "goals.daysLeftOther": {
+    "es": "{count} días",
+    "en": "{count} days",
+    "pt": "{count} dias",
+    "fr": "{count} jours"
+  },
+  "recurringPage.createdDetailOne": {
+    "es": "{name}: {count} movimiento creado.",
+    "en": "{name}: {count} transaction created.",
+    "pt": "{name}: {count} movimento criado.",
+    "fr": "{name} : {count} transaction créée."
+  },
+  "recurringPage.createdDetailOther": {
+    "es": "{name}: {count} movimientos creados.",
+    "en": "{name}: {count} transactions created.",
+    "pt": "{name}: {count} movimentos criados.",
+    "fr": "{name} : {count} transactions créées."
+  },
+  "tx.countOne": {
+    "es": "{count} movimiento",
+    "en": "{count} transaction",
+    "pt": "{count} movimento",
+    "fr": "{count} transaction"
+  },
+  "tx.countOther": {
+    "es": "{count} movimientos",
+    "en": "{count} transactions",
+    "pt": "{count} movimentos",
+    "fr": "{count} transactions"
+  },
+  "tx.countTotalOne": {
+    "es": "{count} movimiento en total",
+    "en": "{count} transaction in total",
+    "pt": "{count} movimento no total",
+    "fr": "{count} transaction au total"
+  },
+  "tx.countTotalOther": {
+    "es": "{count} movimientos en total",
+    "en": "{count} transactions in total",
+    "pt": "{count} movimentos no total",
+    "fr": "{count} transactions au total"
+  },
+  "tx.backToCurrentMonth": {
+    "es": "Volver al mes actual",
+    "en": "Back to current month",
+    "pt": "Voltar ao mês atual",
+    "fr": "Revenir au mois actuel"
+  },
+  "tx.viewCurrentMonth": {
+    "es": "Ver mes actual",
+    "en": "View current month",
+    "pt": "Ver mês atual",
+    "fr": "Voir le mois actuel"
+  },
+  "common.yesterday": {
+    "es": "Ayer",
+    "en": "Yesterday",
+    "pt": "Ontem",
+    "fr": "Hier"
+  },
+  "common.active": {
+    "es": "Activa",
+    "en": "Active",
+    "pt": "Ativa",
+    "fr": "Active"
+  },
+  "data.reconnect": {
+    "es": "Reconectar",
+    "en": "Reconnect",
+    "pt": "Reconectar",
+    "fr": "Reconnecter"
+  },
+  "dash.vsPrevMonth": {
+    "es": "vs. mes anterior",
+    "en": "vs. previous month",
+    "pt": "vs. mês anterior",
+    "fr": "vs. mois précédent"
+  },
+  "tx.filterAll": {
+    "es": "Todo",
+    "en": "All",
+    "pt": "Tudo",
+    "fr": "Tout"
+  },
+  "common.transfers": {
+    "es": "Transferencias",
+    "en": "Transfers",
+    "pt": "Transferências",
+    "fr": "Virements"
+  },
+  "common.pay": {
+    "es": "Pagar",
+    "en": "Pay",
+    "pt": "Pagar",
+    "fr": "Payer"
+  },
+  "common.collect": {
+    "es": "Cobrar",
+    "en": "Collect",
+    "pt": "Cobrar",
+    "fr": "Encaisser"
+  },
+  "accounts.unarchive": {
+    "es": "Desarchivar",
+    "en": "Unarchive",
+    "pt": "Desarquivar",
+    "fr": "Désarchiver"
+  },
+  "accounts.archivedSuffix": {
+    "es": "· Archivada",
+    "en": "· Archived",
+    "pt": "· Arquivada",
+    "fr": "· Archivé"
+  },
+  "recurringPage.pause": {
+    "es": "Pausar",
+    "en": "Pause",
+    "pt": "Pausar",
+    "fr": "Mettre en pause"
+  },
+  "recurringPage.resume": {
+    "es": "Reanudar",
+    "en": "Resume",
+    "pt": "Retomar",
+    "fr": "Reprendre"
+  },
+  "debts.registerPayment": {
+    "es": "Registrar pago",
+    "en": "Record payment",
+    "pt": "Registrar pagamento",
+    "fr": "Enregistrer le paiement"
+  },
+  "debts.registerCollection": {
+    "es": "Registrar cobro",
+    "en": "Record collection",
+    "pt": "Registrar cobrança",
+    "fr": "Enregistrer l'encaissement"
+  },
+  "debts.creditor": {
+    "es": "Acreedor",
+    "en": "Creditor",
+    "pt": "Credor",
+    "fr": "Créancier"
+  },
+  "debts.debtor": {
+    "es": "Deudor",
+    "en": "Debtor",
+    "pt": "Devedor",
+    "fr": "Débiteur"
+  },
+  "debts.namePlaceholder": {
+    "es": "Ej. Nombre",
+    "en": "e.g. Name",
+    "pt": "Ex. Nome",
+    "fr": "Ex. Nom"
+  },
+  "debts.counterpartyPlaceholder": {
+    "es": "Ej. Banco, familiar…",
+    "en": "e.g. Bank, family…",
+    "pt": "Ex. Banco, familiar…",
+    "fr": "Ex. Banque, famille…"
+  },
+  "debts.linked": {
+    "es": "vinculado",
+    "en": "linked",
+    "pt": "vinculado",
+    "fr": "lié"
+  },
+  "security.enabledTitle": {
+    "es": "Cifrado activado",
+    "en": "Encryption enabled",
+    "pt": "Criptografia ativada",
+    "fr": "Chiffrement activé"
+  },
+  "security.disabledTitle": {
+    "es": "Cifrado desactivado",
+    "en": "Encryption disabled",
+    "pt": "Criptografia desativada",
+    "fr": "Chiffrement désactivé"
+  },
+  "security.protected": {
+    "es": "Protegido",
+    "en": "Protected",
+    "pt": "Protegido",
+    "fr": "Protégé"
+  },
+  "rates.updatedNote": {
+    "es": "Actualizada",
+    "en": "Updated",
+    "pt": "Atualizada",
+    "fr": "Mise à jour"
+  },
+  "shell.encryptedData": {
+    "es": "Datos cifrados",
+    "en": "Encrypted data",
+    "pt": "Dados criptografados",
+    "fr": "Données chiffrées"
+  },
+  "shell.local100": {
+    "es": "100% local",
+    "en": "100% local",
+    "pt": "100% local",
+    "fr": "100% local"
+  },
+  "tx.transferOut": {
+    "es": "Transferencia enviada",
+    "en": "Transfer sent",
+    "pt": "Transferência enviada",
+    "fr": "Virement envoyé"
+  },
+  "tx.transferIn": {
+    "es": "Transferencia recibida",
+    "en": "Transfer received",
+    "pt": "Transferência recebida",
+    "fr": "Virement reçu"
+  },
+  "tx.transferDeleted": {
+    "es": "Transferencia eliminada",
+    "en": "Transfer deleted",
+    "pt": "Transferência excluída",
+    "fr": "Virement supprimé"
+  },
+  "transfer.done": {
+    "es": "Transferencia realizada",
+    "en": "Transfer completed",
+    "pt": "Transferência realizada",
+    "fr": "Virement effectué"
+  },
+  "transfer.updated": {
+    "es": "Transferencia actualizada",
+    "en": "Transfer updated",
+    "pt": "Transferência atualizada",
+    "fr": "Virement mis à jour"
+  },
+  "budgets.alreadyBudgeted": {
+    "es": "· ya presupuestada",
+    "en": "· already budgeted",
+    "pt": "· já orçamentada",
+    "fr": "· déjà budgétée"
+  },
+  "goals.hideHistory": {
+    "es": "Ocultar historial",
+    "en": "Hide history",
+    "pt": "Ocultar histórico",
+    "fr": "Masquer l'historique"
+  },
+  "goals.create": {
+    "es": "Crear meta",
+    "en": "Create goal",
+    "pt": "Criar meta",
+    "fr": "Créer un objectif"
+  },
+  "reports.worth": {
+    "es": "Patrimonio",
+    "en": "Net worth",
+    "pt": "Patrimônio",
+    "fr": "Patrimoine"
+  },
+  "restore.chooseJson": {
+    "es": "Elegir archivo JSON",
+    "en": "Choose JSON file",
+    "pt": "Escolher arquivo JSON",
+    "fr": "Choisir un fichier JSON"
+  },
+  "data.weeklyOn": {
+    "es": "Descarga semanal activada",
+    "en": "Weekly download enabled",
+    "pt": "Download semanal ativado",
+    "fr": "Téléchargement hebdomadaire activé"
+  },
+  "data.weeklyOff": {
+    "es": "Descarga semanal desactivada",
+    "en": "Weekly download disabled",
+    "pt": "Download semanal desativado",
+    "fr": "Téléchargement hebdomadaire désactivé"
+  },
+  "data.weeklyEnable": {
+    "es": "Activar descarga semanal",
+    "en": "Enable weekly download",
+    "pt": "Ativar download semanal",
+    "fr": "Activer le téléchargement hebdomadaire"
+  },
+  "data.manualStillAvailable": {
+    "es": "Puedes seguir descargando copias manualmente.",
+    "en": "You can still download backups manually.",
+    "pt": "Você ainda pode baixar cópias manualmente.",
+    "fr": "Vous pouvez toujours télécharger des sauvegardes manuellement."
+  },
+  "goals.contributionsOne": {
+    "es": "{count} aportación",
+    "en": "{count} contribution",
+    "pt": "{count} contribuição",
+    "fr": "{count} versement"
+  },
+  "goals.contributionsOther": {
+    "es": "{count} aportaciones",
+    "en": "{count} contributions",
+    "pt": "{count} contribuições",
+    "fr": "{count} versements"
+  },
+  "lib.csvDate": {
+    "es": "Fecha",
+    "en": "Date",
+    "pt": "Data",
+    "fr": "Date"
+  },
+  "lib.csvAccount": {
+    "es": "Cuenta",
+    "en": "Account",
+    "pt": "Conta",
+    "fr": "Compte"
+  },
+  "lib.csvType": {
+    "es": "Tipo",
+    "en": "Type",
+    "pt": "Tipo",
+    "fr": "Type"
+  },
+  "lib.csvAmount": {
+    "es": "Importe",
+    "en": "Amount",
+    "pt": "Valor",
+    "fr": "Montant"
+  },
+  "lib.csvCurrency": {
+    "es": "Moneda",
+    "en": "Currency",
+    "pt": "Moeda",
+    "fr": "Devise"
+  },
+  "lib.csvCategory": {
+    "es": "Categoría",
+    "en": "Category",
+    "pt": "Categoria",
+    "fr": "Catégorie"
+  },
+  "lib.csvPayee": {
+    "es": "Beneficiario",
+    "en": "Payee",
+    "pt": "Beneficiário",
+    "fr": "Bénéficiaire"
+  },
+  "lib.csvDescription": {
+    "es": "Descripción",
+    "en": "Description",
+    "pt": "Descrição",
+    "fr": "Description"
+  },
+  "lib.csvTags": {
+    "es": "Etiquetas",
+    "en": "Tags",
+    "pt": "Etiquetas",
+    "fr": "Étiquettes"
+  },
+  "lib.csvNotes": {
+    "es": "Notas",
+    "en": "Notes",
+    "pt": "Notas",
+    "fr": "Notes"
+  },
+  "lib.csvIncome": {
+    "es": "Ingreso",
+    "en": "Income",
+    "pt": "Receita",
+    "fr": "Revenu"
+  },
+  "lib.csvExpense": {
+    "es": "Gasto",
+    "en": "Expense",
+    "pt": "Despesa",
+    "fr": "Dépense"
+  },
+  "lib.csvTransfer": {
+    "es": "Transferencia",
+    "en": "Transfer",
+    "pt": "Transferência",
+    "fr": "Virement"
+  },
+  "lib.sampleHeader": {
+    "es": "Fecha,Importe,Beneficiario,Descripción",
+    "en": "Date,Amount,Payee,Description",
+    "pt": "Data,Valor,Beneficiário,Descrição",
+    "fr": "Date,Montant,Bénéficiaire,Description"
+  },
+  "lib.sampleRow": {
+    "es": "2026-01-15,-45.90,Supermercado,Compra semanal",
+    "en": "2026-01-15,-45.90,Supermarket,Weekly shopping",
+    "pt": "2026-01-15,-45.90,Supermercado,Compra semanal",
+    "fr": "2026-01-15,-45.90,Supermarché,Courses de la semaine"
+  },
+  "lib.sampleRow2": {
+    "es": "2026-01-16,1800,Nómina,Enero",
+    "en": "2026-01-16,1800,Salary,January",
+    "pt": "2026-01-16,1800,Salário,Janeiro",
+    "fr": "2026-01-16,1800,Salaire,Janvier"
+  },
+  "budgets.copiedOne": {
+    "es": "{count} presupuesto copiado",
+    "en": "{count} budget copied",
+    "pt": "{count} orçamento copiado",
+    "fr": "{count} budget copié"
+  },
+  "budgets.copiedOther": {
+    "es": "{count} presupuestos copiados",
+    "en": "{count} budgets copied",
+    "pt": "{count} orçamentos copiados",
+    "fr": "{count} budgets copiés"
+  },
+  "budgets.availableSuffix": {
+    "es": "{amount} disponible",
+    "en": "{amount} available",
+    "pt": "{amount} disponível",
+    "fr": "{amount} disponible"
+  },
+  "budgets.overSuffix": {
+    "es": "{amount} de exceso",
+    "en": "{amount} over",
+    "pt": "{amount} de excesso",
+    "fr": "{amount} de dépassement"
+  },
+  "recurringPage.transfersEstimate": {
+    "es": "+ {amount} en transferencias",
+    "en": "+ {amount} in transfers",
+    "pt": "+ {amount} em transferências",
+    "fr": "+ {amount} en virements"
+  },
+  "common.perMonth": {
+    "es": "/mes",
+    "en": "/month",
+    "pt": "/mês",
+    "fr": "/mois"
+  },
+  "accounts.countOne": {
+    "es": "{count} cuenta",
+    "en": "{count} account",
+    "pt": "{count} conta",
+    "fr": "{count} compte"
+  },
+  "accounts.countOther": {
+    "es": "{count} cuentas",
+    "en": "{count} accounts",
+    "pt": "{count} contas",
+    "fr": "{count} comptes"
+  },
+  "budgets.countOne": {
+    "es": "{count} presupuesto",
+    "en": "{count} budget",
+    "pt": "{count} orçamento",
+    "fr": "{count} budget"
+  },
+  "budgets.countOther": {
+    "es": "{count} presupuestos",
+    "en": "{count} budgets",
+    "pt": "{count} orçamentos",
+    "fr": "{count} budgets"
+  },
+  "recurringPage.countOne": {
+    "es": "{count} recurrente",
+    "en": "{count} recurring",
+    "pt": "{count} recorrente",
+    "fr": "{count} récurrent"
+  },
+  "recurringPage.countOther": {
+    "es": "{count} recurrentes",
+    "en": "{count} recurring",
+    "pt": "{count} recorrentes",
+    "fr": "{count} récurrents"
+  },
+  "accounts.summaryOne": {
+    "es": "{count} cuenta · convertida a {currency}",
+    "en": "{count} account · converted to {currency}",
+    "pt": "{count} conta · convertida para {currency}",
+    "fr": "{count} compte · converti en {currency}"
+  },
+  "accounts.summaryOther": {
+    "es": "{count} cuentas · convertidas a {currency}",
+    "en": "{count} accounts · converted to {currency}",
+    "pt": "{count} contas · convertidas para {currency}",
+    "fr": "{count} comptes · convertis en {currency}"
+  }
+}

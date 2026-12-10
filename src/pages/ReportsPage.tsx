@@ -47,16 +47,18 @@ import {
   cn,
 } from '../components/ui';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 type Preset = 'month' | '3m' | '6m' | '12m' | 'year' | 'custom';
 
-const PRESETS: { value: Preset; label: string }[] = [
-  { value: 'month', label: 'Este mes' },
-  { value: '3m', label: '3 meses' },
-  { value: '6m', label: '6 meses' },
-  { value: '12m', label: '12 meses' },
-  { value: 'year', label: 'Este año' },
-  { value: 'custom', label: 'Personalizado' },
+const PRESETS: { value: Preset; labelKey: string }[] = [
+  { value: 'month', labelKey: 'reports.este-mes' },
+  { value: '3m', labelKey: 'reports.3-meses' },
+  { value: '6m', labelKey: 'reports.6-meses' },
+  { value: '12m', labelKey: 'reports.12-meses' },
+  { value: 'year', labelKey: 'reports.este-ano' },
+  { value: 'custom', labelKey: 'common.custom' },
 ];
 
 function ChartTooltip(props: any) {
@@ -174,7 +176,7 @@ export function ReportsPage() {
         const category = data.categories.find((c) => c.id === categoryId);
         return {
           categoryId,
-          name: category?.name ?? 'Sin categoría',
+          name: category?.name ?? t('recurringPage.sin-categoria'),
           color: category?.color ?? '#94a3b8',
           icon: category?.icon ?? 'shapes',
           amount: totalAmount,
@@ -199,7 +201,7 @@ export function ReportsPage() {
         const category = data.categories.find((c) => c.id === categoryId);
         return {
           categoryId,
-          name: category?.name ?? 'Sin categoría',
+          name: category?.name ?? t('recurringPage.sin-categoria'),
           color: category?.color ?? '#94a3b8',
           icon: category?.icon ?? 'shapes',
           amount: totalAmount,
@@ -229,14 +231,14 @@ export function ReportsPage() {
   const exportCsv = () => {
     const csv = transactionsToCsv(filtered, data.accounts, data.categories, data.tags);
     downloadFile(`countfirst-${range.start}-${range.end}.csv`, csv, 'text/csv;charset=utf-8');
-    toast.success('Informe exportado', 'Se ha descargado el CSV de movimientos del periodo.');
+    toast.success(t('reports.informe-exportado'), t('reports.se-ha-descargado-el-csv-de-movimientos-del-perio'));
   };
 
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Informes"
-        subtitle="Analiza tu flujo de caja, categorías y evolución del patrimonio."
+        title={t('nav.reports')}
+        subtitle={t('reports.analiza-tu-flujo-de-caja-categorias-y-evolucion')}
         actions={
           <Button
             variant="outline"
@@ -244,7 +246,7 @@ export function ReportsPage() {
             icon={<Download className="h-4 w-4" />}
             disabled={filtered.length === 0}
           >
-            Exportar CSV
+            {t('reports.exportar-csv')}
           </Button>
         }
       />
@@ -252,7 +254,7 @@ export function ReportsPage() {
       <Card className="mb-4 p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="overflow-x-auto pb-1">
-            <Segmented value={preset} onChange={setPreset} options={PRESETS} size="sm" />
+            <Segmented value={preset} onChange={setPreset} options={PRESETS.map((preset) => ({ value: preset.value, label: t(preset.labelKey) }))} size="sm" />
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
             {preset === 'custom' ? (
@@ -277,7 +279,9 @@ export function ReportsPage() {
               </span>
             )}
             <span className="rounded-full bg-ink-100 px-2 py-0.5 font-medium dark:bg-white/[0.06]">
-              {filtered.length} movimientos
+              {filtered.length === 1
+                ? t('tx.countOne', { count: filtered.length })
+                : t('tx.countOther', { count: filtered.length })}
             </span>
           </div>
         </div>
@@ -286,7 +290,7 @@ export function ReportsPage() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Ingresos
+            {t('common.income')}
           </p>
           <p className="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">
             {formatMoney(totals.income, base)}
@@ -295,7 +299,7 @@ export function ReportsPage() {
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Gastos
+            {t('common.expense')}
           </p>
           <p className="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400">
             {formatMoney(totals.expense, base)}
@@ -304,7 +308,7 @@ export function ReportsPage() {
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Balance
+            {t('tx.balance')}
           </p>
           <p
             className={cn(
@@ -318,7 +322,7 @@ export function ReportsPage() {
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Tasa de ahorro
+            {t('reports.tasa-de-ahorro')}
           </p>
           <p
             className={cn(
@@ -329,7 +333,7 @@ export function ReportsPage() {
             {formatPercent(rate, 0)}
           </p>
           <p className="mt-2 text-[11px] text-ink-400">
-            Gasto medio: {formatMoney(avgMonth, base, { compact: true })}/mes
+            {t('reports.gasto-medio')} {formatMoney(avgMonth, base, { compact: true })}{t('common.perMonth')}
           </p>
         </Card>
       </div>
@@ -338,8 +342,8 @@ export function ReportsPage() {
         <Card className="mt-4">
           <EmptyState
             icon="bar-chart-3"
-            title="No hay datos en este periodo"
-            description="Registra movimientos o elige otro rango de fechas para ver tus informes."
+            title={t('reports.no-hay-datos-en-este-periodo')}
+            description={t('reports.registra-movimientos-o-elige-otro-rango-de-fecha')}
           />
         </Card>
       ) : (
@@ -347,9 +351,9 @@ export function ReportsPage() {
           <Card className="mt-4 p-5">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Flujo de caja</h3>
+                <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('reports.flujo-de-caja')}</h3>
                 <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                  Ingresos, gastos y balance por mes
+                  {t('reports.ingresos-gastos-y-balance-por-mes')}
                 </p>
               </div>
             </div>
@@ -367,8 +371,8 @@ export function ReportsPage() {
                   />
                   <RTooltip cursor={{ fill: 'rgba(148,163,184,0.08)' }} content={<ChartTooltip currency={base} />} />
                   <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="Ingresos" fill="#10b981" radius={[5, 5, 0, 0]} maxBarSize={38} />
-                  <Bar dataKey="Gastos" fill="#f43f5e" radius={[5, 5, 0, 0]} maxBarSize={38} />
+                  <Bar dataKey="Ingresos" name={t('common.income')} fill="#10b981" radius={[5, 5, 0, 0]} maxBarSize={38} />
+                  <Bar dataKey="Gastos" name={t('common.expense')} fill="#f43f5e" radius={[5, 5, 0, 0]} maxBarSize={38} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -376,12 +380,12 @@ export function ReportsPage() {
 
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
             <Card className="p-5">
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Gastos por categoría</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('reports.gastos-por-categoria')}</h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                {formatMoney(totals.expense, base)} en el periodo
+                {formatMoney(totals.expense, base)} {t('reports.en-el-periodo')}
               </p>
               {expenseCategories.length === 0 ? (
-                <p className="mt-6 text-center text-xs text-ink-500">Sin gastos en este periodo.</p>
+                <p className="mt-6 text-center text-xs text-ink-500">{t('reports.sin-gastos-en-este-periodo')}</p>
               ) : (
                 <div className="mt-3 grid items-center gap-4 sm:grid-cols-[200px_1fr]">
                   <div className="h-[200px]">
@@ -430,9 +434,9 @@ export function ReportsPage() {
             </Card>
 
             <Card className="p-5">
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Evolución del patrimonio</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('reports.evolucion-del-patrimonio')}</h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Valor de todas tus cuentas al cierre de cada mes
+                {t('reports.valor-de-todas-tus-cuentas-al-cierre-de-cada-mes')}
               </p>
               <div className="mt-4 h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
@@ -447,7 +451,7 @@ export function ReportsPage() {
                       tickFormatter={(v: number) => formatMoney(v, base, { compact: true, showSymbol: false })}
                     />
                     <RTooltip cursor={{ fill: 'rgba(148,163,184,0.08)' }} content={<ChartTooltip currency={base} />} />
-                    <Bar dataKey="value" name="Patrimonio" fill="#6366f1" radius={[5, 5, 0, 0]} maxBarSize={42} />
+                    <Bar dataKey="value" name={t('reports.worth')} fill="#6366f1" radius={[5, 5, 0, 0]} maxBarSize={42} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -456,13 +460,13 @@ export function ReportsPage() {
 
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
             <Card className="p-5">
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Detalle de gastos</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('reports.detalle-de-gastos')}</h3>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-ink-100 text-left text-[11px] uppercase tracking-wide text-ink-400 dark:border-white/[0.05]">
-                      <th className="pb-2 font-semibold">Categoría</th>
-                      <th className="pb-2 text-right font-semibold">Importe</th>
+                      <th className="pb-2 font-semibold">{t('common.category')}</th>
+                      <th className="pb-2 text-right font-semibold">{t('common.amount')}</th>
                       <th className="pb-2 text-right font-semibold">%</th>
                     </tr>
                   </thead>
@@ -493,10 +497,10 @@ export function ReportsPage() {
 
             <div className="space-y-4">
               <Card className="p-5">
-                <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Ingresos por categoría</h3>
+                <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('reports.ingresos-por-categoria')}</h3>
                 <div className="mt-3 space-y-2">
                   {incomeCategories.length === 0 ? (
-                    <p className="text-xs text-ink-500">Sin ingresos en este periodo.</p>
+                    <p className="text-xs text-ink-500">{t('reports.sin-ingresos-en-este-periodo')}</p>
                   ) : (
                     incomeCategories.map((entry) => (
                       <div key={entry.categoryId} className="flex items-center justify-between text-xs">
@@ -520,11 +524,11 @@ export function ReportsPage() {
 
               <Card className="p-5">
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-900 dark:text-white">
-                  <PieIcon className="h-4 w-4 text-brand-500" /> Principales beneficiarios
+                  <PieIcon className="h-4 w-4 text-brand-500" /> {t('reports.principales-beneficiarios')}
                 </h3>
                 <div className="mt-3 space-y-2">
                   {payees.length === 0 ? (
-                    <p className="text-xs text-ink-500">Añade beneficiarios a tus gastos para verlos aquí.</p>
+                    <p className="text-xs text-ink-500">{t('reports.anade-beneficiarios-a-tus-gastos-para-verlos-aqu')}</p>
                   ) : (
                     payees.map((entry) => (
                       <div key={entry.payee} className="flex items-center justify-between text-xs">

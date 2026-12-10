@@ -37,6 +37,8 @@ import {
 } from '../components/ui';
 import { TransferForm } from '../features/transactions/TransferForm';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 function accountTypeLabel(type: AccountType): string {
   const option = ACCOUNT_TYPES.find((item) => item.value === type);
@@ -84,11 +86,11 @@ export function AccountForm({
     event.preventDefault();
     const initialValue = parseAmount(initial);
     if (!name.trim()) {
-      setError('Ponle un nombre a la cuenta.');
+      setError(t('accounts.ponle-un-nombre-a-la-cuenta'));
       return;
     }
     if (initialValue === null) {
-      setError('El saldo inicial no es válido.');
+      setError(t('accounts.el-saldo-inicial-no-es-valido'));
       return;
     }
     if (account) {
@@ -108,7 +110,7 @@ export function AccountForm({
           };
         }
       });
-      toast.success('Cuenta actualizada');
+      toast.success(t('accounts.cuenta-actualizada'));
     } else {
       mutate((draft) => {
         draft.accounts.push({
@@ -124,7 +126,7 @@ export function AccountForm({
           createdAt: new Date().toISOString(),
         });
       });
-      toast.success('Cuenta creada');
+      toast.success(t('accounts.cuenta-creada'));
     }
     onClose();
   };
@@ -133,15 +135,15 @@ export function AccountForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={account ? 'Editar cuenta' : 'Nueva cuenta'}
+      title={account ? t('accounts.editar-cuenta') : t('accounts.nueva-cuenta')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="account-form">
-            {account ? 'Guardar cambios' : 'Crear cuenta'}
+            {account ? t('categories.guardar-cambios') : t('accounts.crear-cuenta')}
           </Button>
         </>
       }
@@ -157,7 +159,7 @@ export function AccountForm({
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-ink-900 dark:text-white">
-                {name || 'Nombre de la cuenta'}
+                {name || t('accounts.nombre-de-la-cuenta')}
               </p>
               <p className="text-xs text-ink-500 dark:text-ink-400">{accountTypeLabel(type)}</p>
             </div>
@@ -165,17 +167,17 @@ export function AccountForm({
           </div>
         </div>
 
-        <Field label="Nombre" required>
+        <Field label={t('common.name')} required>
           <Input
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Ej. Cuenta principal"
+            placeholder={t('accounts.ej-cuenta-principal')}
           />
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Tipo">
+          <Field label={t('common.type')}>
             <Select value={type} onChange={(e) => setType(e.target.value as AccountType)}>
               {ACCOUNT_TYPES.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -184,7 +186,7 @@ export function AccountForm({
               ))}
             </Select>
           </Field>
-          <Field label="Moneda">
+          <Field label={t('common.currency')}>
             <Select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
@@ -200,30 +202,30 @@ export function AccountForm({
         </div>
 
         <Field
-          label="Saldo inicial"
+          label={t('onboarding.saldo-inicial')}
           hint={
             account
-              ? 'Modificar el saldo inicial altera todos los saldos históricos de la cuenta.'
-              : 'El saldo actual de la cuenta en este momento.'
+              ? t('accounts.modificar-el-saldo-inicial-altera-todos-los-sald')
+              : t('accounts.el-saldo-actual-de-la-cuenta-en-este-momento')
           }
         >
           <Input inputMode="decimal" value={initial} onChange={(e) => setInitial(e.target.value)} />
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Color">
+          <Field label={t('common.color')}>
             <ColorPicker value={color} onChange={setColor} />
           </Field>
-          <Field label="Icono">
+          <Field label={t('common.icon')}>
             <IconPicker value={icon} onChange={setIcon} />
           </Field>
         </div>
 
-        <Field label="Notas">
+        <Field label={t('common.notes')}>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Opcional"
+            placeholder={t('accounts.opcional')}
             rows={2}
           />
         </Field>
@@ -238,10 +240,10 @@ export function AccountForm({
             />
             <span>
               <span className="block text-sm font-medium text-ink-800 dark:text-ink-100">
-                Archivar cuenta
+                {t('accounts.archivar-cuenta')}
               </span>
               <span className="block text-xs text-ink-500">
-                Se oculta de los formularios, pero mantiene su historial y su saldo.
+                {t('accounts.se-oculta-de-los-formularios-pero-mantiene-su-hi')}
               </span>
             </span>
           </label>
@@ -302,7 +304,7 @@ function AccountCard({
             <p className="text-sm font-semibold text-ink-900 dark:text-white">{account.name}</p>
             <p className="text-[11px] text-ink-500 dark:text-ink-400">
               {accountTypeLabel(account.type)}
-              {account.archived ? ' · Archivada' : ''}
+              {account.archived ? ` · ${t('accounts.archivedSuffix')}` : ''}
             </p>
           </div>
         </div>
@@ -325,49 +327,49 @@ function AccountCard({
               delta > 0 ? 'text-emerald-600 dark:text-emerald-400' : delta < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-ink-400',
             )}
           >
-            {delta === 0 ? 'Sin cambios' : `${delta > 0 ? '+' : ''}${formatMoney(delta, account.currency)}`}{' '}
-            <span className="font-normal text-ink-400">30 días</span>
+            {delta === 0 ? t('accounts.sin-cambios') : `${delta > 0 ? '+' : ''}${formatMoney(delta, account.currency)}`}{' '}
+            <span className="font-normal text-ink-400">{t('accounts.30-dias')}</span>
           </span>
         </div>
       </div>
 
       <div className="mt-4 flex items-center justify-end gap-1 border-t border-ink-100 pt-3 dark:border-white/[0.05]">
-        <Tooltip label="Transferir desde esta cuenta" align="end">
+        <Tooltip label={t('accounts.transferir-desde-esta-cuenta')} align="end">
           <button
             type="button"
             onClick={onTransfer}
             className="rounded-lg p-2 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/[0.06] dark:hover:text-white"
-            aria-label="Transferir"
+            aria-label={t('tx.transferir')}
           >
             <ArrowLeftRight className="h-4 w-4" />
           </button>
         </Tooltip>
-        <Tooltip label="Editar" align="end">
+        <Tooltip label={t('common.edit')} align="end">
           <button
             type="button"
             onClick={onEdit}
             className="rounded-lg p-2 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/[0.06] dark:hover:text-white"
-            aria-label="Editar"
+            aria-label={t('common.edit')}
           >
             <Pencil className="h-4 w-4" />
           </button>
         </Tooltip>
-        <Tooltip label={account.archived ? 'Desarchivar' : 'Archivar'} align="end">
+        <Tooltip label={account.archived ? t('accounts.unarchive') : t('accounts.archivar')} align="end">
           <button
             type="button"
             onClick={onArchive}
             className="rounded-lg p-2 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/[0.06] dark:hover:text-white"
-            aria-label="Archivar"
+            aria-label={t('accounts.archivar')}
           >
             {account.archived ? <ArchiveRestore className="h-4 w-4" /> : <Archive className="h-4 w-4" />}
           </button>
         </Tooltip>
-        <Tooltip label="Eliminar" align="end">
+        <Tooltip label={t('common.delete')} align="end">
           <button
             type="button"
             onClick={onDelete}
             className="rounded-lg p-2 text-ink-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:text-ink-400 dark:hover:text-rose-300"
-            aria-label="Eliminar"
+            aria-label={t('common.delete')}
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -408,8 +410,8 @@ export function AccountsPage() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Cuentas"
-        subtitle="Todo tu dinero en un mismo lugar, con soporte multimoneda."
+        title={t('common.accounts')}
+        subtitle={t('accounts.todo-tu-dinero-en-un-mismo-lugar-con-soporte-mul')}
         actions={
           <>
             <Button
@@ -418,7 +420,7 @@ export function AccountsPage() {
               icon={<ArrowLeftRight className="h-4 w-4" />}
               disabled={data.accounts.length < 2}
             >
-              Transferir
+              {t('tx.transferir')}
             </Button>
             <Button
               onClick={() => {
@@ -427,7 +429,7 @@ export function AccountsPage() {
               }}
               icon={<Plus className="h-4 w-4" />}
             >
-              Nueva cuenta
+              {t('accounts.nueva-cuenta')}
             </Button>
           </>
         }
@@ -436,18 +438,20 @@ export function AccountsPage() {
       <div className="card mb-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Patrimonio neto
+            {t('accounts.patrimonio-neto')}
           </p>
           <p className="mt-1 text-3xl font-bold tracking-tight text-ink-900 dark:text-white">
             {formatMoney(total, base)}
           </p>
           <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
-            {data.accounts.length} cuenta{data.accounts.length === 1 ? '' : 's'} · convertidas a {base}
+            {data.accounts.length === 1
+              ? t('accounts.summaryOne', { count: data.accounts.length, currency: base })
+              : t('accounts.summaryOther', { count: data.accounts.length, currency: base })}
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-xl bg-ink-50 px-4 py-3 text-xs text-ink-500 dark:bg-white/[0.03] dark:text-ink-400">
           <Wallet className="h-4 w-4 text-brand-500" />
-          Los saldos se calculan en tiempo real a partir de tus movimientos.
+          {t('accounts.los-saldos-se-calculan-en-tiempo-real-a-partir-d')}
         </div>
       </div>
 
@@ -455,8 +459,8 @@ export function AccountsPage() {
         <div className="card">
           <EmptyState
             icon="wallet"
-            title="Aún no tienes cuentas"
-            description="Crea tu primera cuenta para empezar a registrar ingresos, gastos y transferencias."
+            title={t('accounts.aun-no-tienes-cuentas')}
+            description={t('accounts.crea-tu-primera-cuenta-para-empezar-a-registrar')}
             action={
               <Button
                 onClick={() => {
@@ -465,7 +469,7 @@ export function AccountsPage() {
                 }}
                 icon={<Plus className="h-4 w-4" />}
               >
-                Crear mi primera cuenta
+                {t('accounts.crear-mi-primera-cuenta')}
               </Button>
             }
           />
@@ -500,7 +504,7 @@ export function AccountsPage() {
                 onClick={() => setShowArchived((v) => !v)}
                 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-500 transition hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
               >
-                Cuentas archivadas ({archived.length}) {showArchived ? '▾' : '▸'}
+                {t('accounts.cuentas-archivadas')}{archived.length}) {showArchived ? '▾' : '▸'}
               </button>
               {showArchived && (
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -542,20 +546,19 @@ export function AccountsPage() {
         onConfirm={() => {
           if (!deleting) return;
           deleteAccount(deleting.id);
-          toast.success('Cuenta eliminada');
+          toast.success(t('accounts.cuenta-eliminada'));
           setDeleting(null);
         }}
-        title={`Eliminar ${deleting?.name ?? 'cuenta'}`}
-        confirmLabel="Eliminar cuenta"
+        title={t('accounts.deleteTitle', { name: deleting?.name ?? t('common.account') })}
+        confirmLabel={t('accounts.eliminar-cuenta')}
         message={
           <>
             <p>
-              Se eliminará la cuenta <strong>{deleting?.name}</strong> y{' '}
-              <strong>{txCount} movimiento{txCount === 1 ? '' : 's'}</strong> asociados.
+              {t('accounts.se-eliminara-la-cuenta')} <strong>{deleting?.name}</strong> y{' '}
+              <strong>{txCount} movimiento{txCount === 1 ? '' : 's'}</strong> {t('accounts.asociados')}
             </p>
             <p className="mt-2 text-xs text-ink-500">
-              También se eliminarán las transferencias vinculadas. Si solo quieres ocultarla,
-              archívala en su lugar. Esta acción no se puede deshacer.
+              {t('accounts.tambien-se-eliminaran-las-transferencias-vincula')}
             </p>
           </>
         }

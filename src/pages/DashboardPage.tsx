@@ -36,6 +36,7 @@ import {
 import {
   currentMonthKey,
   formatDate,
+  formatDateLong,
   formatDateShort,
   monthEndISO,
   monthLabel,
@@ -58,13 +59,15 @@ import {
   cn,
 } from '../components/ui';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 function greeting(): string {
   const hour = new Date().getHours();
-  if (hour < 6) return 'Buenas noches';
-  if (hour < 13) return 'Buenos días';
-  if (hour < 20) return 'Buenas tardes';
-  return 'Buenas noches';
+  if (hour < 6) return t('dash.buenas-noches');
+  if (hour < 13) return t('dash.buenos-dias');
+  if (hour < 20) return t('dash.buenas-tardes');
+  return t('dash.buenas-noches');
 }
 
 function Kpi({
@@ -226,16 +229,18 @@ export function DashboardPage() {
     .slice(0, 4);
 
   const setupSteps = [
-    { done: data.accounts.length > 0, label: 'Crea tu primera cuenta', to: '/accounts' },
-    { done: data.transactions.length > 0, label: 'Registra un movimiento', to: null },
-    { done: data.budgets.length > 0, label: 'Define un presupuesto', to: '/budgets' },
-    { done: encrypted, label: 'Activa el cifrado', to: '/settings' },
+    { done: data.accounts.length > 0, label: t('dash.crea-tu-primera-cuenta'), to: '/accounts' },
+    { done: data.transactions.length > 0, label: t('dash.registra-un-movimiento'), to: null },
+    { done: data.budgets.length > 0, label: t('dash.define-un-presupuesto'), to: '/budgets' },
+    { done: encrypted, label: t('dash.activa-el-cifrado'), to: '/settings' },
   ];
   const setupDone = setupSteps.every((s) => s.done);
 
   const registerPending = (id: string, name: string) => {
     const count = postRecurring(id);
-    if (count > 0) toast.success('Movimiento registrado', `${name} · ${count} apunte(s)`);
+    if (count > 0) toast.success(t('dash.movimiento-registrado'), count === 1
+      ? t('dash.postedDetailOne', { name, count })
+      : t('dash.postedDetailOther', { name, count }));
   };
 
   return (
@@ -246,10 +251,10 @@ export function DashboardPage() {
             {greeting()}
           </p>
           <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-ink-900 dark:text-white sm:text-[28px]">
-            Tu resumen de {monthLabel(month, 'MMMM')}
+            {t('dash.tu-resumen-de')} {monthLabel(month, 'MMMM')}
           </h1>
           <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">
-            {formatDate(today, "EEEE, d 'de' MMMM 'de' yyyy")} · Todos los importes en {base}
+            {formatDateLong(today)} {t('dash.todos-los-importes-en')} {base}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -258,10 +263,10 @@ export function DashboardPage() {
             onClick={() => navigate('/transactions?transfer=1')}
             icon={<ArrowLeftRight className="h-4 w-4" />}
           >
-            Transferir
+            {t('dash.transferir')}
           </Button>
           <Button onClick={() => navigate('/transactions?new=1')} icon={<Plus className="h-4 w-4" />}>
-            Nuevo movimiento
+            {t('dash.nuevo-movimiento')}
           </Button>
         </div>
       </div>
@@ -276,7 +281,7 @@ export function DashboardPage() {
               <div>
                 <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
                   {pending.length} movimiento{pending.length === 1 ? '' : 's'} recurrente
-                  {pending.length === 1 ? '' : 's'} pendiente{pending.length === 1 ? '' : 's'} de registrar
+                  {pending.length === 1 ? '' : 's'} pendiente{pending.length === 1 ? '' : 's'} {t('dash.de-registrar')}
                 </p>
                 <p className="text-xs text-amber-700/80 dark:text-amber-300/70">
                   {pending.slice(0, 3).map((r) => r.name).join(' · ')}
@@ -303,7 +308,7 @@ export function DashboardPage() {
                 className="text-amber-800 hover:bg-amber-100 dark:text-amber-200 dark:hover:bg-amber-500/10"
                 onClick={() => navigate('/recurring')}
               >
-                Ver todos
+                {t('dash.ver-todos')}
               </Button>
             </div>
           </div>
@@ -312,37 +317,37 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi
-          label="Patrimonio neto"
+          label={t('dash.patrimonio-neto')}
           value={stats.worthNow}
           currency={base}
           delta={stats.worthDelta}
-          deltaLabel="este mes"
+          deltaLabel={t('dash.este-mes')}
           icon={<Wallet className="h-4 w-4" />}
         />
         <Kpi
-          label="Ingresos del mes"
+          label={t('dash.ingresos-del-mes')}
           value={stats.totals.income}
           currency={base}
           delta={stats.totals.income - stats.prevTotals.income}
-          deltaLabel="vs. mes anterior"
+          deltaLabel={t('dash.vsPrevMonth')}
           icon={<TrendingUp className="h-4 w-4" />}
           tone="income"
         />
         <Kpi
-          label="Gastos del mes"
+          label={t('dash.gastos-del-mes')}
           value={stats.totals.expense}
           currency={base}
           delta={stats.totals.expense - stats.prevTotals.expense}
-          deltaLabel="vs. mes anterior"
+          deltaLabel={t('dash.vsPrevMonth')}
           icon={<TrendingDown className="h-4 w-4" />}
           tone="expense"
         />
         <Kpi
-          label="Ahorro del mes"
+          label={t('dash.ahorro-del-mes')}
           value={stats.totals.net}
           currency={base}
           delta={stats.totals.net - stats.prevTotals.net}
-          deltaLabel="vs. mes anterior"
+          deltaLabel={t('dash.vsPrevMonth')}
           icon={<PiggyBank className="h-4 w-4" />}
           tone={stats.totals.net >= 0 ? 'income' : 'expense'}
         />
@@ -352,7 +357,7 @@ export function DashboardPage() {
         <Card className="mt-4 p-5">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-brand-500" />
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Primeros pasos</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('dash.primeros-pasos')}</h3>
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {setupSteps.map((step) => (
@@ -401,15 +406,15 @@ export function DashboardPage() {
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
-                Evolución del patrimonio
+                {t('dash.evolucion-del-patrimonio')}
               </h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Últimos 6 meses en {base}
+                {t('dash.ultimos-6-meses-en')} {base}
               </p>
             </div>
             <Badge tone={stats.worthDelta >= 0 ? 'success' : 'danger'}>
               {stats.worthDelta >= 0 ? '+' : ''}
-              {formatMoney(stats.worthDelta, base, { compact: true })} este mes
+              {formatMoney(stats.worthDelta, base, { compact: true })} {t('dash.este-mes')}
             </Badge>
           </div>
           <div className="mt-4 h-[260px] w-full">
@@ -467,21 +472,21 @@ export function DashboardPage() {
         <Card className="p-5">
           <div className="flex items-start justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Presupuestos</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('nav.budgets')}</h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{monthLabel(month)}</p>
             </div>
             <Link to="/budgets" className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300">
-              Gestionar
+              {t('dash.gestionar')}
             </Link>
           </div>
           {stats.currentBudgets.length === 0 ? (
             <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-ink-200 py-8 text-center dark:border-white/10">
               <PiggyBank className="h-6 w-6 text-ink-300 dark:text-ink-600" />
               <p className="mt-2 text-xs text-ink-500 dark:text-ink-400">
-                Sin presupuestos este mes
+                {t('dash.sin-presupuestos-este-mes')}
               </p>
               <Button size="sm" variant="outline" className="mt-3" onClick={() => navigate('/budgets')}>
-                Crear presupuesto
+                {t('dash.crear-presupuesto')}
               </Button>
             </div>
           ) : (
@@ -498,7 +503,7 @@ export function DashboardPage() {
                           <AppIcon name={category.icon} className="h-3 w-3" />
                         </span>
                       )}
-                      {category?.name ?? 'Categoría'}
+                      {category?.name ?? t('common.category')}
                     </span>
                     <span className={cn('font-semibold', pct > 1 ? 'text-rose-500' : 'text-ink-500 dark:text-ink-400')}>
                       {formatPercent(Math.min(pct, 9.99), 0)}
@@ -523,14 +528,16 @@ export function DashboardPage() {
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
         <Card className="overflow-hidden xl:col-span-2">
           <CardHeader
-            title="Últimos movimientos"
-            subtitle={`${data.transactions.length} registrados en total`}
+            title={t('dash.ultimos-movimientos')}
+            subtitle={data.transactions.length === 1
+              ? t('tx.countTotalOne', { count: data.transactions.length })
+              : t('tx.countTotalOther', { count: data.transactions.length })}
             action={
               <Link
                 to="/transactions"
                 className="flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300"
               >
-                Ver todos <ChevronRight className="h-3.5 w-3.5" />
+                {t('dash.ver-todos')} <ChevronRight className="h-3.5 w-3.5" />
               </Link>
             }
             className="pb-3"
@@ -538,11 +545,11 @@ export function DashboardPage() {
           {recent.length === 0 ? (
             <EmptyState
               icon="receipt"
-              title="Todavía no hay movimientos"
-              description="Añade tu primer ingreso o gasto y verás aquí el resumen."
+              title={t('dash.todavia-no-hay-movimientos')}
+              description={t('dash.anade-tu-primer-ingreso-o-gasto-y-veras-aqui-el')}
               action={
                 <Button size="sm" onClick={() => navigate('/transactions?new=1')} icon={<Plus className="h-3.5 w-3.5" />}>
-                  Nuevo movimiento
+                  {t('dash.nuevo-movimiento')}
                 </Button>
               }
             />
@@ -576,9 +583,9 @@ export function DashboardPage() {
                       <p className="truncate text-sm font-medium text-ink-900 dark:text-ink-100">
                         {isTransfer
                           ? outgoing
-                            ? 'Transferencia enviada'
-                            : 'Transferencia recibida'
-                          : tx.payee || category?.name || 'Sin concepto'}
+                            ? t('tx.transferOut')
+                            : t('tx.transferIn')
+                          : tx.payee || category?.name || t('dash.sin-concepto')}
                       </p>
                       <p className="truncate text-[11px] text-ink-500 dark:text-ink-400">
                         {formatDateShort(tx.date)} · {account?.name}
@@ -600,14 +607,14 @@ export function DashboardPage() {
         <div className="space-y-4">
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Próximos recurrentes</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('dash.proximos-recurrentes')}</h3>
               <Link to="/recurring" className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300">
-                Ver todos
+                {t('dash.ver-todos')}
               </Link>
             </div>
             {upcoming.length === 0 ? (
               <p className="mt-4 rounded-xl bg-ink-50 p-3 text-xs text-ink-500 dark:bg-white/[0.03] dark:text-ink-400">
-                Configura suscripciones o nóminas para automatizar tus finanzas.
+                {t('dash.configura-suscripciones-o-nominas-para-automatiz')}
               </p>
             ) : (
               <div className="mt-3 space-y-3">
@@ -643,14 +650,14 @@ export function DashboardPage() {
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Metas de ahorro</h3>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('dash.metas-de-ahorro')}</h3>
               <Link to="/goals" className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300">
-                Ver todas
+                {t('dash.ver-todas')}
               </Link>
             </div>
             {activeGoals.length === 0 ? (
               <p className="mt-4 rounded-xl bg-ink-50 p-3 text-xs text-ink-500 dark:bg-white/[0.03] dark:text-ink-400">
-                Define un objetivo y sigue tu progreso mes a mes.
+                {t('dash.define-un-objetivo-y-sigue-tu-progreso-mes-a-mes')}
               </p>
             ) : (
               <div className="mt-3 space-y-3.5">
@@ -685,9 +692,9 @@ export function DashboardPage() {
       {topAccounts.length > 0 && (
         <div className="mt-4">
           <div className="mb-2 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Tus cuentas</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('dash.tus-cuentas')}</h3>
             <Link to="/accounts" className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300">
-              Ver cuentas
+              {t('dash.ver-cuentas')}
             </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -726,11 +733,11 @@ export function DashboardPage() {
         <Card className="mt-4">
           <EmptyState
             icon="wallet"
-            title="Empieza creando una cuenta"
-            description="Cuentas bancarias, efectivo, tarjetas o inversión: todo en un mismo panel."
+            title={t('dash.empieza-creando-una-cuenta')}
+            description={t('dash.cuentas-bancarias-efectivo-tarjetas-o-inversion')}
             action={
               <Button onClick={() => navigate('/accounts')} icon={<Plus className="h-4 w-4" />}>
-                Ir a cuentas
+                {t('dash.ir-a-cuentas')}
               </Button>
             }
           />

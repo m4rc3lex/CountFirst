@@ -7,7 +7,7 @@ import { newId } from '../lib/id';
 import { parseAmount, toAmountInput, formatMoney, formatPercent, convertAmount } from '../lib/money';
 import { goalProgress } from '../lib/finance';
 import { CURRENCIES, currencyName } from '../lib/currencies';
-import { formatDate, todayISO } from '../lib/dates';
+import { formatDateMedium, todayISO } from '../lib/dates';
 import { AppIcon } from '../lib/icons';
 import {
   Badge,
@@ -27,6 +27,8 @@ import {
   cn,
 } from '../components/ui';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 function GoalForm({
   open,
@@ -72,11 +74,11 @@ function GoalForm({
     event.preventDefault();
     const value = parseAmount(target);
     if (!name.trim()) {
-      setError('Ponle un nombre a la meta.');
+      setError(t('goals.ponle-un-nombre-a-la-meta'));
       return;
     }
     if (value === null || value <= 0) {
-      setError('El objetivo debe ser mayor que cero.');
+      setError(t('goals.el-objetivo-debe-ser-mayor-que-cero'));
       return;
     }
     if (goal) {
@@ -96,7 +98,7 @@ function GoalForm({
           };
         }
       });
-      toast.success('Meta actualizada');
+      toast.success(t('goals.meta-actualizada'));
     } else {
       mutate((draft) => {
         draft.goals.push({
@@ -112,7 +114,7 @@ function GoalForm({
           createdAt: new Date().toISOString(),
         });
       });
-      toast.success('Meta creada');
+      toast.success(t('goals.meta-creada'));
     }
     onClose();
   };
@@ -121,30 +123,30 @@ function GoalForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={goal ? 'Editar meta' : 'Nueva meta de ahorro'}
+      title={goal ? t('goals.editar-meta') : t('goals.nueva-meta-de-ahorro')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="goal-form">
-            {goal ? 'Guardar cambios' : 'Crear meta'}
+            {goal ? t('categories.guardar-cambios') : t('goals.create')}
           </Button>
         </>
       }
     >
       <form id="goal-form" onSubmit={submit} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nombre" required>
+          <Field label={t('common.name')} required>
             <Input
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ej. Fondo de emergencia"
+              placeholder={t('goals.ej-fondo-de-emergencia')}
             />
           </Field>
-          <Field label="Objetivo" required>
+          <Field label={t('goals.objetivo')} required>
             <Input
               inputMode="decimal"
               value={target}
@@ -155,7 +157,7 @@ function GoalForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Moneda">
+          <Field label={t('common.currency')}>
             <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -164,7 +166,7 @@ function GoalForm({
               ))}
             </Select>
           </Field>
-          <Field label="Fecha límite" hint="Opcional">
+          <Field label={t('goals.fecha-limite')} hint={t('accounts.opcional')}>
             <div className="relative">
               <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
               <Input
@@ -177,9 +179,9 @@ function GoalForm({
           </Field>
         </div>
 
-        <Field label="Cuenta vinculada" hint="Opcional. Solo informativo: el progreso se calcula con tus aportaciones.">
+        <Field label={t('goals.cuenta-vinculada')} hint={t('goals.opcional-solo-informativo-el-progreso-se-calcula')}>
           <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
-            <option value="">Sin cuenta vinculada</option>
+            <option value="">{t('goals.sin-cuenta-vinculada')}</option>
             {accounts.map((a) => (
               <option key={a.id} value={a.id}>
                 {a.name} ({a.currency})
@@ -188,15 +190,15 @@ function GoalForm({
           </Select>
         </Field>
 
-        <Field label="Descripción">
-          <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder="Opcional" />
+        <Field label={t('common.description')}>
+          <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder={t('accounts.opcional')} />
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Color">
+          <Field label={t('common.color')}>
             <ColorPicker value={color} onChange={setColor} />
           </Field>
-          <Field label="Icono">
+          <Field label={t('common.icon')}>
             <IconPicker value={icon} onChange={setIcon} />
           </Field>
         </div>
@@ -209,7 +211,7 @@ function GoalForm({
               onChange={(e) => setArchived(e.target.checked)}
               className="h-4 w-4 rounded border-ink-300 text-brand-600 focus:ring-brand-500"
             />
-            <span className="text-sm text-ink-700 dark:text-ink-200">Archivar meta</span>
+            <span className="text-sm text-ink-700 dark:text-ink-200">{t('goals.archivar-meta')}</span>
           </label>
         )}
 
@@ -255,7 +257,7 @@ function ContributionForm({
     event.preventDefault();
     const value = parseAmount(amount);
     if (value === null || value <= 0) {
-      setError('Introduce un importe mayor que cero.');
+      setError(t('goals.introduce-un-importe-mayor-que-cero'));
       return;
     }
     mutate((draft) => {
@@ -267,7 +269,7 @@ function ContributionForm({
         note: note.trim(),
       });
     });
-    toast.success('Aportación registrada');
+    toast.success(t('goals.aportacion-registrada'));
     onClose();
   };
 
@@ -275,22 +277,22 @@ function ContributionForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={`Aportar a ${goal.name}`}
-      description={`Te faltan ${formatMoney(remaining, goal.currency)} para completar la meta.`}
+      title={t('goals.contributeTo', { name: goal.name })}
+      description={t('goals.remainingToGoal', { amount: formatMoney(remaining, goal.currency) })}
       size="sm"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="contribution-form" icon={<TrendingUp className="h-4 w-4" />}>
-            Aportar
+            {t('goals.aportar')}
           </Button>
         </>
       }
     >
       <form id="contribution-form" onSubmit={submit} className="space-y-4">
-        <Field label="Importe" required>
+        <Field label={t('common.amount')} required>
           <Input
             autoFocus
             inputMode="decimal"
@@ -299,11 +301,11 @@ function ContributionForm({
             placeholder="0,00"
           />
         </Field>
-        <Field label="Fecha">
+        <Field label={t('common.date')}>
           <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
         </Field>
-        <Field label="Nota">
-          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Opcional" />
+        <Field label={t('goals.nota')}>
+          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('accounts.opcional')} />
         </Field>
         <div className="flex gap-2">
           {[25, 50, 100].map((pct) => (
@@ -313,7 +315,7 @@ function ContributionForm({
               onClick={() => setAmount(toAmountInput(Math.round(remaining * (pct / 100) * 100) / 100))}
               className="flex-1 rounded-lg border border-ink-200 py-1.5 text-xs font-medium text-ink-600 transition hover:bg-ink-50 dark:border-white/10 dark:text-ink-300 dark:hover:bg-white/5"
             >
-              {pct}% restante
+              {pct}{t('goals.restante')}
             </button>
           ))}
         </div>
@@ -384,21 +386,25 @@ export function GoalsPage() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm font-semibold text-ink-900 dark:text-white">{goal.name}</p>
-                {goal.archived && <Badge tone="neutral">Archivada</Badge>}
-                {pct >= 1 && <Badge tone="success">Completada</Badge>}
+                {goal.archived && <Badge tone="neutral">{t('goals.archivada')}</Badge>}
+                {pct >= 1 && <Badge tone="success">{t('goals.completada')}</Badge>}
               </div>
               {account ? (
                 <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-500 dark:text-ink-400">
                   <Wallet className="h-3 w-3" /> {account.name}
                 </p>
               ) : (
-                <p className="mt-0.5 text-[11px] text-ink-400">Sin cuenta vinculada</p>
+                <p className="mt-0.5 text-[11px] text-ink-400">{t('goals.sin-cuenta-vinculada')}</p>
               )}
             </div>
           </div>
           {days !== null && (
             <Badge tone={days < 0 ? 'danger' : days < 30 ? 'warning' : 'neutral'}>
-              {days < 0 ? `Vencida hace ${Math.abs(days)} d` : `${days} días`}
+              {days < 0
+                ? t('goals.daysOverdue', { count: Math.abs(days) })
+                : days === 1
+                  ? t('goals.daysLeftOne', { count: days })
+                  : t('goals.daysLeftOther', { count: days })}
             </Badge>
           )}
         </div>
@@ -418,21 +424,25 @@ export function GoalsPage() {
               {formatPercent(pct, 0)} completado
             </span>
             <span className="text-ink-500 dark:text-ink-400">
-              Faltan {formatMoney(remaining, goal.currency)}
+              {t('goals.faltan')} {formatMoney(remaining, goal.currency)}
             </span>
           </div>
         </div>
 
         <div className="mt-4 flex items-center gap-1 border-t border-ink-100 pt-3 dark:border-white/[0.05]">
           <Button size="sm" variant="outline" onClick={() => setContributing(goal)} icon={<Plus className="h-3.5 w-3.5" />}>
-            Aportar
+            {t('goals.aportar')}
           </Button>
           <button
             type="button"
             onClick={() => setExpanded(isExpanded ? null : goal.id)}
             className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-500 transition hover:bg-ink-100 dark:text-ink-400 dark:hover:bg-white/10"
           >
-            {isExpanded ? 'Ocultar historial' : `${contributions.length} aportaciones`}
+            {isExpanded
+                ? t('goals.hideHistory')
+                : contributions.length === 1
+                  ? t('goals.contributionsOne', { count: contributions.length })
+                  : t('goals.contributionsOther', { count: contributions.length })}
           </button>
           <div className="ml-auto flex items-center gap-1">
             <Button
@@ -442,7 +452,7 @@ export function GoalsPage() {
                 setEditing(goal);
                 setFormOpen(true);
               }}
-              aria-label="Editar meta"
+              aria-label={t('goals.editar-meta')}
             >
               <Pencil className="h-4 w-4" />
             </Button>
@@ -451,7 +461,7 @@ export function GoalsPage() {
               size="icon-sm"
               className="hover:text-rose-600"
               onClick={() => setDeleting(goal)}
-              aria-label="Eliminar meta"
+              aria-label={t('goals.eliminar-meta')}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
@@ -461,7 +471,7 @@ export function GoalsPage() {
         {isExpanded && (
           <div className="mt-3 space-y-1.5 rounded-xl bg-ink-50 p-2.5 dark:bg-white/[0.03]">
             {contributions.length === 0 ? (
-              <p className="py-2 text-center text-xs text-ink-500">Aún no hay aportaciones.</p>
+              <p className="py-2 text-center text-xs text-ink-500">{t('goals.aun-no-hay-aportaciones')}</p>
             ) : (
               contributions.map((c) => (
                 <div key={c.id} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs hover:bg-white dark:hover:bg-white/[0.04]">
@@ -469,7 +479,7 @@ export function GoalsPage() {
                     <span className="font-medium text-ink-800 dark:text-ink-100">
                       {formatMoney(c.amount, goal.currency)}
                     </span>
-                    <span className="ml-2 text-ink-400">{formatDate(c.date, 'd MMM yyyy')}</span>
+                    <span className="ml-2 text-ink-400">{formatDateMedium(c.date)}</span>
                     {c.note && <span className="ml-2 truncate text-ink-400">· {c.note}</span>}
                   </div>
                   <button
@@ -480,7 +490,7 @@ export function GoalsPage() {
                       })
                     }
                     className="rounded p-1 text-ink-400 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10"
-                    aria-label="Eliminar aportación"
+                    aria-label={t('goals.eliminar-aportacion')}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -496,8 +506,8 @@ export function GoalsPage() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Metas de ahorro"
-        subtitle="Define objetivos, registra aportaciones y visualiza cuánto te falta."
+        title={t('goals.metas-de-ahorro')}
+        subtitle={t('goals.define-objetivos-registra-aportaciones-y-visuali')}
         actions={
           <Button
             onClick={() => {
@@ -506,7 +516,7 @@ export function GoalsPage() {
             }}
             icon={<Plus className="h-4 w-4" />}
           >
-            Nueva meta
+            {t('goals.nueva-meta')}
           </Button>
         }
       />
@@ -515,7 +525,7 @@ export function GoalsPage() {
         <Card className="mb-4 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-              Ahorro total en metas
+              {t('goals.ahorro-total-en-metas')}
             </p>
             <p className="mt-1 text-2xl font-bold text-ink-900 dark:text-white">
               {formatMoney(totals.saved, base)}
@@ -537,8 +547,8 @@ export function GoalsPage() {
         <Card>
           <EmptyState
             icon="target"
-            title="Sin metas todavía"
-            description="Crea un fondo de emergencia, ahorra para un viaje o para una entrada. Tú decides el objetivo."
+            title={t('goals.sin-metas-todavia')}
+            description={t('goals.crea-un-fondo-de-emergencia-ahorra-para-un-viaje')}
             action={
               <Button
                 onClick={() => {
@@ -547,7 +557,7 @@ export function GoalsPage() {
                 }}
                 icon={<Plus className="h-4 w-4" />}
               >
-                Crear mi primera meta
+                {t('goals.crear-mi-primera-meta')}
               </Button>
             }
           />
@@ -562,7 +572,7 @@ export function GoalsPage() {
                 onClick={() => setShowArchived((v) => !v)}
                 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-500 transition hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
               >
-                Metas archivadas ({archived.length}) {showArchived ? '▾' : '▸'}
+                {t('goals.metas-archivadas')}{archived.length}) {showArchived ? '▾' : '▸'}
               </button>
               {showArchived && (
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{archived.map(renderGoal)}</div>
@@ -581,14 +591,13 @@ export function GoalsPage() {
         onConfirm={() => {
           if (!deleting) return;
           deleteGoal(deleting.id);
-          toast.success('Meta eliminada');
+          toast.success(t('goals.meta-eliminada'));
           setDeleting(null);
         }}
-        title="Eliminar meta"
+        title={t('goals.eliminar-meta')}
         message={
           <p>
-            Se eliminará <strong>{deleting?.name}</strong> y todo su historial de aportaciones. Los
-            movimientos de tus cuentas no se verán afectados.
+            {t('tx.se-eliminara')} <strong>{deleting?.name}</strong> {t('goals.y-todo-su-historial-de-aportaciones-los-movimien')}
           </p>
         }
       />

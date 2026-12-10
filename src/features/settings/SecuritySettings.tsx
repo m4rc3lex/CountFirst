@@ -11,6 +11,8 @@ import {
 import { useAppStore } from '../../store/useAppStore';
 import { Badge, Button, Card, Field, Input, cn } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 function PasswordInput({
   value,
@@ -38,7 +40,7 @@ function PasswordInput({
         type="button"
         onClick={() => setVisible((v) => !v)}
         className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-400 hover:text-ink-700 dark:hover:text-ink-200"
-        aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        aria-label={visible ? t('security.ocultar-contrasena') : t('security.mostrar-contrasena')}
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>
@@ -68,8 +70,8 @@ export function SecuritySettings() {
   const [disableBusy, setDisableBusy] = useState(false);
 
   const validate = (password: string, confirm: string): string | null => {
-    if (password.length < 8) return 'La contraseña debe tener al menos 8 caracteres.';
-    if (password !== confirm) return 'Las contraseñas no coinciden.';
+    if (password.length < 8) return t('security.la-contrasena-debe-tener-al-menos-8-caracteres');
+    if (password !== confirm) return t('security.las-contrasenas-no-coinciden');
     return null;
   };
 
@@ -87,7 +89,7 @@ export function SecuritySettings() {
       setSetupPw('');
       setSetupConfirm('');
     } catch {
-      setSetupError('No se pudo activar el cifrado. Inténtalo de nuevo.');
+      setSetupError(t('security.no-se-pudo-activar-el-cifrado-intentalo-de-nuevo'));
     } finally {
       setSetupBusy(false);
     }
@@ -107,7 +109,7 @@ export function SecuritySettings() {
       setNewPw('');
       setNewConfirm('');
     } catch {
-      setChangeError('No se pudo cambiar la contraseña.');
+      setChangeError(t('security.no-se-pudo-cambiar-la-contrasena'));
     } finally {
       setChangeBusy(false);
     }
@@ -116,7 +118,7 @@ export function SecuritySettings() {
   const deactivate = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!disablePw) {
-      setDisableError('Introduce tu contraseña actual.');
+      setDisableError(t('security.introduce-tu-contrasena-actual'));
       return;
     }
     setDisableBusy(true);
@@ -124,12 +126,12 @@ export function SecuritySettings() {
     try {
       const ok = await disableEncryption(disablePw);
       if (!ok) {
-        setDisableError('Contraseña incorrecta.');
+        setDisableError(t('security.contrasena-incorrecta'));
       } else {
         setDisablePw('');
       }
     } catch {
-      setDisableError('No se pudo desactivar el cifrado.');
+      setDisableError(t('security.no-se-pudo-desactivar-el-cifrado'));
     } finally {
       setDisableBusy(false);
     }
@@ -160,96 +162,95 @@ export function SecuritySettings() {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
-                  {encrypted ? 'Cifrado activado' : 'Cifrado desactivado'}
+                  {encrypted ? t('security.enabledTitle') : t('security.disabledTitle')}
                 </h3>
                 <Badge tone={encrypted ? 'success' : 'warning'}>
-                  {encrypted ? 'Protegido' : 'Sin protección'}
+                  {encrypted ? t('security.protected') : t('security.sin-proteccion')}
                 </Badge>
               </div>
               <p className="mt-1 max-w-xl text-xs text-ink-600 dark:text-ink-300">
                 {encrypted
-                  ? 'Tus datos se guardan cifrados con AES-256-GCM y una clave derivada de tu contraseña mediante PBKDF2. Sin la contraseña no se pueden leer.'
-                  : 'Activa el cifrado para proteger tus datos con una contraseña maestra. Se guardarán cifrados en este navegador.'}
+                  ? t('security.tus-datos-se-guardan-cifrados-con-aes-256-gcm-y')
+                  : t('security.activa-el-cifrado-para-proteger-tus-datos-con-un')}
               </p>
             </div>
           </div>
           {encrypted && (
             <Button variant="outline" onClick={() => void lock()} icon={<Lock className="h-4 w-4" />}>
-              Bloquear ahora
+              {t('security.bloquear-ahora')}
             </Button>
           )}
         </div>
         <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-ink-500 dark:text-ink-400">
           <span className="inline-flex items-center gap-1">
-            <KeyRound className="h-3 w-3" /> AES-256-GCM
+            <KeyRound className="h-3 w-3" /> {t('security.aes-256-gcm')}
           </span>
           <span className="inline-flex items-center gap-1">
-            <Timer className="h-3 w-3" /> PBKDF2-SHA256 · 310.000 iteraciones
+            <Timer className="h-3 w-3" /> {t('security.pbkdf2-sha256-310-000-iteraciones')}
           </span>
           <span className="inline-flex items-center gap-1">
-            <Lock className="h-3 w-3" /> Clave solo en memoria
+            <Lock className="h-3 w-3" /> {t('security.clave-solo-en-memoria')}
           </span>
         </div>
       </Card>
 
       {!encrypted ? (
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Activar cifrado</h3>
+          <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('security.activar-cifrado')}</h3>
           <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-            Elige una contraseña que puedas recordar. <strong>No se puede recuperar</strong>: si la
-            olvidas, tendrás que borrar los datos cifrados.
+            {t('security.elige-una-contrasena-que-puedas-recordar')} <strong>{t('security.no-se-puede-recuperar')}</strong>{t('security.si-la-olvidas-tendras-que-borrar-los-datos-cifra')}
           </p>
           <form onSubmit={activate} className="mt-4 max-w-md space-y-3">
-            <Field label="Contraseña maestra">
-              <PasswordInput value={setupPw} onChange={setSetupPw} placeholder="Mínimo 8 caracteres" />
+            <Field label={t('lock.contrasena-maestra')}>
+              <PasswordInput value={setupPw} onChange={setSetupPw} placeholder={t('security.minimo-8-caracteres')} />
             </Field>
-            <Field label="Repetir contraseña">
-              <PasswordInput value={setupConfirm} onChange={setSetupConfirm} placeholder="Repite la contraseña" />
+            <Field label={t('security.repetir-contrasena')}>
+              <PasswordInput value={setupConfirm} onChange={setSetupConfirm} placeholder={t('security.repite-la-contrasena')} />
             </Field>
             {setupError && <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{setupError}</p>}
             <Button type="submit" loading={setupBusy} icon={<ShieldCheck className="h-4 w-4" />}>
-              Activar cifrado
+              {t('security.activar-cifrado')}
             </Button>
           </form>
         </Card>
       ) : (
         <>
           <Card className="p-5">
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Cambiar contraseña</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('security.cambiar-contrasena')}</h3>
             <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-              Los datos se vuelven a cifrar con la nueva contraseña.
+              {t('security.los-datos-se-vuelven-a-cifrar-con-la-nueva-contr')}
             </p>
             <form onSubmit={updatePassword} className="mt-4 max-w-md space-y-3">
-              <Field label="Nueva contraseña">
-                <PasswordInput value={newPw} onChange={setNewPw} placeholder="Mínimo 8 caracteres" />
+              <Field label={t('security.nueva-contrasena')}>
+                <PasswordInput value={newPw} onChange={setNewPw} placeholder={t('security.minimo-8-caracteres')} />
               </Field>
-              <Field label="Repetir contraseña">
-                <PasswordInput value={newConfirm} onChange={setNewConfirm} placeholder="Repite la contraseña" />
+              <Field label={t('security.repetir-contrasena')}>
+                <PasswordInput value={newConfirm} onChange={setNewConfirm} placeholder={t('security.repite-la-contrasena')} />
               </Field>
               {changeError && <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{changeError}</p>}
               <Button type="submit" loading={changeBusy} icon={<KeyRound className="h-4 w-4" />}>
-                Cambiar contraseña
+                {t('security.cambiar-contrasena')}
               </Button>
             </form>
           </Card>
 
           <Card className="border-rose-200 p-5 dark:border-rose-500/20">
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Desactivar cifrado</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('security.desactivar-cifrado')}</h3>
             <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-              Los datos se guardarán sin cifrar en este navegador. Confirma tu contraseña actual.
+              {t('security.los-datos-se-guardaran-sin-cifrar-en-este-navega')}
             </p>
             <form onSubmit={deactivate} className="mt-4 max-w-md space-y-3">
-              <Field label="Contraseña actual">
+              <Field label={t('security.contrasena-actual')}>
                 <PasswordInput
                   value={disablePw}
                   onChange={setDisablePw}
-                  placeholder="Contraseña actual"
+                  placeholder={t('security.contrasena-actual')}
                   autoComplete="current-password"
                 />
               </Field>
               {disableError && <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{disableError}</p>}
               <Button type="submit" variant="danger" loading={disableBusy} icon={<ShieldOff className="h-4 w-4" />}>
-                Desactivar cifrado
+                {t('security.desactivar-cifrado')}
               </Button>
             </form>
           </Card>
@@ -257,12 +258,12 @@ export function SecuritySettings() {
       )}
 
       <Card className="p-5">
-        <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Cómo funciona</h3>
+        <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('security.como-funciona')}</h3>
         <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-ink-500 dark:text-ink-400">
-          <li>La contraseña nunca se guarda: se deriva una clave AES con PBKDF2 y sal aleatoria.</li>
-          <li>Al bloquear la aplicación, la clave se borra de la memoria y la sesión se cierra.</li>
-          <li>El cifrado protege el almacén local; las copias de seguridad JSON no cifradas debes custodiarlas tú.</li>
-          <li>Exporta una copia de seguridad antes de cambiar o desactivar el cifrado, por seguridad.</li>
+          <li>{t('security.la-contrasena-nunca-se-guarda-se-deriva-una-clav')}</li>
+          <li>{t('security.al-bloquear-la-aplicacion-la-clave-se-borra-de-l')}</li>
+          <li>{t('security.el-cifrado-protege-el-almacen-local-las-copias-d')}</li>
+          <li>{t('security.exporta-una-copia-de-seguridad-antes-de-cambiar')}</li>
         </ul>
       </Card>
     </div>

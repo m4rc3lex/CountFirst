@@ -18,7 +18,7 @@ import { parseAmount, toAmountInput, formatMoney, formatPercent, convertAmount }
 import { debtPaid, debtRemaining } from '../lib/finance';
 import { CURRENCIES, currencyName } from '../lib/currencies';
 import { buildCategoryOptions } from '../lib/categoryTree';
-import { formatDate, todayISO } from '../lib/dates';
+import { formatDateMedium, todayISO } from '../lib/dates';
 import {
   Badge,
   Button,
@@ -35,10 +35,12 @@ import {
   cn,
 } from '../components/ui';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 const DEBT_LABELS: Record<DebtType, string> = {
-  debt: 'Debo',
-  receivable: 'Me deben',
+  debt: 'debts.debo',
+  receivable: 'debts.me-deben',
 };
 
 function DebtForm({
@@ -87,16 +89,16 @@ function DebtForm({
     event.preventDefault();
     const value = parseAmount(principal);
     if (!counterparty.trim()) {
-      setError('Indica con quién es la deuda.');
+      setError(t('debts.indica-con-quien-es-la-deuda'));
       return;
     }
     if (value === null || value <= 0) {
-      setError('El importe debe ser mayor que cero.');
+      setError(t('recurringPage.el-importe-debe-ser-mayor-que-cero'));
       return;
     }
     const rate = interestRate.trim() ? Number(interestRate.replace(',', '.')) : null;
     if (rate !== null && (!Number.isFinite(rate) || rate < 0)) {
-      setError('El interés no es válido.');
+      setError(t('debts.el-interes-no-es-valido'));
       return;
     }
     if (debt) {
@@ -117,7 +119,7 @@ function DebtForm({
           };
         }
       });
-      toast.success('Deuda actualizada');
+      toast.success(t('debts.deuda-actualizada'));
     } else {
       mutate((draft) => {
         draft.debts.push({
@@ -135,7 +137,7 @@ function DebtForm({
           createdAt: new Date().toISOString(),
         });
       });
-      toast.success('Deuda registrada');
+      toast.success(t('debts.deuda-registrada'));
     }
     onClose();
   };
@@ -144,15 +146,15 @@ function DebtForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={debt ? 'Editar deuda' : 'Nueva deuda'}
+      title={debt ? t('debts.editar-deuda') : t('debts.nueva-deuda')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="debt-form">
-            {debt ? 'Guardar cambios' : 'Registrar'}
+            {debt ? t('categories.guardar-cambios') : t('recurringPage.registrar')}
           </Button>
         </>
       }
@@ -185,21 +187,21 @@ function DebtForm({
                 {DEBT_LABELS[option]}
               </span>
               <span className="text-[11px] text-ink-500 dark:text-ink-400">
-                {option === 'debt' ? 'Dinero que debo a alguien' : 'Dinero que alguien me debe'}
+                {option === 'debt' ? t('debts.dinero-que-debo-a-alguien') : t('debts.dinero-que-alguien-me-debe')}
               </span>
             </button>
           ))}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={type === 'debt' ? 'Acreedor' : 'Deudor'} required>
+          <Field label={type === 'debt' ? t('debts.creditor') : t('debts.debtor')} required>
             <Input
               value={counterparty}
               onChange={(e) => setCounterparty(e.target.value)}
-              placeholder={type === 'debt' ? 'Ej. Banco, familiar…' : 'Ej. Nombre'}
+              placeholder={type === 'debt' ? t('debts.counterpartyPlaceholder') : t('debts.namePlaceholder')}
             />
           </Field>
-          <Field label="Importe" required>
+          <Field label={t('common.amount')} required>
             <Input
               inputMode="decimal"
               value={principal}
@@ -210,7 +212,7 @@ function DebtForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Moneda">
+          <Field label={t('common.currency')}>
             <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -219,21 +221,21 @@ function DebtForm({
               ))}
             </Select>
           </Field>
-          <Field label="Interés anual (%)" hint="Opcional">
+          <Field label={t('debts.interes-anual')} hint={t('accounts.opcional')}>
             <Input
               inputMode="decimal"
               value={interestRate}
               onChange={(e) => setInterestRate(e.target.value)}
-              placeholder="Ej. 5,5"
+              placeholder={t('debts.ej-5-5')}
             />
           </Field>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Fecha de inicio">
+          <Field label={t('recurringPage.fecha-de-inicio')}>
             <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </Field>
-          <Field label="Vencimiento" hint="Opcional">
+          <Field label={t('debts.vencimiento')} hint={t('accounts.opcional')}>
             <div className="relative">
               <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
               <Input
@@ -246,9 +248,9 @@ function DebtForm({
           </Field>
         </div>
 
-        <Field label="Cuenta asociada" hint="Se usará por defecto al registrar pagos.">
+        <Field label={t('debts.cuenta-asociada')} hint={t('debts.se-usara-por-defecto-al-registrar-pagos')}>
           <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
-            <option value="">Sin cuenta</option>
+            <option value="">{t('debts.sin-cuenta')}</option>
             {accounts.map((a) => (
               <option key={a.id} value={a.id}>
                 {a.name} ({a.currency})
@@ -257,7 +259,7 @@ function DebtForm({
           </Select>
         </Field>
 
-        <Field label="Notas">
+        <Field label={t('common.notes')}>
           <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} />
         </Field>
 
@@ -314,11 +316,11 @@ function PaymentForm({
     event.preventDefault();
     const value = parseAmount(amount);
     if (value === null || value <= 0) {
-      setError('Introduce un importe mayor que cero.');
+      setError(t('goals.introduce-un-importe-mayor-que-cero'));
       return;
     }
     if (register && !accountId) {
-      setError('Selecciona una cuenta para registrar el movimiento.');
+      setError(t('debts.selecciona-una-cuenta-para-registrar-el-movimien'));
       return;
     }
     mutate((draft) => {
@@ -334,7 +336,7 @@ function PaymentForm({
           amount: value,
           categoryId: categoryId || null,
           payee: debt.counterparty,
-          notes: note.trim() || (debt.type === 'debt' ? 'Pago de deuda' : 'Cobro de deuda'),
+          notes: note.trim() || (debt.type === 'debt' ? t('debts.pago-de-deuda') : t('debts.cobro-de-deuda')),
           tags: [],
           createdAt: now,
           updatedAt: now,
@@ -357,7 +359,7 @@ function PaymentForm({
         if (paid >= target.principal - 0.005) target.status = 'closed';
       }
     });
-    toast.success('Pago registrado');
+    toast.success(t('debts.pago-registrado'));
     onClose();
   };
 
@@ -368,22 +370,22 @@ function PaymentForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={debt.type === 'debt' ? `Pagar a ${debt.counterparty}` : `Cobrar de ${debt.counterparty}`}
-      description={`Pendiente: ${formatMoney(remaining, debt.currency)}`}
+      title={debt.type === 'debt' ? t('debts.payTo', { name: debt.counterparty }) : t('debts.collectFrom', { name: debt.counterparty })}
+      description={t('debts.pendingAmount', { amount: formatMoney(remaining, debt.currency) })}
       size="sm"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="payment-form" icon={<Check className="h-4 w-4" />}>
-            {debt.type === 'debt' ? 'Registrar pago' : 'Registrar cobro'}
+            {debt.type === 'debt' ? t('debts.registerPayment') : t('debts.registerCollection')}
           </Button>
         </>
       }
     >
       <form id="payment-form" onSubmit={submit} className="space-y-4">
-        <Field label="Importe" required>
+        <Field label={t('common.amount')} required>
           <Input
             autoFocus
             inputMode="decimal"
@@ -392,17 +394,17 @@ function PaymentForm({
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Fecha">
+          <Field label={t('common.date')}>
             <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </Field>
-          <Field label="Nota">
-            <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Opcional" />
+          <Field label={t('goals.nota')}>
+            <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('accounts.opcional')} />
           </Field>
         </div>
 
         <p className="rounded-xl bg-ink-50 p-3 text-xs text-ink-600 dark:bg-white/[0.03] dark:text-ink-300">
-          Después de este pago quedarán{' '}
-          <strong>{formatMoney(after, debt.currency)}</strong> pendientes.
+          {t('debts.despues-de-este-pago-quedaran')}{' '}
+          <strong>{formatMoney(after, debt.currency)}</strong> {t('debts.pendientes')}
         </p>
 
         <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-200 p-3 dark:border-white/10">
@@ -414,19 +416,19 @@ function PaymentForm({
           />
           <span>
             <span className="block text-sm font-medium text-ink-800 dark:text-ink-100">
-              Registrar movimiento en una cuenta
+              {t('debts.registrar-movimiento-en-una-cuenta')}
             </span>
             <span className="block text-xs text-ink-500 dark:text-ink-400">
               {debt.type === 'debt'
-                ? 'Se creará un gasto en la cuenta seleccionada.'
-                : 'Se creará un ingreso en la cuenta seleccionada.'}
+                ? t('debts.se-creara-un-gasto-en-la-cuenta-seleccionada')
+                : t('debts.se-creara-un-ingreso-en-la-cuenta-seleccionada')}
             </span>
           </span>
         </label>
 
         {register && (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Cuenta">
+            <Field label={t('common.account')}>
               <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -435,9 +437,9 @@ function PaymentForm({
                 ))}
               </Select>
             </Field>
-            <Field label="Categoría">
+            <Field label={t('common.category')}>
               <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-                <option value="">Sin categoría</option>
+                <option value="">{t('recurringPage.sin-categoria')}</option>
                 {categoryOptions.map((option) => (
                   <option key={option.id} value={option.id}>
                     {'· '.repeat(option.depth)}
@@ -448,8 +450,7 @@ function PaymentForm({
             </Field>
             {account && account.currency !== debt.currency && (
               <p className="text-[11px] text-amber-600 dark:text-amber-400 sm:col-span-2">
-                La cuenta está en {account.currency} y la deuda en {debt.currency}. El movimiento se
-                registrará por el importe indicado sin conversión automática.
+                {t('debts.la-cuenta-esta-en')} {account.currency} {t('debts.y-la-deuda-en')} {debt.currency}{t('debts.el-movimiento-se-registrara-por-el-importe-indic')}
               </p>
             )}
           </div>
@@ -526,21 +527,21 @@ export function DebtsPage() {
             <div>
               <p className="text-sm font-semibold text-ink-900 dark:text-white">{debt.counterparty}</p>
               <p className="text-[11px] text-ink-500 dark:text-ink-400">
-                {DEBT_LABELS[debt.type]}
-                {debt.interestRate ? ` · ${debt.interestRate}% anual` : ''}
-                {debt.dueDate ? ` · vence ${formatDate(debt.dueDate, 'd MMM yyyy')}` : ''}
+                {t(DEBT_LABELS[debt.type])}
+                {debt.interestRate ? ` ${t('debts.annualRate', { rate: debt.interestRate })}` : ''}
+                {debt.dueDate ? ` ${t('debts.dueDate', { date: formatDateMedium(debt.dueDate) })}` : ''}
               </p>
             </div>
           </div>
           <Badge tone={debt.status === 'closed' ? 'success' : debt.type === 'debt' ? 'danger' : 'success'}>
-            {debt.status === 'closed' ? 'Saldada' : `${formatPercent(pct, 0)} pagado`}
+            {debt.status === 'closed' ? t('debts.settled') : t('debts.paidPercent', { percent: formatPercent(pct, 0) })}
           </Badge>
         </div>
 
         <div className="mt-4 flex items-end justify-between">
           <div>
             <p className="text-[11px] uppercase tracking-wide text-ink-400">
-              {debt.type === 'debt' ? 'Pendiente de pagar' : 'Pendiente de cobrar'}
+              {debt.type === 'debt' ? t('debts.pendiente-de-pagar') : t('debts.pendiente-de-cobrar')}
             </p>
             <p className="text-2xl font-bold tracking-tight text-ink-900 dark:text-white">
               {formatMoney(remaining, debt.currency)}
@@ -559,7 +560,7 @@ export function DebtsPage() {
 
         {account && (
           <p className="mt-2 flex items-center gap-1 text-[11px] text-ink-500 dark:text-ink-400">
-            <Wallet className="h-3 w-3" /> Cuenta asociada: {account.name}
+            <Wallet className="h-3 w-3" /> {t('debts.cuenta-asociada-2')} {account.name}
           </p>
         )}
         {debt.notes && <p className="mt-1 text-[11px] text-ink-400">{debt.notes}</p>}
@@ -572,7 +573,7 @@ export function DebtsPage() {
               onClick={() => setPaying(debt)}
               icon={<Plus className="h-3.5 w-3.5" />}
             >
-              {debt.type === 'debt' ? 'Pagar' : 'Cobrar'}
+              {debt.type === 'debt' ? t('common.pay') : t('common.collect')}
             </Button>
           )}
           <button
@@ -587,14 +588,14 @@ export function DebtsPage() {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                title="Marcar como saldada"
+                title={t('debts.marcar-como-saldada')}
                 onClick={() =>
                   mutate((draft) => {
                     const target = draft.debts.find((d) => d.id === debt.id);
                     if (target) target.status = 'closed';
                   })
                 }
-                aria-label="Marcar como saldada"
+                aria-label={t('debts.marcar-como-saldada')}
               >
                 <Check className="h-4 w-4" />
               </Button>
@@ -609,7 +610,7 @@ export function DebtsPage() {
                   })
                 }
               >
-                Reabrir
+                {t('debts.reabrir')}
               </Button>
             )}
             <Button
@@ -620,7 +621,7 @@ export function DebtsPage() {
                 setDefaultType(debt.type);
                 setFormOpen(true);
               }}
-              aria-label="Editar deuda"
+              aria-label={t('debts.editar-deuda')}
             >
               <Pencil className="h-4 w-4" />
             </Button>
@@ -629,7 +630,7 @@ export function DebtsPage() {
               size="icon-sm"
               className="hover:text-rose-600"
               onClick={() => setDeleting(debt)}
-              aria-label="Eliminar deuda"
+              aria-label={t('debts.eliminar-deuda')}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
@@ -639,7 +640,7 @@ export function DebtsPage() {
         {isExpanded && (
           <div className="mt-3 space-y-1.5 rounded-xl bg-ink-50 p-2.5 dark:bg-white/[0.03]">
             {payments.length === 0 ? (
-              <p className="py-2 text-center text-xs text-ink-500">Sin pagos registrados.</p>
+              <p className="py-2 text-center text-xs text-ink-500">{t('debts.sin-pagos-registrados')}</p>
             ) : (
               payments.map((payment) => (
                 <div
@@ -650,10 +651,10 @@ export function DebtsPage() {
                     <span className="font-medium text-ink-800 dark:text-ink-100">
                       {formatMoney(payment.amount, debt.currency)}
                     </span>
-                    <span className="ml-2 text-ink-400">{formatDate(payment.date, 'd MMM yyyy')}</span>
+                    <span className="ml-2 text-ink-400">{formatDateMedium(payment.date)}</span>
                     {payment.transactionId && (
                       <span className="ml-2 rounded bg-brand-100 px-1.5 py-0.5 text-[10px] font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
-                        vinculado
+                        {t('debts.linked')}
                       </span>
                     )}
                   </div>
@@ -679,7 +680,7 @@ export function DebtsPage() {
                       })
                     }
                     className="rounded p-1 text-ink-400 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10"
-                    aria-label="Eliminar pago"
+                    aria-label={t('debts.eliminar-pago')}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -695,8 +696,8 @@ export function DebtsPage() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Deudas y préstamos"
-        subtitle="Controla lo que debes y lo que te deben, con pagos e intereses."
+        title={t('debts.deudas-y-prestamos')}
+        subtitle={t('debts.controla-lo-que-debes-y-lo-que-te-deben-con-pago')}
         actions={
           <Button
             onClick={() => {
@@ -706,7 +707,7 @@ export function DebtsPage() {
             }}
             icon={<Plus className="h-4 w-4" />}
           >
-            Nueva deuda
+            {t('debts.nueva-deuda')}
           </Button>
         }
       />
@@ -714,7 +715,7 @@ export function DebtsPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Debo
+            {t('debts.debo')}
           </p>
           <p className="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400">
             {formatMoney(totals.debt, base)}
@@ -722,7 +723,7 @@ export function DebtsPage() {
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Me deben
+            {t('debts.me-deben')}
           </p>
           <p className="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">
             {formatMoney(totals.receivable, base)}
@@ -730,7 +731,7 @@ export function DebtsPage() {
         </Card>
         <Card className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">
-            Balance
+            {t('tx.balance')}
           </p>
           <p
             className={cn(
@@ -747,8 +748,8 @@ export function DebtsPage() {
         <Card>
           <EmptyState
             icon="hand-coins"
-            title="Sin deudas registradas"
-            description="Añade préstamos, dinero prestado o deudas pendientes y lleva un control de los pagos."
+            title={t('debts.sin-deudas-registradas')}
+            description={t('debts.anade-prestamos-dinero-prestado-o-deudas-pendien')}
             action={
               <Button
                 onClick={() => {
@@ -758,7 +759,7 @@ export function DebtsPage() {
                 }}
                 icon={<Plus className="h-4 w-4" />}
               >
-                Registrar deuda
+                {t('debts.registrar-deuda')}
               </Button>
             }
           />
@@ -773,7 +774,7 @@ export function DebtsPage() {
                 onClick={() => setShowClosed((v) => !v)}
                 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-500 transition hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
               >
-                Saldadas ({closed.length}) {showClosed ? '▾' : '▸'}
+                {t('debts.saldadas')}{closed.length}) {showClosed ? '▾' : '▸'}
               </button>
               {showClosed && (
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{closed.map(renderDebt)}</div>
@@ -797,14 +798,13 @@ export function DebtsPage() {
         onConfirm={() => {
           if (!deleting) return;
           deleteDebt(deleting.id);
-          toast.success('Deuda eliminada');
+          toast.success(t('debts.deuda-eliminada'));
           setDeleting(null);
         }}
-        title="Eliminar deuda"
+        title={t('debts.eliminar-deuda')}
         message={
           <p>
-            Se eliminará la deuda con <strong>{deleting?.counterparty}</strong> y su historial de
-            pagos. Los movimientos vinculados de tus cuentas se conservarán.
+            {t('debts.se-eliminara-la-deuda-con')} <strong>{deleting?.counterparty}</strong> {t('debts.y-su-historial-de-pagos-los-movimientos-vinculad')}
           </p>
         }
       />

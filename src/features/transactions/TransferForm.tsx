@@ -6,6 +6,8 @@ import { parseAmount, toAmountInput, formatMoney } from '../../lib/money';
 import { accountBalance } from '../../lib/finance';
 import { Button, Field, Input, Modal, Select, Textarea } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 export function TransferForm({
   open,
@@ -93,23 +95,23 @@ export function TransferForm({
     event.preventDefault();
     if (!data) return;
     if (!fromAccount || !toAccount) {
-      setError('Selecciona las cuentas de origen y destino.');
+      setError(t('transfer.selecciona-las-cuentas-de-origen-y-destino'));
       return;
     }
     if (fromAccount.id === toAccount.id) {
-      setError('Las cuentas de origen y destino deben ser distintas.');
+      setError(t('transfer.las-cuentas-de-origen-y-destino-deben-ser-distin'));
       return;
     }
     if (parsedFrom <= 0) {
-      setError('Introduce un importe mayor que cero.');
+      setError(t('goals.introduce-un-importe-mayor-que-cero'));
       return;
     }
     if (parsedFee < 0) {
-      setError('La comisión no puede ser negativa.');
+      setError(t('transfer.la-comision-no-puede-ser-negativa'));
       return;
     }
     if (parsedTo <= 0) {
-      setError('El importe recibido debe ser mayor que cero.');
+      setError(t('transfer.el-importe-recibido-debe-ser-mayor-que-cero'));
       return;
     }
     upsertTransfer({
@@ -132,25 +134,25 @@ export function TransferForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={existing ? 'Editar transferencia' : 'Nueva transferencia'}
-      description="Mueve dinero entre tus cuentas sin afectar a tus ingresos o gastos."
+      title={existing ? t('transfer.editar-transferencia') : t('transfer.nueva-transferencia')}
+      description={t('transfer.mueve-dinero-entre-tus-cuentas-sin-afectar-a-tus')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="transfer-form" icon={<ArrowRightLeft className="h-4 w-4" />}>
-            {existing ? 'Guardar cambios' : 'Transferir'}
+            {existing ? t('categories.guardar-cambios') : 'Transferir'}
           </Button>
         </>
       }
     >
       <form id="transfer-form" onSubmit={submit} className="space-y-5">
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-          <Field label="Desde">
+          <Field label={t('rates.desde')}>
             <Select value={fromAccountId} onChange={(e) => setFromAccountId(e.target.value)}>
-              <option value="">Cuenta origen</option>
+              <option value="">{t('transfer.cuenta-origen')}</option>
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.name} ({a.currency})
@@ -161,9 +163,9 @@ export function TransferForm({
           <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-300">
             <ArrowRight className="h-4 w-4" />
           </div>
-          <Field label="Hacia">
+          <Field label={t('rates.hacia')}>
             <Select value={toAccountId} onChange={(e) => setToAccountId(e.target.value)}>
-              <option value="">Cuenta destino</option>
+              <option value="">{t('recurringPage.cuenta-destino')}</option>
               {accounts
                 .filter((a) => a.id !== fromAccountId)
                 .map((a) => (
@@ -176,7 +178,7 @@ export function TransferForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={`Importe enviado${fromAccount ? ` (${fromAccount.currency})` : ''}`} required>
+          <Field label={`${t('transfer.sentAmount')}${fromAccount ? ` (${fromAccount.currency})` : ''}`} required>
             <Input
               inputMode="decimal"
               value={fromAmount}
@@ -186,8 +188,8 @@ export function TransferForm({
             />
           </Field>
           <Field
-            label={`Importe recibido${toAccount ? ` (${toAccount.currency})` : ''}`}
-            hint={sameCurrency ? 'Misma moneda: se calcula automáticamente.' : 'Indica la conversión aplicada.'}
+            label={`${t('transfer.receivedAmount')}${toAccount ? ` (${toAccount.currency})` : ''}`}
+            hint={sameCurrency ? t('transfer.misma-moneda-se-calcula-automaticamente') : t('transfer.indica-la-conversion-aplicada')}
           >
             <Input
               inputMode="decimal"
@@ -200,7 +202,7 @@ export function TransferForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Fecha" required>
+          <Field label={t('common.date')} required>
             <div className="relative">
               <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
               <Input
@@ -211,7 +213,7 @@ export function TransferForm({
               />
             </div>
           </Field>
-          <Field label={`Comisión${fromAccount ? ` (${fromAccount.currency})` : ''}`} hint="Opcional, se descuenta del origen.">
+          <Field label={`${t('transfer.fee')}${fromAccount ? ` (${fromAccount.currency})` : ''}`} hint={t('transfer.opcional-se-descuenta-del-origen')}>
             <Input
               inputMode="decimal"
               value={fee}
@@ -221,11 +223,11 @@ export function TransferForm({
           </Field>
         </div>
 
-        <Field label="Notas">
+        <Field label={t('common.notes')}>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Motivo de la transferencia…"
+            placeholder={t('transfer.motivo-de-la-transferencia')}
             rows={2}
           />
         </Field>
@@ -252,8 +254,8 @@ export function TransferForm({
               </span>
             </p>
             <p className="mt-1 text-[11px] text-ink-400">
-              Saldos estimados después de la transferencia
-              {includesFee ? ' (incluye la comisión)' : ''}.
+              {t('transfer.saldos-estimados-despues-de-la-transferencia')}
+              {includesFee ? t('transfer.incluye-la-comision') : ''}.
             </p>
           </div>
         )}
@@ -266,7 +268,7 @@ export function TransferForm({
 
         {accounts.length < 2 && (
           <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
-            Necesitas al menos dos cuentas para hacer una transferencia.
+            {t('transfer.necesitas-al-menos-dos-cuentas-para-hacer-una-tr')}
           </p>
         )}
       </form>

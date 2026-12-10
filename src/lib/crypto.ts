@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -62,7 +63,7 @@ export async function encryptWithKey(plain: string, key: CryptoKey): Promise<str
 
 export async function decryptWithKey(payload: string, key: CryptoKey): Promise<string> {
   const combined = fromBase64(payload);
-  if (combined.length < 13) throw new Error('Datos cifrados inválidos');
+  if (combined.length < 13) throw new Error(t('lib.datos-cifrados-invalidos'));
   const iv = combined.subarray(0, 12);
   const ciphertext = combined.subarray(12);
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv as BufferSource }, key, ciphertext as BufferSource);

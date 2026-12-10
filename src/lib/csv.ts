@@ -1,5 +1,6 @@
 import type { Account, Category, Tag, Transaction } from '../types';
 import { newId } from './id';
+import { tActive } from '../i18n';
 
 /** Simple but robust RFC-4180-ish CSV parser. */
 export function parseCsv(text: string, delimiter?: string): string[][] {
@@ -177,13 +178,13 @@ export function guessColumns(header: string[]): {
   header.forEach((raw, index) => {
     const h = normalizeHeader(raw);
     if (result.dateCol < 0 && /(fecha|date|dia|data)/.test(h)) result.dateCol = index;
-    if (result.amountCol < 0 && /(importe|amount|cantidad|valor|total)\b/.test(h))
+    if (result.amountCol < 0 && /(importe|amount|montant|cantidad|valor|total)\b/.test(h))
       result.amountCol = index;
     if (result.debitCol < 0 && /(debit|cargo|salida|gasto|retirada)/.test(h))
       result.debitCol = index;
     if (result.creditCol < 0 && /(credit|abono|entrada|ingreso|deposito)/.test(h))
       result.creditCol = index;
-    if (result.payeeCol < 0 && /(comercio|beneficiario|payee|establecimiento)/.test(h))
+    if (result.payeeCol < 0 && /(comercio|beneficiario|payee|beneficiaire|establecimiento)/.test(h))
       result.payeeCol = index;
     if (result.descriptionCol < 0 && /(concepto|descripcion|description|detalle|movimiento)/.test(h))
       result.descriptionCol = index;
@@ -212,13 +213,13 @@ export function transactionsToCsv(
   const tagMap = new Map(tags.map((t) => [t.id, t]));
   const header = [
     'Fecha',
-    'Cuenta',
+    tActive('common.account'),
     'Tipo',
     'Importe',
     'Moneda',
-    'Categoría',
+    tActive('common.category'),
     'Beneficiario',
-    'Descripción',
+    tActive('common.description'),
     'Etiquetas',
     'Notas',
   ];
@@ -226,7 +227,7 @@ export function transactionsToCsv(
   for (const tx of [...transactions].sort((a, b) => a.date.localeCompare(b.date))) {
     const account = accountMap.get(tx.accountId);
     const kindLabel =
-      tx.kind === 'income' ? 'Ingreso' : tx.kind === 'expense' ? 'Gasto' : 'Transferencia';
+      tx.kind === 'income' ? tActive('recurringPage.ingreso') : tx.kind === 'expense' ? tActive('recurringPage.gasto') : 'Transferencia';
     lines.push(
       [
         tx.date,
@@ -321,9 +322,9 @@ export function previewCsvImport(
       mapping.descriptionCol >= 0 ? (raw[mapping.descriptionCol] ?? '').trim() : '';
 
     const error = !date
-      ? 'Fecha no válida'
+      ? tActive('lib.fecha-no-valida')
       : value === null || value <= 0
-        ? 'Importe no válido'
+        ? tActive('lib.importe-no-valido')
         : null;
 
     return {
@@ -340,9 +341,9 @@ export function previewCsvImport(
 
 export function sampleCsvTemplate(): string {
   return [
-    'Fecha,Importe,Beneficiario,Descripción',
+    tActive('lib.fecha-importe-beneficiario-descripcion'),
     '2026-01-15,-45.90,Supermercado,Compra semanal',
-    '2026-01-16,1800,Nómina,Enero',
+    tActive('lib.2026-01-16-1800-nomina-enero'),
   ].join('\n');
 }
 

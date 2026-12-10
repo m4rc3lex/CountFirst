@@ -13,6 +13,8 @@ import {
   Modal,
 } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 function TagForm({
   open,
@@ -39,7 +41,7 @@ function TagForm({
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!name.trim()) {
-      setError('Ponle un nombre a la etiqueta.');
+      setError(t('tags.ponle-un-nombre-a-la-etiqueta'));
       return;
     }
     if (
@@ -47,7 +49,7 @@ function TagForm({
         (t) => t.id !== tag?.id && t.name.trim().toLowerCase() === name.trim().toLowerCase(),
       )
     ) {
-      setError('Ya existe una etiqueta con ese nombre.');
+      setError(t('tags.ya-existe-una-etiqueta-con-ese-nombre'));
       return;
     }
     if (tag) {
@@ -55,12 +57,12 @@ function TagForm({
         const index = draft.tags.findIndex((t) => t.id === tag.id);
         if (index >= 0) draft.tags[index] = { ...draft.tags[index], name: name.trim(), color };
       });
-      toast.success('Etiqueta actualizada');
+      toast.success(t('tags.etiqueta-actualizada'));
     } else {
       mutate((draft) => {
         draft.tags.push({ id: newId(), name: name.trim(), color });
       });
-      toast.success('Etiqueta creada');
+      toast.success(t('tags.etiqueta-creada'));
     }
     onClose();
   };
@@ -69,24 +71,24 @@ function TagForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={tag ? 'Editar etiqueta' : 'Nueva etiqueta'}
+      title={tag ? t('tags.editar-etiqueta') : t('tags.nueva-etiqueta')}
       size="sm"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="tag-form">
-            {tag ? 'Guardar' : 'Crear'}
+            {tag ? t('common.save') : t('common.create')}
           </Button>
         </>
       }
     >
       <form id="tag-form" onSubmit={submit} className="space-y-4">
-        <Field label="Nombre" required>
-          <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Trabajo" />
+        <Field label={t('common.name')} required>
+          <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={t('tags.ej-trabajo')} />
         </Field>
-        <Field label="Color">
+        <Field label={t('common.color')}>
           <ColorPicker value={color} onChange={setColor} />
         </Field>
         {error && (
@@ -118,9 +120,9 @@ export function TagsSettings() {
     <div>
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Etiquetas</h3>
+          <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('common.tags')}</h3>
           <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-            Clasifica movimientos con etiquetas transversales como “vacaciones” o “trabajo”.
+            {t('tags.clasifica-movimientos-con-etiquetas-transversale')}
           </p>
         </div>
         <Button
@@ -131,7 +133,7 @@ export function TagsSettings() {
           }}
           icon={<Plus className="h-4 w-4" />}
         >
-          Nueva etiqueta
+          {t('tags.nueva-etiqueta')}
         </Button>
       </div>
 
@@ -139,7 +141,7 @@ export function TagsSettings() {
         {data.tags.length === 0 ? (
           <div className="flex flex-col items-center py-8 text-center">
             <TagIcon className="h-7 w-7 text-ink-300 dark:text-ink-600" />
-            <p className="mt-2 text-sm text-ink-500">Todavía no hay etiquetas.</p>
+            <p className="mt-2 text-sm text-ink-500">{t('tags.todavia-no-hay-etiquetas')}</p>
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
@@ -159,7 +161,7 @@ export function TagsSettings() {
                       setFormOpen(true);
                     }}
                     className="rounded p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/10"
-                    aria-label="Editar etiqueta"
+                    aria-label={t('tags.editar-etiqueta')}
                   >
                     <Pencil className="h-3 w-3" />
                   </button>
@@ -167,7 +169,7 @@ export function TagsSettings() {
                     type="button"
                     onClick={() => setDeleting(tag)}
                     className="rounded p-1 text-ink-400 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10"
-                    aria-label="Eliminar etiqueta"
+                    aria-label={t('tags.eliminar-etiqueta')}
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
@@ -186,14 +188,13 @@ export function TagsSettings() {
         onConfirm={() => {
           if (!deleting) return;
           deleteTag(deleting.id);
-          toast.success('Etiqueta eliminada');
+          toast.success(t('tags.etiqueta-eliminada'));
           setDeleting(null);
         }}
-        title="Eliminar etiqueta"
+        title={t('tags.eliminar-etiqueta')}
         message={
           <p>
-            La etiqueta <strong>{deleting?.name}</strong> se quitará de todos los movimientos. Los
-            movimientos no se eliminarán.
+            {t('tags.la-etiqueta')} <strong>{deleting?.name}</strong> {t('tags.se-quitara-de-todos-los-movimientos-los-movimien')}
           </p>
         }
       />

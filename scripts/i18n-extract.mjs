@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Extracts user-visible Spanish strings from components and replaces them with t('key').
-// Uses the TypeScript AST so JSX text, attributes and known object props are handled safely.
-import ts from 'typescript';
+// Uses @babel/parser (TypeScript + JSX) so JSX text, attributes and known props are safe.
+import { parse } from '@babel/parser';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,35 +43,13 @@ const NAMESPACES = {
 };
 
 const TEXT_ATTRIBUTES = new Set([
-  'label',
-  'title',
-  'subtitle',
-  'description',
-  'hint',
-  'placeholder',
-  'alt',
-  'aria-label',
-  'confirmLabel',
-  'cancelLabel',
-  'emptyTitle',
-  'emptyDescription',
-  'actionLabel',
+  'label', 'title', 'subtitle', 'description', 'hint', 'placeholder', 'alt',
+  'aria-label', 'confirmLabel', 'cancelLabel', 'emptyTitle', 'emptyDescription', 'actionLabel',
 ]);
 
 const TEXT_PROPERTIES = new Set([
-  'label',
-  'title',
-  'subtitle',
-  'description',
-  'hint',
-  'placeholder',
-  'text',
-  'message',
-  'confirmLabel',
-  'cancelLabel',
-  'emptyTitle',
-  'emptyDescription',
-  'actionLabel',
+  'label', 'title', 'subtitle', 'description', 'hint', 'placeholder', 'text',
+  'message', 'confirmLabel', 'cancelLabel', 'emptyTitle', 'emptyDescription', 'actionLabel',
 ]);
 
 const TOAST_METHODS = new Set(['success', 'error', 'info', 'warning']);
@@ -107,7 +85,7 @@ const report = [];
 
 function addKey(namespace, text) {
   if (knownByText.has(text)) return knownByText.get(text);
-  let base = `${namespace}.${slugify(text) || 'text'}`;
+  const base = `${namespace}.${slugify(text) || 'text'}`;
   let key = base;
   let counter = 2;
   while (used.has(key) && inventory[key]?.es !== text) {
@@ -120,79 +98,110 @@ function addKey(namespace, text) {
   return key;
 }
 
-function findLastImport(sourceFile) {
-  let last = null;
-  for (const statement of sourceFile.statements) {
-    if (ts.isImportDeclaration(statement)) last = statement;
+const isString = (node) => node && (node.type === 'StringLiteral' || node.type === 'Literal');
+const isTemplate = (node) => node && node.type === 'TemplateLiteral';
+
+function walk(node, visit) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (const child of node) walk(child, visit);
+    return;
   }
-  return last;
+  if (typeof node.type === 'string') visit(node);
+  for (const key of Object.keys(node)) {
+    if (key === 'loc' || key === 'start' || key === 'end' || key === 'leadingComments' || key === 'trailingComments') continue;
+    const value = node[key];
+    if (value && typeof value === 'object') walk(value, visit);
+  }
 }
 
 function transform(file) {
   const absolute = join(srcDir, file);
   if (!existsSync(absolute)) return;
   const text = readFileSync(absolute, 'utf8');
-  const sourceFile = ts.createSourceFile(absolute, text, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
   const namespace = NAMESPACES[file];
   if (!namespace) return;
 
+  let ast;
+  try {
+    ast = parse(text, { sourceType: 'module', plugins: ['typescript', 'jsx'], errorRecovery: true });
+  } catch (error) {
+    console.error(`No se pudo analizar ${file}: ${error.message}`);
+    return;
+  }
+
   const replacements = [];
   const push = (start, end, value) => replacements.push({ start, end, value });
+  const keyFor = (value) => (hasLetter(value) && !isTechnical(value) ? addKey(namespace, value) : null);
 
-  const numericText = (literal) => {
-    const value = literal.text;
-    if (!hasLetter(value) || isTechnical(value)) return null;
-    return addKey(namespace, value);
-  };
-
-  function visit(node) {
-    if (ts.isJsxText(node)) {
-      const raw = node.getText(sourceFile);
+  walk(ast.program, (node) => {
+    if (node.type === 'JSXText') {
+      const raw = node.value;
       const trimmed = raw.trim();
       if (hasLetter(trimmed) && !isTechnical(trimmed)) {
         const key = addKey(namespace, trimmed);
-        const start = node.getStart(sourceFile);
         const leading = raw.slice(0, raw.indexOf(trimmed));
         const trailing = raw.slice(raw.indexOf(trimmed) + trimmed.length);
-        push(start, node.getEnd(), `${leading}{t('${key}')}${trailing}`);
+        push(node.start, node.end, `${leading}{t('${key}')}${trailing}`);
       }
-    } else if (ts.isJsxAttribute(node) && TEXT_ATTRIBUTES.has(node.name.text)) {
-      const init = node.initializer;
-      if (init && ts.isStringLiteral(init)) {
-        const key = numericText(init);
-        if (key) push(init.getStart(sourceFile), init.getEnd(), `{t('${key}')}`);
+      return;
+    }
+
+    if (node.type === 'JSXAttribute' && node.name && TEXT_ATTRIBUTES.has(node.name.name)) {
+      if (isString(node.value)) {
+        const key = keyFor(node.value.value);
+        if (key) push(node.value.start, node.value.end, `{t('${key}')}`);
       }
-    } else if (ts.isPropertyAssignment(node)) {
-      const name = node.name.getText(sourceFile).replace(/^['"]|['"]$/g, '');
-      if (TEXT_PROPERTIES.has(name) && ts.isStringLiteral(node.initializer)) {
-        const key = numericText(node.initializer);
-        if (key) push(node.initializer.getStart(sourceFile), node.initializer.getEnd(), `t('${key}')`);
+      return;
+    }
+
+    if (node.type === 'ObjectProperty' || node.type === 'ObjectMethod') {
+      const name = node.key?.name ?? node.key?.value;
+      if (TEXT_PROPERTIES.has(name) && isString(node.value)) {
+        const key = keyFor(node.value.value);
+        if (key) push(node.value.start, node.value.end, `t('${key}')`);
       }
-    } else if (ts.isCallExpression(node)) {
-      const callee = node.expression.getText(sourceFile);
-      const isToast = callee.startsWith('toast.') && TOAST_METHODS.has(callee.split('.').pop());
-      const isAlert = callee === 'alert' || callee === 'confirm';
-      const isSetError = /^(set|show)?(Error|Message)$/.test(callee) || callee === 'setFormError';
+      return;
+    }
+
+    if (node.type === 'CallExpression') {
+      const callee = node.callee;
+      const isToast =
+        callee?.type === 'MemberExpression' &&
+        callee.object?.type === 'Identifier' &&
+        callee.object.name === 'toast' &&
+        TOAST_METHODS.has(callee.property?.name);
+      const isAlert =
+        callee?.type === 'Identifier' && (callee.name === 'alert' || callee.name === 'confirm');
+      const isSetError =
+        callee?.type === 'Identifier' && /^(set|show)?(Error|Message)$/.test(callee.name);
       if (isToast || isAlert || isSetError) {
         for (const argument of node.arguments) {
-          if (ts.isStringLiteral(argument)) {
-            const key = numericText(argument);
-            if (key) push(argument.getStart(sourceFile), argument.getEnd(), `t('${key}')`);
+          if (isString(argument)) {
+            const key = keyFor(argument.value);
+            if (key) push(argument.start, argument.end, `t('${key}')`);
           }
         }
       }
-    } else if (ts.isNewExpression(node) && node.expression.getText(sourceFile) === 'Error') {
-      for (const argument of node.arguments ?? []) {
-        if (ts.isStringLiteral(argument)) {
-          const key = numericText(argument);
-          if (key) push(argument.getStart(sourceFile), argument.getEnd(), `t('${key}')`);
+      return;
+    }
+
+    if (node.type === 'ReturnStatement' && node.argument && isString(node.argument)) {
+      const key = keyFor(node.argument.value);
+      if (key) push(node.argument.start, node.argument.end, `t('${key}')`);
+      return;
+    }
+
+    if (node.type === 'NewExpression' && node.callee?.name === 'Error') {
+      for (const argument of node.arguments) {
+        if (isString(argument)) {
+          const key = keyFor(argument.value);
+          if (key) push(argument.start, argument.end, `t('${key}')`);
         }
       }
     }
-    ts.forEachChild(node, visit);
-  }
+  });
 
-  visit(sourceFile);
   if (replacements.length === 0) return;
 
   const hasLocalT = /const\s*\{\s*t\b/.test(text) || /\bfunction\s+t\(/.test(text);
@@ -203,15 +212,15 @@ function transform(file) {
   }
 
   if (!hasLocalT && !/import\s*\{[^}]*\bt\b[^}]*\}\s*from\s*['"][^'"]*i18n/.test(output)) {
-    const lastImport = findLastImport(sourceFile);
     const rel = relative(dirname(absolute), join(srcDir, 'i18n')).replace(/\\/g, '/');
     const specifier = rel.startsWith('.') ? rel : `./${rel}`;
-    const insertion = `\nimport { t } from '${specifier}';`;
-    if (lastImport) {
-      const position = lastImport.getEnd();
-      output = output.slice(0, position) + insertion + output.slice(position);
+    const insertion = `import { t } from '${specifier}';\n`;
+    const imports = ast.program.body.filter((statement) => statement.type === 'ImportDeclaration');
+    if (imports.length > 0) {
+      const position = imports[imports.length - 1].end;
+      output = `${output.slice(0, position)}\n${insertion}${output.slice(position)}`;
     } else {
-      output = `${insertion.trim()}\n${output}`;
+      output = insertion + output;
     }
   }
 
@@ -225,11 +234,12 @@ for (const file of Object.keys(NAMESPACES)) {
 }
 
 mkdirSync(join(root, 'src/i18n/partials'), { recursive: true });
-const partialPath = join(root, 'src/i18n/partials/auto-extracted.json');
 if (filter) {
   console.log(report.join('\n'));
   process.exit(0);
 }
+
+const partialPath = join(root, 'src/i18n/partials/auto-extracted.json');
 writeFileSync(
   partialPath,
   `${JSON.stringify(

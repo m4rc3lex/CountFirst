@@ -13,6 +13,8 @@ import {
 import { buildCategoryOptions } from '../../lib/categoryTree';
 import { Button, Field, Input, Modal, Select, Toggle, cn } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 type Step = 1 | 2 | 3;
 
@@ -66,7 +68,7 @@ export function ImportWizard({
       const label = header[index]?.trim();
       return {
         value: index,
-        label: label ? `${index + 1}. ${label}` : `Columna ${index + 1}`,
+        label: label ? `${index + 1}. ${label}` : t('import.column', { number: index + 1 }),
       };
     });
   }, [rows, hasHeader]);
@@ -81,7 +83,7 @@ export function ImportWizard({
       const text = await file.text();
       const parsed = parseCsv(text);
       if (parsed.length === 0) {
-        setError('El archivo está vacío o no se pudo leer.');
+        setError(t('import.el-archivo-esta-vacio-o-no-se-pudo-leer'));
         return;
       }
       setRows(parsed);
@@ -97,7 +99,7 @@ export function ImportWizard({
       setPayeeCol(guess.payeeCol);
       setStep(2);
     } catch {
-      setError('No se pudo leer el archivo.');
+      setError(t('import.no-se-pudo-leer-el-archivo'));
     } finally {
       setLoading(false);
     }
@@ -161,12 +163,12 @@ export function ImportWizard({
 
   const doImport = () => {
     if (!account) {
-      setError('Selecciona una cuenta.');
+      setError(t('recurringPage.selecciona-una-cuenta'));
       return;
     }
     const toImport = preview.filter((p) => !p.error && (!p.duplicate || !skipDuplicates));
     if (toImport.length === 0) {
-      setError('No hay movimientos válidos para importar.');
+      setError(t('import.no-hay-movimientos-validos-para-importar'));
       return;
     }
     mutate((draft) => {
@@ -188,8 +190,10 @@ export function ImportWizard({
       }
     });
     toast.success(
-      'Importación completada',
-      `${toImport.length} movimiento${toImport.length === 1 ? '' : 's'} importado${toImport.length === 1 ? '' : 's'} en ${account.name}.`,
+      t('import.importacion-completada'),
+      toImport.length === 1
+        ? t('import.summaryOne', { count: toImport.length, account: account.name })
+        : t('import.summaryOther', { count: toImport.length, account: account.name }),
     );
     onClose();
   };
@@ -201,8 +205,8 @@ export function ImportWizard({
     <Modal
       open={open}
       onClose={onClose}
-      title="Importar desde CSV"
-      description="Trae movimientos desde tu banco o desde una hoja de cálculo."
+      title={t('import.importar-desde-csv')}
+      description={t('import.trae-movimientos-desde-tu-banco-o-desde-una-hoja')}
       size="xl"
       footer={
         <>
@@ -212,16 +216,16 @@ export function ImportWizard({
               onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
               icon={<X className="h-4 w-4" />}
             >
-              Atrás
+              {t('common.back')}
             </Button>
           )}
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           {step === 1 && (
             <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-500">
               <Upload className="h-4 w-4" />
-              Elegir archivo
+              {t('restore.elegir-archivo')}
               <input
                 type="file"
                 accept=".csv,.txt,text/csv"
@@ -235,7 +239,7 @@ export function ImportWizard({
           )}
           {step === 2 && (
             <Button onClick={() => setStep(3)} disabled={!canContinue}>
-              Ver vista previa
+              {t('import.ver-vista-previa')}
             </Button>
           )}
           {step === 3 && (
@@ -244,7 +248,10 @@ export function ImportWizard({
               disabled={counts.importable === 0}
               icon={<Check className="h-4 w-4" />}
             >
-              Importar {counts.importable} movimientos
+              {t('common.import')}{' '}
+              {counts.importable === 1
+                ? t('tx.countOne', { count: counts.importable })
+                : t('tx.countOther', { count: counts.importable })}
             </Button>
           )}
         </>
@@ -281,11 +288,10 @@ export function ImportWizard({
           <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink-200 px-6 py-12 text-center transition hover:border-brand-300 hover:bg-brand-50/30 dark:border-white/10 dark:hover:border-brand-500/40 dark:hover:bg-brand-500/[0.03]">
             <FileSpreadsheet className="h-10 w-10 text-ink-300 dark:text-ink-600" />
             <p className="mt-3 text-sm font-semibold text-ink-800 dark:text-ink-100">
-              Arrastra o selecciona un archivo CSV
+              {t('import.arrastra-o-selecciona-un-archivo-csv')}
             </p>
             <p className="mt-1 max-w-md text-xs text-ink-500 dark:text-ink-400">
-              Se admiten separadores coma, punto y coma o tabulador, importes con coma decimal y
-              distintas fechas. Detectaremos las columnas automáticamente.
+              {t('import.se-admiten-separadores-coma-punto-y-coma-o-tabul')}
             </p>
             <input
               type="file"
@@ -299,7 +305,7 @@ export function ImportWizard({
           </label>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] text-ink-500 dark:text-ink-400">
-              ¿No tienes un CSV a mano? Descarga una plantilla de ejemplo.
+              {t('import.no-tienes-un-csv-a-mano-descarga-una-plantilla-d')}
             </p>
             <Button
               size="sm"
@@ -308,10 +314,10 @@ export function ImportWizard({
                 downloadFile('countfirst-plantilla.csv', sampleCsvTemplate(), 'text/csv;charset=utf-8')
               }
             >
-              Descargar plantilla
+              {t('import.descargar-plantilla')}
             </Button>
           </div>
-          {loading && <p className="mt-3 text-xs text-ink-500">Leyendo archivo…</p>}
+          {loading && <p className="mt-3 text-xs text-ink-500">{t('import.leyendo-archivo')}</p>}
           {error && (
             <p className="mt-3 flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-xs font-medium text-rose-600 dark:bg-rose-500/10 dark:text-rose-300">
               <AlertTriangle className="h-4 w-4" /> {error}
@@ -326,11 +332,11 @@ export function ImportWizard({
             <span className="font-medium text-ink-700 dark:text-ink-200">
               {fileName} · {Math.max(0, rows.length - (hasHeader ? 1 : 0))} filas
             </span>
-            <Toggle checked={hasHeader} onChange={setHasHeader} label="La primera fila es cabecera" />
+            <Toggle checked={hasHeader} onChange={setHasHeader} label={t('import.la-primera-fila-es-cabecera')} />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Cuenta de destino" required>
+            <Field label={t('import.cuenta-de-destino')} required>
               <Select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -339,17 +345,17 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Significado del importe" hint="Auto: negativo = gasto, positivo = ingreso.">
+            <Field label={t('import.significado-del-importe')} hint={t('import.auto-negativo-gasto-positivo-ingreso')}>
               <Select value={defaultKind} onChange={(e) => setDefaultKind(e.target.value as typeof defaultKind)}>
-                <option value="auto">Automático por signo</option>
-                <option value="expense">Todo son gastos</option>
-                <option value="income">Todo son ingresos</option>
+                <option value="auto">{t('import.automatico-por-signo')}</option>
+                <option value="expense">{t('import.todo-son-gastos')}</option>
+                <option value="income">{t('import.todo-son-ingresos')}</option>
               </Select>
             </Field>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Columna de fecha" required>
+            <Field label={t('import.columna-de-fecha')} required>
               <Select value={String(dateCol)} onChange={(e) => setDateCol(Number(e.target.value))}>
                 <option value="-1">—</option>
                 {columns.map((c) => (
@@ -359,7 +365,7 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Columna de importe" hint="Con signo (+/-) o formato decimal.">
+            <Field label={t('import.columna-de-importe')} hint={t('import.con-signo-o-formato-decimal')}>
               <Select value={String(amountCol)} onChange={(e) => setAmountCol(Number(e.target.value))}>
                 <option value="-1">—</option>
                 {columns.map((c) => (
@@ -369,7 +375,7 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Columna de cargos (salidas)" hint="Opcional, si el banco separa cargos y abonos.">
+            <Field label={t('import.columna-de-cargos-salidas')} hint={t('import.opcional-si-el-banco-separa-cargos-y-abonos')}>
               <Select value={String(debitCol)} onChange={(e) => setDebitCol(Number(e.target.value))}>
                 <option value="-1">—</option>
                 {columns.map((c) => (
@@ -379,7 +385,7 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Columna de abonos (entradas)">
+            <Field label={t('import.columna-de-abonos-entradas')}>
               <Select value={String(creditCol)} onChange={(e) => setCreditCol(Number(e.target.value))}>
                 <option value="-1">—</option>
                 {columns.map((c) => (
@@ -389,7 +395,7 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Columna de concepto">
+            <Field label={t('import.columna-de-concepto')}>
               <Select value={String(descriptionCol)} onChange={(e) => setDescriptionCol(Number(e.target.value))}>
                 <option value="-1">—</option>
                 {columns.map((c) => (
@@ -399,7 +405,7 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Columna de comercio / beneficiario">
+            <Field label={t('import.columna-de-comercio-beneficiario')}>
               <Select value={String(payeeCol)} onChange={(e) => setPayeeCol(Number(e.target.value))}>
                 <option value="-1">—</option>
                 {columns.map((c) => (
@@ -412,16 +418,16 @@ export function ImportWizard({
           </div>
 
           <div className="flex flex-wrap items-center gap-6">
-            <Toggle checked={invertSign} onChange={setInvertSign} label="Invertir el signo de los importes" />
+            <Toggle checked={invertSign} onChange={setInvertSign} label={t('import.invertir-el-signo-de-los-importes')} />
             <span className="text-[11px] text-ink-500">
-              {preview.length} filas detectadas · {counts.valid} válidas · {counts.errors} con errores
+              {preview.length} {t('import.filas-detectadas')} {counts.valid} {t('import.validas')} {counts.errors} {t('import.con-errores')}
             </span>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Categoría para gastos" hint="Opcional; puedes asignarla después.">
+            <Field label={t('import.categoria-para-gastos')} hint={t('import.opcional-puedes-asignarla-despues')}>
               <Select value={expenseCategoryId} onChange={(e) => setExpenseCategoryId(e.target.value)}>
-                <option value="">Sin categoría</option>
+                <option value="">{t('recurringPage.sin-categoria')}</option>
                 {expenseOptions.map((c) => (
                   <option key={c.id} value={c.id}>
                     {'· '.repeat(c.depth)}
@@ -430,9 +436,9 @@ export function ImportWizard({
                 ))}
               </Select>
             </Field>
-            <Field label="Categoría para ingresos">
+            <Field label={t('import.categoria-para-ingresos')}>
               <Select value={incomeCategoryId} onChange={(e) => setIncomeCategoryId(e.target.value)}>
-                <option value="">Sin categoría</option>
+                <option value="">{t('recurringPage.sin-categoria')}</option>
                 {incomeOptions.map((c) => (
                   <option key={c.id} value={c.id}>
                     {'· '.repeat(c.depth)}
@@ -455,10 +461,10 @@ export function ImportWizard({
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
-              { label: 'Filas', value: counts.total, tone: 'neutral' },
-              { label: 'Válidas', value: counts.valid, tone: 'success' },
-              { label: 'Duplicadas', value: counts.duplicates, tone: 'warning' },
-              { label: 'Con errores', value: counts.errors, tone: 'danger' },
+              { label: t('import.filas'), value: counts.total, tone: 'neutral' },
+              { label: t('import.validas-2'), value: counts.valid, tone: 'success' },
+              { label: t('import.duplicadas'), value: counts.duplicates, tone: 'warning' },
+              { label: t('import.con-errores-2'), value: counts.errors, tone: 'danger' },
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl border border-ink-100 p-3 dark:border-white/[0.06]">
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-ink-400">{stat.label}</p>
@@ -484,10 +490,10 @@ export function ImportWizard({
             <Toggle
               checked={skipDuplicates}
               onChange={setSkipDuplicates}
-              label="Omitir movimientos duplicados ya existentes"
+              label={t('import.omitir-movimientos-duplicados-ya-existentes')}
             />
             <span className="text-xs font-semibold text-ink-600 dark:text-ink-300">
-              Se importarán {counts.importable}
+              {t('import.se-importaran')} {counts.importable}
             </span>
           </div>
 
@@ -495,11 +501,11 @@ export function ImportWizard({
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-ink-50 text-left dark:bg-[#151b2c]">
                 <tr className="text-[10px] uppercase tracking-wide text-ink-400">
-                  <th className="px-3 py-2 font-semibold">Fecha</th>
-                  <th className="px-3 py-2 font-semibold">Tipo</th>
-                  <th className="px-3 py-2 font-semibold">Importe</th>
-                  <th className="px-3 py-2 font-semibold">Concepto</th>
-                  <th className="px-3 py-2 text-right font-semibold">Estado</th>
+                  <th className="px-3 py-2 font-semibold">{t('common.date')}</th>
+                  <th className="px-3 py-2 font-semibold">{t('common.type')}</th>
+                  <th className="px-3 py-2 font-semibold">{t('common.amount')}</th>
+                  <th className="px-3 py-2 font-semibold">{t('import.concepto')}</th>
+                  <th className="px-3 py-2 text-right font-semibold">{t('import.estado')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -508,7 +514,7 @@ export function ImportWizard({
                     <td className="whitespace-nowrap px-3 py-1.5 text-ink-700 dark:text-ink-200">{row.date || '—'}</td>
                     <td className="px-3 py-1.5">
                       <span className={cn('font-medium', row.kind === 'income' ? 'text-emerald-600' : 'text-rose-500')}>
-                        {row.kind === 'income' ? 'Ingreso' : 'Gasto'}
+                        {row.kind === 'income' ? t('recurringPage.ingreso') : t('recurringPage.gasto')}
                       </span>
                     </td>
                     <td className="px-3 py-1.5 font-semibold text-ink-800 dark:text-ink-100">
@@ -525,11 +531,11 @@ export function ImportWizard({
                         </span>
                       ) : row.duplicate ? (
                         <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:bg-amber-500/10 dark:text-amber-300">
-                          Duplicado
+                          {t('import.duplicado')}
                         </span>
                       ) : (
                         <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300">
-                          Listo
+                          {t('import.listo')}
                         </span>
                       )}
                     </td>
@@ -540,7 +546,7 @@ export function ImportWizard({
           </div>
           {preview.length > 100 && (
             <p className="text-center text-[11px] text-ink-400">
-              Mostrando las primeras 100 filas de {preview.length}.
+              {t('import.mostrando-las-primeras-100-filas-de')} {preview.length}.
             </p>
           )}
         </div>

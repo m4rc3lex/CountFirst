@@ -29,6 +29,8 @@ import {
   currentMonthKey,
   formatDate,
   formatDateShort,
+  formatWeekdayDate,
+  weekdayInitials,
   calendarWeeks,
   monthEndISO,
   monthKeyFromISO,
@@ -57,12 +59,14 @@ import {
 import { TransactionForm } from '../features/transactions/TransactionForm';
 import { TransferForm } from '../features/transactions/TransferForm';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 const KIND_LABELS: Record<string, string> = {
-  all: 'Todo',
-  income: 'Ingresos',
-  expense: 'Gastos',
-  transfer: 'Transferencias',
+  all: 'tx.filterAll',
+  income: 'common.income',
+  expense: 'common.expense',
+  transfer: 'common.transfers',
 };
 
 function useLookups(data: NonNullable<ReturnType<typeof useAppStore.getState>['data']>) {
@@ -88,7 +92,7 @@ function TransferInfo({
   return (
     <span className="inline-flex items-center gap-1 text-[11px] text-ink-400">
       <ArrowLeftRight className="h-3 w-3" />
-      {accounts.get(peer.accountId)?.name ?? 'Cuenta'}
+      {accounts.get(peer.accountId)?.name ?? t('common.account')}
     </span>
   );
 }
@@ -222,11 +226,13 @@ export function TransactionsPage() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Movimientos"
+        title={t('nav.transactions')}
         subtitle={
           month
-            ? `${monthLabel(month)} · ${filtered.length} movimiento${filtered.length === 1 ? '' : 's'}`
-            : `${filtered.length} movimiento${filtered.length === 1 ? '' : 's'} en total`
+            ? `${monthLabel(month)} · ${filtered.length === 1 ? t('tx.countOne', { count: filtered.length }) : t('tx.countOther', { count: filtered.length })}`
+            : filtered.length === 1
+              ? t('tx.countTotalOne', { count: filtered.length })
+              : t('tx.countTotalOther', { count: filtered.length })
         }
         actions={
           <>
@@ -235,8 +241,8 @@ export function TransactionsPage() {
                 value={view}
                 onChange={setView}
                 options={[
-                  { value: 'list', label: 'Lista', icon: <List className="h-3.5 w-3.5" /> },
-                  { value: 'calendar', label: 'Calendario', icon: <CalendarDays className="h-3.5 w-3.5" /> },
+                  { value: 'list', label: t('tx.lista'), icon: <List className="h-3.5 w-3.5" /> },
+                  { value: 'calendar', label: t('tx.calendario'), icon: <CalendarDays className="h-3.5 w-3.5" /> },
                 ]}
                 size="sm"
               />
@@ -246,19 +252,19 @@ export function TransactionsPage() {
               onClick={() => setParams({ transfer: '1' }, { replace: true })}
               icon={<ArrowLeftRight className="h-4 w-4" />}
             >
-              Transferir
+              {t('tx.transferir')}
             </Button>
             <Button onClick={() => setParams({ new: '1' }, { replace: true })} icon={<Plus className="h-4 w-4" />}>
-              Nuevo
+              {t('common.new')}
             </Button>
           </>
         }
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <SummaryTile label="Ingresos" value={totals.income} currency={data.settings.baseCurrency} tone="income" />
-        <SummaryTile label="Gastos" value={totals.expense} currency={data.settings.baseCurrency} tone="expense" />
-        <SummaryTile label="Balance" value={totals.net} currency={data.settings.baseCurrency} tone={totals.net >= 0 ? 'income' : 'expense'} />
+        <SummaryTile label={t('common.income')} value={totals.income} currency={data.settings.baseCurrency} tone="income" />
+        <SummaryTile label={t('common.expense')} value={totals.expense} currency={data.settings.baseCurrency} tone="expense" />
+        <SummaryTile label={t('tx.balance')} value={totals.net} currency={data.settings.baseCurrency} tone={totals.net >= 0 ? 'income' : 'expense'} />
       </div>
 
       <Card className="mb-4 p-3">
@@ -266,19 +272,19 @@ export function TransactionsPage() {
           <SearchInput
             value={search}
             onChange={setSearch}
-            placeholder="Buscar por comercio, nota, categoría…"
+            placeholder={t('tx.buscar-por-comercio-nota-categoria')}
             className="flex-1"
           />
           <div className="flex flex-wrap items-center gap-2">
             <Select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="w-auto min-w-[130px]">
-              {Object.entries(KIND_LABELS).map(([value, label]) => (
+              {Object.entries(KIND_LABELS).map(([value, labelKey]) => (
                 <option key={value} value={value}>
-                  {label}
+                  {t(labelKey)}
                 </option>
               ))}
             </Select>
             <Select value={accountFilter} onChange={(e) => setAccountFilter(e.target.value)} className="w-auto min-w-[150px]">
-              <option value="all">Todas las cuentas</option>
+              <option value="all">{t('tx.todas-las-cuentas')}</option>
               {data.accounts.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.name}
@@ -291,21 +297,21 @@ export function TransactionsPage() {
               onClick={() => setShowFilters((v) => !v)}
               icon={<Filter className="h-4 w-4" />}
             >
-              Filtros
+              {t('tx.filtros')}
             </Button>
             <div className="hidden items-center gap-1 sm:flex">
-              <Button variant="ghost" size="icon" onClick={() => month && setMonth(shiftMonthKey(month, -1))} aria-label="Mes anterior" disabled={!month}>
+              <Button variant="ghost" size="icon" onClick={() => month && setMonth(shiftMonthKey(month, -1))} aria-label={t('tx.mes-anterior')} disabled={!month}>
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <button
                 type="button"
                 onClick={() => setMonth(month ? null : currentMonthKey())}
                 className="min-w-[110px] rounded-lg px-2 py-1.5 text-center text-xs font-semibold text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-white/[0.06]"
-                title={month ? 'Ver todo el historial' : 'Volver al mes actual'}
+                title={month ? t('tx.ver-todo-el-historial') : t('tx.backToCurrentMonth')}
               >
-                {month ? monthLabel(month, 'MMM yyyy') : 'Todo'}
+                {month ? monthLabel(month, 'MMM yyyy') : t('common.all')}
               </button>
-              <Button variant="ghost" size="icon" onClick={() => month && setMonth(shiftMonthKey(month, 1))} aria-label="Mes siguiente" disabled={!month}>
+              <Button variant="ghost" size="icon" onClick={() => month && setMonth(shiftMonthKey(month, 1))} aria-label={t('tx.mes-siguiente')} disabled={!month}>
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
@@ -314,11 +320,11 @@ export function TransactionsPage() {
 
         {showFilters && (
           <div className="mt-3 grid gap-3 border-t border-ink-100 pt-3 dark:border-white/[0.06] sm:grid-cols-2 lg:grid-cols-4">
-            <Field label="Categoría">
+            <Field label={t('common.category')}>
               <Select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
-                <option value="all">Todas</option>
+                <option value="all">{t('tx.todas')}</option>
                 {(['expense', 'income'] as const).map((groupKind) => (
-                  <optgroup key={groupKind} label={groupKind === 'expense' ? 'Gastos' : 'Ingresos'}>
+                  <optgroup key={groupKind} label={groupKind === 'expense' ? t('common.expense') : t('common.income')}>
                     {data.categories
                       .filter((c) => c.kind === groupKind)
                       .sort((a, b) => a.order - b.order)
@@ -331,9 +337,9 @@ export function TransactionsPage() {
                 ))}
               </Select>
             </Field>
-            <Field label="Etiqueta">
+            <Field label={t('tx.etiqueta')}>
               <Select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)}>
-                <option value="all">Todas</option>
+                <option value="all">{t('tx.todas')}</option>
                 {data.tags.map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.name}
@@ -341,12 +347,12 @@ export function TransactionsPage() {
                 ))}
               </Select>
             </Field>
-            <Field label="Mes">
+            <Field label={t('common.month')}>
               <Select
                 value={month ?? 'all'}
                 onChange={(e) => setMonth(e.target.value === 'all' ? null : e.target.value)}
               >
-                <option value="all">Todo el historial</option>
+                <option value="all">{t('tx.todo-el-historial')}</option>
                 {recentMonthOptions(data.transactions).map((key) => (
                   <option key={key} value={key}>
                     {monthLabel(key, 'MMMM yyyy')}
@@ -368,7 +374,7 @@ export function TransactionsPage() {
                 icon={<X className="h-4 w-4" />}
                 disabled={!hasFilters}
               >
-                Limpiar filtros
+                {t('tx.limpiar-filtros')}
               </Button>
             </div>
           </div>
@@ -380,8 +386,8 @@ export function TransactionsPage() {
           value={view}
           onChange={setView}
           options={[
-            { value: 'list', label: 'Lista' },
-            { value: 'calendar', label: 'Calendario' },
+            { value: 'list', label: t('tx.lista') },
+            { value: 'calendar', label: t('tx.calendario') },
           ]}
           size="sm"
         />
@@ -390,7 +396,7 @@ export function TransactionsPage() {
           onClick={() => setMonth(month ? null : currentMonthKey())}
           className="text-xs font-semibold text-brand-600 dark:text-brand-300"
         >
-          {month ? 'Ver todo' : 'Ver mes actual'}
+          {month ? t('common.viewAll') : t('tx.viewCurrentMonth')}
         </button>
       </div>
 
@@ -405,11 +411,11 @@ export function TransactionsPage() {
         <Card>
           <EmptyState
             icon="receipt"
-            title="No hay movimientos"
+            title={t('tx.no-hay-movimientos')}
             description={
               hasFilters
-                ? 'Prueba a cambiar los filtros o el periodo seleccionado.'
-                : 'Registra tu primer ingreso o gasto para empezar.'
+                ? t('tx.prueba-a-cambiar-los-filtros-o-el-periodo-selecc')
+                : t('tx.registra-tu-primer-ingreso-o-gasto-para-empezar')
             }
             action={
               hasFilters ? (
@@ -425,11 +431,11 @@ export function TransactionsPage() {
                   }}
                   icon={<X className="h-4 w-4" />}
                 >
-                  Limpiar filtros
+                  {t('tx.limpiar-filtros')}
                 </Button>
               ) : (
                 <Button onClick={() => setParams({ new: '1' }, { replace: true })} icon={<Plus className="h-4 w-4" />}>
-                  Nuevo movimiento
+                  {t('shell.nuevo-movimiento')}
                 </Button>
               )
             }
@@ -457,10 +463,10 @@ export function TransactionsPage() {
                 <div className="sticky top-14 z-10 flex items-center justify-between border-b border-ink-100 bg-white/95 px-4 py-2 backdrop-blur dark:border-white/[0.05] dark:bg-[#0d1222]/95 lg:top-0">
                   <p className="text-xs font-semibold text-ink-600 dark:text-ink-300">
                     {isToday(new Date(date))
-                      ? 'Hoy'
+                      ? t('common.today')
                       : isYesterday(new Date(date))
-                        ? 'Ayer'
-                        : formatDate(date, "EEEE, d 'de' MMMM")}
+                        ? t('common.yesterday')
+                        : formatWeekdayDate(date)}
                   </p>
                   <span className={cn('text-[11px] font-semibold', dayNet >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500')}>
                     {formatMoney(dayNet, data.settings.baseCurrency, { signed: true })}
@@ -484,7 +490,7 @@ export function TransactionsPage() {
           {visible < filtered.length && (
             <div className="flex justify-center p-4">
               <Button variant="outline" onClick={() => setVisible((v) => v + 60)}>
-                Cargar más ({filtered.length - visible} restantes)
+                {t('tx.cargar-mas')}{filtered.length - visible} {t('tx.restantes')}
               </Button>
             </div>
           )}
@@ -510,17 +516,17 @@ export function TransactionsPage() {
           if (!deleting) return;
           deleteTransaction(deleting.id);
           toast.success(
-            deleting.kind === 'transfer' ? 'Transferencia eliminada' : 'Movimiento eliminado',
+            deleting.kind === 'transfer' ? t('tx.transferDeleted') : t('tx.movimiento-eliminado'),
           );
           setDeleting(null);
         }}
-        title={deleting?.kind === 'transfer' ? 'Eliminar transferencia' : 'Eliminar movimiento'}
+        title={deleting?.kind === 'transfer' ? t('tx.eliminar-transferencia') : t('tx.eliminar-movimiento')}
         message={
           deleting?.kind === 'transfer' ? (
-            <p>Se eliminarán los dos apuntes de la transferencia en ambas cuentas.</p>
+            <p>{t('tx.se-eliminaran-los-dos-apuntes-de-la-transferenci')}</p>
           ) : (
             <p>
-              Se eliminará <strong>{deleting?.payee || 'este movimiento'}</strong> por{' '}
+              {t('tx.se-eliminara')} <strong>{deleting?.payee || t('tx.este-movimiento')}</strong> por{' '}
               <strong>
                 {deleting
                   ? formatMoney(
@@ -529,7 +535,7 @@ export function TransactionsPage() {
                     )
                   : ''}
               </strong>
-              . Esta acción no se puede deshacer.
+              {t('tx.esta-accion-no-se-puede-deshacer')}
             </p>
           )
         }
@@ -617,12 +623,12 @@ function TransactionRow({
         <p className="truncate text-sm font-medium text-ink-900 dark:text-ink-100">
           {isTransfer
             ? tx.transferDirection === 'out'
-              ? 'Transferencia enviada'
-              : 'Transferencia recibida'
-            : tx.payee || category?.name || 'Sin concepto'}
+              ? t('tx.transferOut')
+              : t('tx.transferIn')
+            : tx.payee || category?.name || t('dash.sin-concepto')}
         </p>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-500 dark:text-ink-400">
-          <span>{account?.name ?? 'Cuenta'}</span>
+          <span>{account?.name ?? t('common.account')}</span>
           {!isTransfer && category && (
             <>
               <span className="text-ink-300 dark:text-ink-600">·</span>
@@ -667,7 +673,7 @@ function TransactionRow({
           type="button"
           onClick={onEdit}
           className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/10 dark:hover:text-white"
-          aria-label="Editar"
+          aria-label={t('common.edit')}
         >
           <Pencil className="h-3.5 w-3.5" />
         </button>
@@ -675,7 +681,7 @@ function TransactionRow({
           type="button"
           onClick={onDelete}
           className="rounded-lg p-1.5 text-ink-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-300"
-          aria-label="Eliminar"
+          aria-label={t('common.delete')}
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -735,9 +741,7 @@ function CalendarView({
       return sum + (tx.kind === 'income' ? value : -value);
     }, 0);
 
-  const weekdayLabels = data.settings.weekStartsOn === 1
-    ? ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
-    : ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const weekdayLabels = weekdayInitials(data.settings.weekStartsOn);
 
   const selected = selectedDay ? byDay.get(selectedDay) ?? [] : [];
 
@@ -746,18 +750,18 @@ function CalendarView({
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between border-b border-ink-100 px-4 py-3 dark:border-white/[0.06]">
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" onClick={() => onMonthChange(shiftMonthKey(month, -1))} aria-label="Mes anterior">
+            <Button variant="ghost" size="icon" onClick={() => onMonthChange(shiftMonthKey(month, -1))} aria-label={t('tx.mes-anterior')}>
               <ChevronLeft className="h-4 w-4" />
             </Button>
             <h3 className="min-w-[150px] text-center text-sm font-semibold text-ink-900 dark:text-white">
               {monthLabel(month)}
             </h3>
-            <Button variant="ghost" size="icon" onClick={() => onMonthChange(shiftMonthKey(month, 1))} aria-label="Mes siguiente">
+            <Button variant="ghost" size="icon" onClick={() => onMonthChange(shiftMonthKey(month, 1))} aria-label={t('tx.mes-siguiente')}>
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
           <Button variant="ghost" size="sm" onClick={() => onMonthChange(currentMonthKey())}>
-            Hoy
+            {t('common.today')}
           </Button>
         </div>
 
@@ -809,7 +813,7 @@ function CalendarView({
                       {formatMoney(net, data.settings.baseCurrency, { compact: true })}
                     </p>
                     <p className="hidden text-[10px] text-ink-400 sm:block">
-                      {list.length} mov.
+                      {list.length} {t('tx.mov')}
                     </p>
                   </div>
                 )}
@@ -822,10 +826,10 @@ function CalendarView({
       <Modal
         open={Boolean(selectedDay)}
         onClose={() => setSelectedDay(null)}
-        title={selectedDay ? formatDate(selectedDay, "EEEE, d 'de' MMMM") : ''}
+        title={selectedDay ? formatWeekdayDate(selectedDay) : ''}
         description={
           selectedDay
-            ? `${selected.length} movimiento${selected.length === 1 ? '' : 's'} · ${formatMoney(dayNet(selectedDay), data.settings.baseCurrency, { signed: true })}`
+            ? `${selected.length === 1 ? t('tx.countOne', { count: selected.length }) : t('tx.countOther', { count: selected.length })} · ${formatMoney(dayNet(selectedDay), data.settings.baseCurrency, { signed: true })}`
             : ''
         }
         size="md"
@@ -864,9 +868,9 @@ function CalendarView({
                   <p className="truncate text-sm font-medium text-ink-900 dark:text-ink-100">
                     {tx.kind === 'transfer'
                       ? tx.transferDirection === 'out'
-                        ? 'Transferencia enviada'
-                        : 'Transferencia recibida'
-                      : tx.payee || category?.name || 'Sin concepto'}
+                        ? t('tx.transferOut')
+                        : t('tx.transferIn')
+                      : tx.payee || category?.name || t('dash.sin-concepto')}
                   </p>
                   <p className="text-[11px] text-ink-500 dark:text-ink-400">{account?.name}</p>
                 </div>

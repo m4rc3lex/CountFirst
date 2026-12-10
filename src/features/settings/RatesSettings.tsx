@@ -4,9 +4,11 @@ import { useAppStore } from '../../store/useAppStore';
 import { newId } from '../../lib/id';
 import { rateBetween, parseAmount, formatNumber } from '../../lib/money';
 import { CURRENCIES } from '../../lib/currencies';
-import { todayISO, formatDate } from '../../lib/dates';
+import { formatDateMedium, todayISO } from '../../lib/dates';
 import { Badge, Button, Card, Field, Input, Select } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 export function RatesSettings() {
   const data = useAppStore((s) => s.data)!;
@@ -47,11 +49,11 @@ export function RatesSettings() {
     event.preventDefault();
     const value = parseAmount(rate);
     if (from === to) {
-      setError('Las monedas deben ser distintas.');
+      setError(t('rates.las-monedas-deben-ser-distintas'));
       return;
     }
     if (value === null || value <= 0) {
-      setError('La tasa debe ser mayor que cero.');
+      setError(t('rates.la-tasa-debe-ser-mayor-que-cero'));
       return;
     }
     mutate((draft) => {
@@ -60,7 +62,7 @@ export function RatesSettings() {
       );
       if (existing) {
         existing.rate = value;
-        existing.note = 'Actualizada';
+        existing.note = t('rates.updatedNote');
       } else {
         draft.exchangeRates.push({
           id: newId(),
@@ -71,7 +73,7 @@ export function RatesSettings() {
         });
       }
     });
-    toast.success('Tasa guardada');
+    toast.success(t('rates.tasa-guardada'));
     setRate('');
     setError(null);
   };
@@ -86,10 +88,9 @@ export function RatesSettings() {
             <ArrowLeftRight className="h-5 w-5" />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Moneda base</h3>
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('general.baseCurrency')}</h3>
             <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-              Todos los informes consolidan los importes en <strong>{base}</strong>. Cada cuenta
-              mantiene su propia moneda.
+              {t('rates.todos-los-informes-consolidan-los-importes-en')} <strong>{base}</strong>{t('rates.cada-cuenta-mantiene-su-propia-moneda')}
             </p>
           </div>
         </div>
@@ -98,25 +99,24 @@ export function RatesSettings() {
           <div className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
-              Faltan tasas para convertir <strong>{missing.join(', ')}</strong> a {base}. Los
-              importes se mostrarán sin convertir (1:1) hasta que añadas una tasa.
+              {t('rates.faltan-tasas-para-convertir')} <strong>{missing.join(', ')}</strong> a {base}{t('rates.los-importes-se-mostraran-sin-convertir-1-1-hast')}
             </p>
           </div>
         ) : (
           <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
-            Todas las monedas en uso tienen una tasa de conversión hacia {base}.
+            {t('rates.todas-las-monedas-en-uso-tienen-una-tasa-de-conv')} {base}.
           </div>
         )}
 
         <div className="mt-4 flex flex-wrap gap-2">
           {usedCurrencies.length === 0 ? (
-            <Badge tone="neutral">Solo se usa {base}</Badge>
+            <Badge tone="neutral">{t('rates.solo-se-usa')} {base}</Badge>
           ) : (
             usedCurrencies.map((code) => {
               const ok = rateBetween(code, base, data.exchangeRates, base) !== null;
               return (
                 <Badge key={code} tone={ok ? 'success' : 'danger'}>
-                  {code} {ok ? '✓' : 'sin tasa'}
+                  {code} {ok ? '✓' : t('rates.sin-tasa')}
                 </Badge>
               );
             })
@@ -125,16 +125,15 @@ export function RatesSettings() {
       </Card>
 
       <Card className="p-5">
-        <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Añadir tasa de cambio</h3>
+        <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('rates.anadir-tasa-de-cambio')}</h3>
         <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-          Se usa la tasa más reciente anterior a la fecha de cada movimiento. También puedes
-          introducir la inversa: la app la calcula sola.
+          {t('rates.se-usa-la-tasa-mas-reciente-anterior-a-la-fecha')}
         </p>
         <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <Field label="Fecha">
+          <Field label={t('common.date')}>
             <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </Field>
-          <Field label="Desde">
+          <Field label={t('rates.desde')}>
             <Select value={from} onChange={(e) => setFrom(e.target.value)}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -143,7 +142,7 @@ export function RatesSettings() {
               ))}
             </Select>
           </Field>
-          <Field label="Hacia">
+          <Field label={t('rates.hacia')}>
             <Select value={to} onChange={(e) => setTo(e.target.value)}>
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -152,7 +151,7 @@ export function RatesSettings() {
               ))}
             </Select>
           </Field>
-          <Field label="Tasa" hint={from !== to ? `1 ${from} = ? ${to}` : undefined}>
+          <Field label={t('rates.tasa')} hint={from !== to ? `1 ${from} = ? ${to}` : undefined}>
             <Input
               inputMode="decimal"
               value={rate}
@@ -162,7 +161,7 @@ export function RatesSettings() {
           </Field>
           <div className="flex items-end">
             <Button type="submit" className="w-full" icon={<Plus className="h-4 w-4" />}>
-              Guardar
+              {t('common.save')}
             </Button>
           </div>
         </form>
@@ -173,11 +172,11 @@ export function RatesSettings() {
 
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between border-b border-ink-100 px-4 py-3 dark:border-white/[0.06]">
-          <h3 className="text-sm font-semibold text-ink-900 dark:text-white">Tasas registradas</h3>
+          <h3 className="text-sm font-semibold text-ink-900 dark:text-white">{t('rates.tasas-registradas')}</h3>
           <span className="text-xs text-ink-500">{rates.length}</span>
         </div>
         {rates.length === 0 ? (
-          <p className="p-6 text-center text-sm text-ink-500">No hay tasas registradas.</p>
+          <p className="p-6 text-center text-sm text-ink-500">{t('rates.no-hay-tasas-registradas')}</p>
         ) : (
           rates.map((rateRow) => (
             <div
@@ -185,7 +184,7 @@ export function RatesSettings() {
               className="flex items-center gap-3 border-b border-ink-100 px-4 py-2.5 last:border-0 dark:border-white/[0.04]"
             >
               <span className="w-24 shrink-0 text-xs text-ink-500 dark:text-ink-400">
-                {formatDate(rateRow.date, 'd MMM yyyy')}
+                {formatDateMedium(rateRow.date)}
               </span>
               <span className="flex-1 text-xs font-medium text-ink-800 dark:text-ink-100">
                 1 {rateRow.from} = {formatNumber(rateRow.rate, 6)} {rateRow.to}
@@ -198,7 +197,7 @@ export function RatesSettings() {
                   })
                 }
                 className="rounded p-1.5 text-ink-400 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-500/10"
-                aria-label="Eliminar tasa"
+                aria-label={t('rates.eliminar-tasa')}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

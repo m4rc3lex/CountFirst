@@ -1,0 +1,3596 @@
+{
+  "accounts.30-dias": {
+    "es": "30 días",
+    "en": "30 days",
+    "pt": "30 dias",
+    "fr": "30 jours"
+  },
+  "accounts.archivar": {
+    "es": "Archivar",
+    "en": "Archive",
+    "pt": "Arquivar",
+    "fr": "Archiver"
+  },
+  "accounts.archivar-cuenta": {
+    "es": "Archivar cuenta",
+    "en": "Archive account",
+    "pt": "Arquivar conta",
+    "fr": "Archiver le compte"
+  },
+  "accounts.asociados": {
+    "es": "asociados.",
+    "en": "associates.",
+    "pt": "associados.",
+    "fr": "associés."
+  },
+  "accounts.aun-no-tienes-cuentas": {
+    "es": "Aún no tienes cuentas",
+    "en": "You have no accounts yet",
+    "pt": "Você ainda não tem contas",
+    "fr": "Vous n'avez pas encore de comptes"
+  },
+  "accounts.convertidas-a": {
+    "es": "· convertidas a",
+    "en": "· converted to",
+    "pt": "· convertidas para",
+    "fr": "· converties en"
+  },
+  "accounts.crea-tu-primera-cuenta-para-empezar-a-registrar": {
+    "es": "Crea tu primera cuenta para empezar a registrar ingresos, gastos y transferencias.",
+    "en": "Create your first account to start recording income, expenses and transfers.",
+    "pt": "Crie sua primeira conta para começar a registrar receitas, despesas e transferências.",
+    "fr": "Créez votre premier compte pour commencer à enregistrer vos revenus, dépenses et transferts."
+  },
+  "accounts.crear-mi-primera-cuenta": {
+    "es": "Crear mi primera cuenta",
+    "en": "Create my first account",
+    "pt": "Criar minha primeira conta",
+    "fr": "Créer mon premier compte"
+  },
+  "accounts.cuenta-actualizada": {
+    "es": "Cuenta actualizada",
+    "en": "Updated account",
+    "pt": "Conta atualizada",
+    "fr": "Compte mis à jour"
+  },
+  "accounts.cuenta-creada": {
+    "es": "Cuenta creada",
+    "en": "Created account",
+    "pt": "Conta criada",
+    "fr": "Compte créé"
+  },
+  "accounts.cuenta-eliminada": {
+    "es": "Cuenta eliminada",
+    "en": "Deleted account",
+    "pt": "Conta excluída",
+    "fr": "Compte supprimé"
+  },
+  "accounts.cuentas-archivadas": {
+    "es": "Cuentas archivadas (",
+    "en": "Archived accounts (",
+    "pt": "Contas arquivadas (",
+    "fr": "Comptes archivés ("
+  },
+  "accounts.ej-cuenta-principal": {
+    "es": "Ej. Cuenta principal",
+    "en": "Ex. Main account",
+    "pt": "Ex. Conta principal",
+    "fr": "Ex. Compte principal"
+  },
+  "accounts.el-saldo-inicial-no-es-valido": {
+    "es": "El saldo inicial no es válido.",
+    "en": "The initial balance is not valid.",
+    "pt": "O saldo inicial não é válido.",
+    "fr": "Le solde initial n'est pas valide."
+  },
+  "accounts.eliminar-cuenta": {
+    "es": "Eliminar cuenta",
+    "en": "Delete account",
+    "pt": "Excluir conta",
+    "fr": "Supprimer le compte"
+  },
+  "accounts.los-saldos-se-calculan-en-tiempo-real-a-partir-d": {
+    "es": "Los saldos se calculan en tiempo real a partir de tus movimientos.",
+    "en": "Balances are calculated in real time based on your transactions.",
+    "pt": "Os saldos são calculados em tempo real com base nos seus movimentos.",
+    "fr": "Les soldes sont calculés en temps réel en fonction de vos transactions."
+  },
+  "accounts.nueva-cuenta": {
+    "es": "Nueva cuenta",
+    "en": "New account",
+    "pt": "Nova conta",
+    "fr": "Nouveau compte"
+  },
+  "accounts.opcional": {
+    "es": "Opcional",
+    "en": "Optional",
+    "pt": "Opcional",
+    "fr": "Facultatif"
+  },
+  "accounts.patrimonio-neto": {
+    "es": "Patrimonio neto",
+    "en": "Net worth",
+    "pt": "Patrimônio líquido",
+    "fr": "Patrimoine net"
+  },
+  "accounts.ponle-un-nombre-a-la-cuenta": {
+    "es": "Ponle un nombre a la cuenta.",
+    "en": "Give the account a name.",
+    "pt": "Dê um nome à conta.",
+    "fr": "Donnez un nom au compte."
+  },
+  "accounts.se-eliminara-la-cuenta": {
+    "es": "Se eliminará la cuenta",
+    "en": "The account will be deleted",
+    "pt": "A conta será excluída",
+    "fr": "Le compte sera supprimé"
+  },
+  "accounts.se-oculta-de-los-formularios-pero-mantiene-su-hi": {
+    "es": "Se oculta de los formularios, pero mantiene su historial y su saldo.",
+    "en": "It hides from forms, but maintains your history and balance.",
+    "pt": "Esconde-se das formulários, mas mantém sua histórico e saldo.",
+    "fr": "Il se cache des formulaires, mais préserve votre historique et votre solde."
+  },
+  "accounts.tambien-se-eliminaran-las-transferencias-vincula": {
+    "es": "También se eliminarán las transferencias vinculadas. Si solo quieres ocultarla, archívala en su lugar. Esta acción no se puede deshacer.",
+    "en": "Linked transfers will also be removed. If you just want to hide it, archive it instead. This action cannot be undone.",
+    "pt": "As transferências vinculadas também serão removidas. Se você quiser apenas ocultá-lo, arquive-o. Esta ação não pode ser desfeita.",
+    "fr": "Les transferts liés seront également supprimés. Si vous souhaitez simplement le masquer, archivez-le plutôt. Cette action ne peut pas être annulée."
+  },
+  "accounts.todo-tu-dinero-en-un-mismo-lugar-con-soporte-mul": {
+    "es": "Todo tu dinero en un mismo lugar, con soporte multimoneda.",
+    "en": "All your money in one place, with multi-currency support.",
+    "pt": "Todo o seu dinheiro em um só lugar, com suporte para várias moedas.",
+    "fr": "Tout votre argent au même endroit, avec un support multidevises."
+  },
+  "accounts.transferir-desde-esta-cuenta": {
+    "es": "Transferir desde esta cuenta",
+    "en": "Transfer from this account",
+    "pt": "Transferir desta conta",
+    "fr": "Virement depuis ce compte"
+  },
+  "app.count": {
+    "es": "Count",
+    "en": "Count",
+    "pt": "Contar",
+    "fr": "Compter"
+  },
+  "app.countfirst": {
+    "es": "CountFirst",
+    "en": "CountFirst",
+    "pt": "Contar primeiro",
+    "fr": "Compter en premier"
+  },
+  "app.first": {
+    "es": "First",
+    "en": "First",
+    "pt": "Primeiro",
+    "fr": "D'abord"
+  },
+  "app.no-se-pudieron-cargar-los-datos": {
+    "es": "No se pudieron cargar los datos",
+    "en": "Data could not be loaded",
+    "pt": "Não foi possível carregar os dados",
+    "fr": "Les données n'ont pas pu être chargées"
+  },
+  "app.restablecer-aplicacion": {
+    "es": "Restablecer aplicación",
+    "en": "Reset application",
+    "pt": "Redefinir aplicativo",
+    "fr": "Réinitialiser l'application"
+  },
+  "app.restablecer-borrara-esta-base-de-datos-local-si": {
+    "es": "Restablecer borrará esta base de datos local. Si tienes una copia de seguridad, podrás restaurarla después desde Ajustes.",
+    "en": "Resetting will delete this local database. If you have a backup, you can restore it later from Settings.",
+    "pt": "A redefinição excluirá esse banco de dados local. Se você tiver um backup, poderá restaurá-lo mais tarde em Configurações.",
+    "fr": "La réinitialisation supprimera cette base de données locale. Si vous disposez d'une sauvegarde, vous pouvez la restaurer ultérieurement à partir des paramètres."
+  },
+  "budgets.al-limite": {
+    "es": "Al límite",
+    "en": "At the limit",
+    "pt": "No limite",
+    "fr": "À la limite"
+  },
+  "budgets.arrastrar-sobrante": {
+    "es": "Arrastrar sobrante",
+    "en": "Carry over surplus",
+    "pt": "Transferir sobra",
+    "fr": "Reporter l'excédent"
+  },
+  "budgets.copiar-mes-anterior": {
+    "es": "Copiar mes anterior",
+    "en": "Copy previous month",
+    "pt": "Copiar mês anterior",
+    "fr": "Copier le mois précédent"
+  },
+  "budgets.crea-un-limite-por-categoria-para-controlar-tus": {
+    "es": "Crea un límite por categoría para controlar tus gastos y recibir avisos visuales cuando te acerques al máximo.",
+    "en": "Create a limit per category to control your spending and receive visual warnings when you get close to the maximum.",
+    "pt": "Crie um limite por categoria para controlar seus gastos e receba avisos visuais quando chegar perto do máximo.",
+    "fr": "Créez une limite par catégorie pour contrôler vos dépenses et recevoir des avertissements visuels lorsque vous vous approchez du maximum."
+  },
+  "budgets.crear-presupuesto": {
+    "es": "Crear presupuesto",
+    "en": "Create budget",
+    "pt": "Criar orçamento",
+    "fr": "Créer un budget"
+  },
+  "budgets.define-cuanto-quieres-gastar-como-maximo-en-una": {
+    "es": "Define cuánto quieres gastar como máximo en una categoría.",
+    "en": "Define how much you want to spend maximum in a category.",
+    "pt": "Defina quanto você deseja gastar no máximo em uma categoria.",
+    "fr": "Définissez combien vous souhaitez dépenser maximum dans une catégorie."
+  },
+  "budgets.disponible": {
+    "es": "Disponible",
+    "en": "Available",
+    "pt": "Disponível",
+    "fr": "Disponible"
+  },
+  "budgets.editar-presupuesto": {
+    "es": "Editar presupuesto",
+    "en": "Edit budget",
+    "pt": "Editar orçamento",
+    "fr": "Modifier le budget"
+  },
+  "budgets.el-limite-debe-ser-mayor-que-cero": {
+    "es": "El límite debe ser mayor que cero.",
+    "en": "The limit must be greater than zero.",
+    "pt": "O limite deve ser maior que zero.",
+    "fr": "La limite doit être supérieure à zéro."
+  },
+  "budgets.eliminar-presupuesto": {
+    "es": "Eliminar presupuesto",
+    "en": "Delete budget",
+    "pt": "Excluir orçamento",
+    "fr": "Supprimer le budget"
+  },
+  "budgets.estas-categorias-tienen-gastos-este-mes-pero-nin": {
+    "es": "Estas categorías tienen gastos este mes pero ningún límite.",
+    "en": "These categories have expenses this month but no limit.",
+    "pt": "Essas categorias têm despesas neste mês, mas sem limite.",
+    "fr": "Ces catégories ont des dépenses ce mois-ci mais sans limite."
+  },
+  "budgets.excedido": {
+    "es": "Excedido",
+    "en": "Exceeded",
+    "pt": "Excedido",
+    "fr": "Dépassé"
+  },
+  "budgets.gastado": {
+    "es": "Gastado",
+    "en": "Spent",
+    "pt": "Gasto",
+    "fr": "Dépensé"
+  },
+  "budgets.gastos-sin-presupuesto": {
+    "es": "Gastos sin presupuesto",
+    "en": "Expenses without budget",
+    "pt": "Despesas sem orçamento",
+    "fr": "Dépenses sans budget"
+  },
+  "budgets.limite-mensual": {
+    "es": "Límite mensual",
+    "en": "Monthly limit",
+    "pt": "Limite mensal",
+    "fr": "Limite mensuelle"
+  },
+  "budgets.nuevo-presupuesto": {
+    "es": "Nuevo presupuesto",
+    "en": "New budget",
+    "pt": "Novo orçamento",
+    "fr": "Nouveau budget"
+  },
+  "budgets.pon-limites-claros-a-tus-categorias-y-detecta-de": {
+    "es": "Pon límites claros a tus categorías y detecta desviaciones a tiempo.",
+    "en": "Set clear limits on your categories and detect deviations in time.",
+    "pt": "Estabeleça limites claros para suas categorias e detecte desvios a tempo.",
+    "fr": "Fixez des limites claires à vos catégories et détectez les écarts dans le temps."
+  },
+  "budgets.presupuestado": {
+    "es": "Presupuestado",
+    "en": "Budgeted",
+    "pt": "Orçado",
+    "fr": "Budgétisé"
+  },
+  "budgets.presupuesto-actualizado": {
+    "es": "Presupuesto actualizado",
+    "en": "Updated budget",
+    "pt": "Orçamento atualizado",
+    "fr": "Budget mis à jour"
+  },
+  "budgets.presupuesto-creado": {
+    "es": "Presupuesto creado",
+    "en": "Created budget",
+    "pt": "Orçamento criado",
+    "fr": "Budget créé"
+  },
+  "budgets.presupuesto-eliminado": {
+    "es": "Presupuesto eliminado",
+    "en": "Budget removed",
+    "pt": "Orçamento removido",
+    "fr": "Budget supprimé"
+  },
+  "budgets.progreso-global": {
+    "es": "Progreso global",
+    "en": "Global progress",
+    "pt": "Progresso global",
+    "fr": "Progrès mondial"
+  },
+  "budgets.selecciona-una-categoria": {
+    "es": "Selecciona una categoría.",
+    "en": "Select a category.",
+    "pt": "Selecione uma categoria.",
+    "fr": "Sélectionnez une catégorie."
+  },
+  "budgets.selecciona-una-categoria-2": {
+    "es": "Selecciona una categoría",
+    "en": "Select a category",
+    "pt": "Selecione uma categoria",
+    "fr": "Sélectionnez une catégorie"
+  },
+  "budgets.si-el-mes-anterior-te-sobro-presupuesto-se-sumar": {
+    "es": "Si el mes anterior te sobró presupuesto, se sumará al de este mes. Si te pasaste, no se resta.",
+    "en": "If you had a budget left over from the previous month, it will be added to this month's budget. If you went over, it is not subtracted.",
+    "pt": "Se você tiver um orçamento sobrando do mês anterior, ele será adicionado ao orçamento deste mês. Se você ultrapassou, não é subtraído.",
+    "fr": "S'il vous restait un budget du mois précédent, il sera ajouté au budget de ce mois-ci. Si vous avez dépassé, ce n'est pas soustrait."
+  },
+  "budgets.sin-presupuestos-para-este-mes": {
+    "es": "Sin presupuestos para este mes",
+    "en": "No budgets for this month",
+    "pt": "Não há orçamentos para este mês",
+    "fr": "Aucun budget pour ce mois"
+  },
+  "budgets.ya-existe-un-presupuesto-para-esa-categoria-en-e": {
+    "es": "Ya existe un presupuesto para esa categoría en ese mes.",
+    "en": "There is already a budget for that category in that month.",
+    "pt": "Já existe um orçamento para essa categoria naquele mês.",
+    "fr": "Il y a déjà un budget pour cette catégorie ce mois-là."
+  },
+  "categories.categoria-actualizada": {
+    "es": "Categoría actualizada",
+    "en": "Updated category",
+    "pt": "Categoria atualizada",
+    "fr": "Catégorie mise à jour"
+  },
+  "categories.categoria-creada": {
+    "es": "Categoría creada",
+    "en": "Category created",
+    "pt": "Categoria criada",
+    "fr": "Catégorie créée"
+  },
+  "categories.categoria-eliminada": {
+    "es": "Categoría eliminada",
+    "en": "Category removed",
+    "pt": "Categoria removida",
+    "fr": "Catégorie supprimée"
+  },
+  "categories.categoria-padre": {
+    "es": "Categoría padre",
+    "en": "Parent category",
+    "pt": "Categoria pai",
+    "fr": "Catégorie parente"
+  },
+  "categories.editar-categoria": {
+    "es": "Editar categoría",
+    "en": "Edit category",
+    "pt": "Editar categoria",
+    "fr": "Modifier la catégorie"
+  },
+  "categories.ej-comida": {
+    "es": "Ej. Comida",
+    "en": "Ex. Food",
+    "pt": "Ex. Comida",
+    "fr": "Ex. Nourriture"
+  },
+  "categories.eliminar-categoria": {
+    "es": "Eliminar categoría",
+    "en": "Delete category",
+    "pt": "Excluir categoria",
+    "fr": "Supprimer la catégorie"
+  },
+  "categories.la-categoria": {
+    "es": "La categoría",
+    "en": "The category",
+    "pt": "A categoria",
+    "fr": "La catégorie"
+  },
+  "categories.movimientos-quedaran-sin-categoria-y-sus-presupu": {
+    "es": "movimientos quedarán sin categoría y sus presupuestos asociados también se eliminarán. Las subcategorías pasarán al nivel superior.",
+    "en": "transactions will be left without a category and their associated budgets will also be deleted. Subcategories move up one level.",
+    "pt": "Os movimentos ficarão sem categoria e os orçamentos associados também serão excluídos. As subcategorias passarão para o nível superior.",
+    "fr": "Les transactions ne seront pas catégorisées et leurs budgets associés seront également supprimés. Les sous-catégories passeront au niveau supérieur."
+  },
+  "categories.ninguna": {
+    "es": "Ninguna",
+    "en": "None",
+    "pt": "Nenhum",
+    "fr": "Aucun"
+  },
+  "categories.no-hay-categorias": {
+    "es": "No hay categorías.",
+    "en": "There are no categories.",
+    "pt": "Não há categorias.",
+    "fr": "Il n'y a pas de catégories."
+  },
+  "categories.nueva-categoria": {
+    "es": "Nueva categoría",
+    "en": "New category",
+    "pt": "Nova categoria",
+    "fr": "Nouvelle catégorie"
+  },
+  "categories.opcional-para-crear-subcategorias": {
+    "es": "Opcional, para crear subcategorías.",
+    "en": "Optional, to create subcategories.",
+    "pt": "Opcional, para criar subcategorias.",
+    "fr": "Facultatif, pour créer des sous-catégories."
+  },
+  "categories.ponle-un-nombre-a-la-categoria": {
+    "es": "Ponle un nombre a la categoría.",
+    "en": "Give the category a name.",
+    "pt": "Dê um nome à categoria.",
+    "fr": "Donnez un nom à la catégorie."
+  },
+  "categories.se-eliminara-sus": {
+    "es": "se eliminará. Sus",
+    "en": "will be removed. Their",
+    "pt": "será removido. Deles",
+    "fr": "sera supprimé. Leur"
+  },
+  "categories.ya-existe-una-categoria-con-ese-nombre": {
+    "es": "Ya existe una categoría con ese nombre.",
+    "en": "There is already a category with that name.",
+    "pt": "Já existe uma categoria com esse nome.",
+    "fr": "Il existe déjà une catégorie portant ce nom."
+  },
+  "dash.buenas-noches": {
+    "es": "Buenas noches",
+    "en": "Good night",
+    "pt": "Boa noite",
+    "fr": "Bonne nuit"
+  },
+  "dash.buenas-tardes": {
+    "es": "Buenas tardes",
+    "en": "Good afternoon",
+    "pt": "Boa tarde",
+    "fr": "Bon après-midi"
+  },
+  "dash.buenos-dias": {
+    "es": "Buenos días",
+    "en": "Good morning",
+    "pt": "Bom dia",
+    "fr": "Bonjour"
+  },
+  "data.0-kb": {
+    "es": "0 KB",
+    "en": "0KB",
+    "pt": "0 KB",
+    "fr": "0 Ko"
+  },
+  "data.ademas-de-presupuestos-metas-y-deudas": {
+    "es": ", además de presupuestos, metas y deudas.",
+    "en": ", in addition to budgets, goals and debts.",
+    "pt": ", além de orçamentos, metas e dívidas.",
+    "fr": ", en plus des budgets, des objectifs et des dettes."
+  },
+  "data.almacenamiento-local": {
+    "es": "Almacenamiento local",
+    "en": "Local storage",
+    "pt": "Armazenamento local",
+    "fr": "Stockage local"
+  },
+  "data.aplicacion-restablecida": {
+    "es": "Aplicación restablecida",
+    "en": "App reset",
+    "pt": "Redefinição de aplicativo",
+    "fr": "Réinitialisation de l'application"
+  },
+  "data.cambiar-archivo": {
+    "es": "Cambiar archivo",
+    "en": "Change file",
+    "pt": "Alterar arquivo",
+    "fr": "Changer de fichier"
+  },
+  "data.chrome": {
+    "es": "Chrome",
+    "en": "Chrome",
+    "pt": "Chrome",
+    "fr": "Chrome"
+  },
+  "data.cifrada": {
+    "es": "Cifrada",
+    "en": "Encrypted",
+    "pt": "Criptografado",
+    "fr": "Crypté"
+  },
+  "data.como-alternativa-puedes-activar-una-descarga-de": {
+    "es": ". Como alternativa puedes activar una descarga de seguridad cada 7 días",
+    "en": ". Alternatively you can activate a security download every 7 days",
+    "pt": ". Alternativamente, você pode ativar um download de segurança a cada 7 dias",
+    "fr": ". Alternativement, vous pouvez activer un téléchargement de sécurité tous les 7 jours"
+  },
+  "data.copia-automatica-activada": {
+    "es": "Copia automática activada",
+    "en": "Auto copy enabled",
+    "pt": "Cópia automática ativada",
+    "fr": "Copie automatique activée"
+  },
+  "data.copia-automatica-desactivada": {
+    "es": "Copia automática desactivada",
+    "en": "Auto copy disabled",
+    "pt": "Cópia automática desativada",
+    "fr": "Copie automatique désactivée"
+  },
+  "data.copia-automatica-en-disco": {
+    "es": "Copia automática en disco",
+    "en": "Automatic disk copy",
+    "pt": "Cópia automática de disco",
+    "fr": "Copie automatique du disque"
+  },
+  "data.copia-de-seguridad-descargada": {
+    "es": "Copia de seguridad descargada",
+    "en": "Backup downloaded",
+    "pt": "Backup baixado",
+    "fr": "Sauvegarde téléchargée"
+  },
+  "data.copia-manual": {
+    "es": "Copia manual",
+    "en": "manual copy",
+    "pt": "cópia manual",
+    "fr": "copie manuelle"
+  },
+  "data.countfirst-actualiza-un-archivo-json-fuera-del-n": {
+    "es": "CountFirst actualiza un archivo JSON fuera del navegador después de cada cambio. El archivo sobrevive aunque borres los datos del navegador.",
+    "en": "CountFirst updates a JSON file outside the browser after each change. The file survives even if you delete the browser data.",
+    "pt": "CountFirst atualiza um arquivo JSON fora do navegador após cada alteração. O arquivo sobrevive mesmo se você excluir os dados do navegador.",
+    "fr": "CountFirst met à jour un fichier JSON en dehors du navigateur après chaque modification. Le fichier survit même si vous supprimez les données du navigateur."
+  },
+  "data.csv": {
+    "es": "CSV",
+    "en": "CSV",
+    "pt": "CSV",
+    "fr": "CSV"
+  },
+  "data.datos-almacenados-localmente": {
+    "es": "Datos almacenados localmente.",
+    "en": "Data stored locally.",
+    "pt": "Dados armazenados localmente.",
+    "fr": "Données stockées localement."
+  },
+  "data.desactivar": {
+    "es": "Desactivar",
+    "en": "Deactivate",
+    "pt": "Desativar",
+    "fr": "Désactiver"
+  },
+  "data.descargar-backup-json": {
+    "es": "Descargar backup JSON",
+    "en": "Download JSON backup",
+    "pt": "Baixar backup JSON",
+    "fr": "Télécharger la sauvegarde JSON"
+  },
+  "data.edge": {
+    "es": "Edge",
+    "en": "Edge",
+    "pt": "Edge",
+    "fr": "Edge"
+  },
+  "data.el-archivo-existente-se-conserva-en-tu-disco": {
+    "es": "El archivo existente se conserva en tu disco.",
+    "en": "The existing file is kept on your disk.",
+    "pt": "O arquivo existente é mantido em seu disco.",
+    "fr": "Le fichier existant est conservé sur votre disque."
+  },
+  "data.el-archivo-se-actualizara-despues-de-cada-cambio": {
+    "es": "El archivo se actualizará después de cada cambio.",
+    "en": "The file will be updated after each change.",
+    "pt": "O arquivo será atualizado após cada alteração.",
+    "fr": "Le fichier sera mis à jour après chaque modification."
+  },
+  "data.el-asistente-detecta-fechas-e-importes-automatic": {
+    "es": "El asistente detecta fechas e importes automáticamente y evita duplicados.",
+    "en": "The wizard detects dates and amounts automatically and avoids duplicates.",
+    "pt": "O assistente detecta datas e valores automaticamente e evita duplicatas.",
+    "fr": "L'assistant détecte automatiquement les dates et les montants et évite les doublons."
+  },
+  "data.el-navegador-necesita-que-vuelvas-a-conceder-per": {
+    "es": "El navegador necesita que vuelvas a conceder permiso al archivo.",
+    "en": "The browser needs you to grant permission to the file again.",
+    "pt": "O navegador precisa que você conceda permissão ao arquivo novamente.",
+    "fr": "Le navigateur a besoin que vous accordiez à nouveau l'autorisation au fichier."
+  },
+  "data.elegir-archivo-y-activar": {
+    "es": "Elegir archivo y activar",
+    "en": "Choose file and enable",
+    "pt": "Escolher arquivo e ativar",
+    "fr": "Choisissez le fichier et activez"
+  },
+  "data.este-navegador-no-permite-escribir-archivos-auto": {
+    "es": "Este navegador no permite escribir archivos automáticamente. Para la copia automática usa",
+    "en": "This browser does not allow writing files automatically. For automatic copy use",
+    "pt": "Este navegador não permite gravar arquivos automaticamente. Para uso de cópia automática",
+    "fr": "Ce navigateur ne permet pas d'écrire automatiquement des fichiers. Pour une utilisation en copie automatique"
+  },
+  "data.exporta-movimientos-para-excel-o-importa-el-extr": {
+    "es": "Exporta movimientos para Excel o importa el extracto de tu banco con el asistente de columnas.",
+    "en": "Export transactions for Excel or import your bank statement with the column wizard.",
+    "pt": "Exporte movimentos para Excel ou importe seu extrato bancário com o assistente de colunas.",
+    "fr": "Exportez les transactions pour Excel ou importez votre relevé bancaire avec l'assistant de colonnes."
+  },
+  "data.exporta-todos-tus-datos-en-json-incluye-cuentas": {
+    "es": "Exporta todos tus datos en JSON. Incluye cuentas, movimientos, categorías, presupuestos, metas, deudas y tasas.",
+    "en": "Export all your data in JSON. Includes accounts, transactions, categories, budgets, goals, debts and rates.",
+    "pt": "Exporte todos os seus dados em JSON. Inclui contas, transações, categorias, orçamentos, metas, dívidas e taxas.",
+    "fr": "Exportez toutes vos données en JSON. Comprend les comptes, les transactions, les catégories, les budgets, les objectifs, les dettes et les taux."
+  },
+  "data.exportar-movimientos": {
+    "es": "Exportar movimientos",
+    "en": "Export transactions",
+    "pt": "Exportar movimentos",
+    "fr": "Exporter les transactions"
+  },
+  "data.guarda-el-archivo-en-una-carpeta-segura-por-ejem": {
+    "es": "Guarda el archivo en una carpeta segura (por ejemplo, Documentos). Si borras todos los datos del navegador, vuelve a CountFirst y restaura la copia una vez. La copia automática sigue el cifrado de la app.",
+    "en": "Save the file to a secure folder (for example, Documents). If you clear all browser data, go back to CountFirst and restore the copy once. The automatic copy follows the encryption of the app.",
+    "pt": "Salve o arquivo em uma pasta segura (por exemplo, Documentos). Se você limpar todos os dados do navegador, volte para CountFirst e restaure a cópia uma vez. A cópia automática segue a criptografia do app.",
+    "fr": "Enregistrez le fichier dans un dossier sécurisé (par exemple, Documents). Si vous effacez toutes les données du navigateur, revenez à CountFirst et restaurez la copie une fois. La copie automatique suit le chiffrement de l'application."
+  },
+  "data.guardala-en-un-lugar-seguro": {
+    "es": "Guárdala en un lugar seguro.",
+    "en": "Keep it in a safe place.",
+    "pt": "Guarde-o em um local seguro.",
+    "fr": "Conservez-le dans un endroit sûr."
+  },
+  "data.importar-csv": {
+    "es": "Importar CSV",
+    "en": "Import CSV",
+    "pt": "Importar CSV",
+    "fr": "Importer un fichier CSV"
+  },
+  "data.la-restauracion-reemplaza-todos-los-datos-actual": {
+    "es": "La restauración reemplaza todos los datos actuales. Las copias manuales no están cifradas, aunque el cifrado esté activo.",
+    "en": "The restore replaces all current data. Manual copies are not encrypted, even if encryption is active.",
+    "pt": "A restauração substitui todos os dados atuais. As cópias manuais não são criptografadas, mesmo que a criptografia esteja ativa.",
+    "fr": "La restauration remplace toutes les données actuelles. Les copies manuelles ne sont pas chiffrées, même si le chiffrement est actif."
+  },
+  "data.las-categorias-y-los-ajustes-se-conservan-la-cop": {
+    "es": "Las categorías y los ajustes se conservan. La copia automática se desactivará, pero el archivo existente no se borrará.",
+    "en": "Categories and settings are preserved. Automatic copy will be disabled, but the existing file will not be deleted.",
+    "pt": "Categorias e configurações são preservadas. A cópia automática será desativada, mas o arquivo existente não será excluído.",
+    "fr": "Les catégories et les paramètres sont conservés. La copie automatique sera désactivée, mais le fichier existant ne sera pas supprimé."
+  },
+  "data.movimientos-exportados": {
+    "es": "Movimientos exportados",
+    "en": "Transactions exported",
+    "pt": "Movimentos exportados",
+    "fr": "Transactions exportées"
+  },
+  "data.no-se-pudo-activar-la-copia": {
+    "es": "No se pudo activar la copia",
+    "en": "Failed to activate copy",
+    "pt": "Falha ao ativar a cópia",
+    "fr": "Échec de l'activation de la copie"
+  },
+  "data.puedes-empezar-de-cero": {
+    "es": "Puedes empezar de cero.",
+    "en": "You can start from scratch.",
+    "pt": "Você pode começar do zero.",
+    "fr": "Vous pouvez repartir de zéro."
+  },
+  "data.restablece-countfirst-a-su-estado-inicial-se-eli": {
+    "es": "Restablece CountFirst a su estado inicial. Se eliminarán todas las cuentas, movimientos, presupuestos, metas y deudas.",
+    "en": "Resets CountFirst to its initial state. All accounts, transactions, budgets, goals and debts will be deleted.",
+    "pt": "Redefine CountFirst ao seu estado inicial. Todas as contas, movimentações, orçamentos, metas e dívidas serão deletadas.",
+    "fr": "Réinitialise CountFirst à son état initial. Tous les comptes, transactions, budgets, objectifs et dettes seront supprimés."
+  },
+  "data.restablecer-todos-los-datos": {
+    "es": "Restablecer todos los datos",
+    "en": "Reset all data",
+    "pt": "Redefinir todos os dados",
+    "fr": "Réinitialiser toutes les données"
+  },
+  "data.restaurar-copia": {
+    "es": "Restaurar copia",
+    "en": "Restore copy",
+    "pt": "Restaurar cópia",
+    "fr": "Restaurer la copie"
+  },
+  "data.se-eliminaran": {
+    "es": "Se eliminarán",
+    "en": "They will be removed",
+    "pt": "Eles serão removidos",
+    "fr": "Ils seront supprimés"
+  },
+  "data.se-ha-descargado-el-csv-completo": {
+    "es": "Se ha descargado el CSV completo.",
+    "en": "The full CSV has been downloaded.",
+    "pt": "O CSV completo foi baixado.",
+    "fr": "Le CSV complet a été téléchargé."
+  },
+  "data.si-borrar-todo": {
+    "es": "Sí, borrar todo",
+    "en": "Yes, delete everything",
+    "pt": "Sim, exclua tudo",
+    "fr": "Oui, supprime tout"
+  },
+  "data.todas-tus-cuentas-y-movimientos": {
+    "es": "todas tus cuentas y movimientos",
+    "en": "all your accounts and transactions",
+    "pt": "todas as suas contas e movimentos",
+    "fr": "tous vos comptes et transactions"
+  },
+  "data.todavia-no-se-ha-escrito": {
+    "es": "Todavía no se ha escrito",
+    "en": "It hasn't been written yet",
+    "pt": "Ainda não foi escrito",
+    "fr": "Il n'a pas encore été écrit"
+  },
+  "data.todo-se-guarda-en-la-base-de-datos-del-navegador": {
+    "es": "Todo se guarda en la base de datos del navegador. Borrar los datos del navegador elimina la aplicación.",
+    "en": "Everything is saved in the browser's database. Clearing browser data removes the app.",
+    "pt": "Tudo é salvo no banco de dados do navegador. Limpar os dados do navegador remove o aplicativo.",
+    "fr": "Tout est enregistré dans la base de données du navigateur. La suppression des données du navigateur supprime l'application."
+  },
+  "data.ultima-copia": {
+    "es": "Última copia:",
+    "en": "Last copy:",
+    "pt": "Última cópia:",
+    "fr": "Dernière copie :"
+  },
+  "data.ultima-escritura": {
+    "es": "Última escritura:",
+    "en": "Last write:",
+    "pt": "Última escrita:",
+    "fr": "Dernière écriture :"
+  },
+  "data.uso-aproximado": {
+    "es": "Uso aproximado:",
+    "en": "Approximate use:",
+    "pt": "Uso aproximado:",
+    "fr": "Utilisation approximative :"
+  },
+  "data.zona-de-peligro": {
+    "es": "Zona de peligro",
+    "en": "danger zone",
+    "pt": "zona de perigo",
+    "fr": "zone dangereuse"
+  },
+  "debts.anade-prestamos-dinero-prestado-o-deudas-pendien": {
+    "es": "Añade préstamos, dinero prestado o deudas pendientes y lleva un control de los pagos.",
+    "en": "Add loans, borrowed money or outstanding debts and keep track of payments.",
+    "pt": "Adicione empréstimos, dinheiro emprestado ou dívidas pendentes e acompanhe os pagamentos.",
+    "fr": "Ajoutez des prêts, de l'argent emprunté ou des dettes impayées et suivez les paiements."
+  },
+  "debts.controla-lo-que-debes-y-lo-que-te-deben-con-pago": {
+    "es": "Controla lo que debes y lo que te deben, con pagos e intereses.",
+    "en": "Control what you owe and what they owe you, with payments and interest.",
+    "pt": "Controle o que você deve e o que lhe devem, com pagamentos e juros.",
+    "fr": "Contrôlez ce que vous devez et ce qu'ils vous doivent, avec les paiements et les intérêts."
+  },
+  "debts.cuenta-asociada": {
+    "es": "Cuenta asociada",
+    "en": "Associated account",
+    "pt": "Conta associada",
+    "fr": "Compte associé"
+  },
+  "debts.cuenta-asociada-2": {
+    "es": "Cuenta asociada:",
+    "en": "Associated account:",
+    "pt": "Conta associada:",
+    "fr": "Compte associé :"
+  },
+  "debts.debo": {
+    "es": "Debo",
+    "en": "I must",
+    "pt": "devo",
+    "fr": "je dois"
+  },
+  "debts.despues-de-este-pago-quedaran": {
+    "es": "Después de este pago quedarán",
+    "en": "After this payment there will be",
+    "pt": "Após este pagamento haverá",
+    "fr": "Après ce paiement, il y aura"
+  },
+  "debts.deuda-actualizada": {
+    "es": "Deuda actualizada",
+    "en": "Updated debt",
+    "pt": "Dívida atualizada",
+    "fr": "Dette actualisée"
+  },
+  "debts.deuda-eliminada": {
+    "es": "Deuda eliminada",
+    "en": "Debt eliminated",
+    "pt": "Dívida eliminada",
+    "fr": "Dette éliminée"
+  },
+  "debts.deuda-registrada": {
+    "es": "Deuda registrada",
+    "en": "Registered debt",
+    "pt": "Dívida registrada",
+    "fr": "Dette enregistrée"
+  },
+  "debts.deudas-y-prestamos": {
+    "es": "Deudas y préstamos",
+    "en": "Debts and loans",
+    "pt": "Dívidas e empréstimos",
+    "fr": "Dettes et prêts"
+  },
+  "debts.editar-deuda": {
+    "es": "Editar deuda",
+    "en": "Edit debt",
+    "pt": "Editar dívida",
+    "fr": "Modifier la dette"
+  },
+  "debts.ej-5-5": {
+    "es": "Ej. 5,5",
+    "en": "Ex. 5.5",
+    "pt": "Ex. 5.5",
+    "fr": "Ex. 5.5"
+  },
+  "debts.el-interes-no-es-valido": {
+    "es": "El interés no es válido.",
+    "en": "The interest is not valid.",
+    "pt": "Os juros não são válidos.",
+    "fr": "L'intérêt n'est pas valable."
+  },
+  "debts.el-movimiento-se-registrara-por-el-importe-indic": {
+    "es": ". El movimiento se registrará por el importe indicado sin conversión automática.",
+    "en": ". The transaction will be recorded for the indicated amount without automatic conversion.",
+    "pt": ". A movimentação será registrada pelo valor indicado sem conversão automática.",
+    "fr": ". La transaction sera enregistré pour le montant indiqué sans conversion automatique."
+  },
+  "debts.eliminar-deuda": {
+    "es": "Eliminar deuda",
+    "en": "Eliminate debt",
+    "pt": "Elimine dívidas",
+    "fr": "Éliminer la dette"
+  },
+  "debts.eliminar-pago": {
+    "es": "Eliminar pago",
+    "en": "Delete payment",
+    "pt": "Excluir pagamento",
+    "fr": "Supprimer le paiement"
+  },
+  "debts.indica-con-quien-es-la-deuda": {
+    "es": "Indica con quién es la deuda.",
+    "en": "Indicates who the debt is with.",
+    "pt": "Indica com quem está a dívida.",
+    "fr": "Indique à qui appartient la dette."
+  },
+  "debts.interes-anual": {
+    "es": "Interés anual (%)",
+    "en": "Annual interest (%)",
+    "pt": "Juros anuais (%)",
+    "fr": "Intérêt annuel (%)"
+  },
+  "debts.la-cuenta-esta-en": {
+    "es": "La cuenta está en",
+    "en": "The account is in",
+    "pt": "A conta está em",
+    "fr": "Le compte est dans"
+  },
+  "debts.marcar-como-saldada": {
+    "es": "Marcar como saldada",
+    "en": "Mark as settled",
+    "pt": "Marcar como resolvido",
+    "fr": "Marquer comme réglé"
+  },
+  "debts.me-deben": {
+    "es": "Me deben",
+    "en": "they owe me",
+    "pt": "eles me devem",
+    "fr": "ils me doivent"
+  },
+  "debts.nueva-deuda": {
+    "es": "Nueva deuda",
+    "en": "New debt",
+    "pt": "Nova dívida",
+    "fr": "Nouvelle dette"
+  },
+  "debts.pago-registrado": {
+    "es": "Pago registrado",
+    "en": "Registered payment",
+    "pt": "Pagamento registrado",
+    "fr": "Paiement recommandé"
+  },
+  "debts.pendientes": {
+    "es": "pendientes.",
+    "en": "earrings.",
+    "pt": "brincos.",
+    "fr": "boucles d'oreilles."
+  },
+  "debts.reabrir": {
+    "es": "Reabrir",
+    "en": "Reopen",
+    "pt": "Reabrir",
+    "fr": "Rouvrir"
+  },
+  "debts.registrar-deuda": {
+    "es": "Registrar deuda",
+    "en": "Register debt",
+    "pt": "Registrar dívida",
+    "fr": "Enregistrer la dette"
+  },
+  "debts.registrar-movimiento-en-una-cuenta": {
+    "es": "Registrar movimiento en una cuenta",
+    "en": "Record transaction in an account",
+    "pt": "Registrar movimento em uma conta",
+    "fr": "Enregistrer une transaction dans un compte"
+  },
+  "debts.saldadas": {
+    "es": "Saldadas (",
+    "en": "Settled (",
+    "pt": "Assentou (",
+    "fr": "Réglé ("
+  },
+  "debts.se-eliminara-la-deuda-con": {
+    "es": "Se eliminará la deuda con",
+    "en": "Debt will be eliminated",
+    "pt": "A dívida será eliminada",
+    "fr": "La dette sera éliminée"
+  },
+  "debts.se-usara-por-defecto-al-registrar-pagos": {
+    "es": "Se usará por defecto al registrar pagos.",
+    "en": "It will be used by default when registering payments.",
+    "pt": "Ele será usado por padrão ao registrar pagamentos.",
+    "fr": "Il sera utilisé par défaut lors de l'enregistrement des paiements."
+  },
+  "debts.selecciona-una-cuenta-para-registrar-el-movimien": {
+    "es": "Selecciona una cuenta para registrar el movimiento.",
+    "en": "Select an account to record the transaction.",
+    "pt": "Selecione uma conta para registrar o movimento.",
+    "fr": "Sélectionnez un compte pour enregistrer la transaction."
+  },
+  "debts.sin-cuenta": {
+    "es": "Sin cuenta",
+    "en": "No account",
+    "pt": "Nenhuma conta",
+    "fr": "Pas de compte"
+  },
+  "debts.sin-deudas-registradas": {
+    "es": "Sin deudas registradas",
+    "en": "No registered debts",
+    "pt": "Sem dívidas registradas",
+    "fr": "Pas de dettes enregistrées"
+  },
+  "debts.sin-pagos-registrados": {
+    "es": "Sin pagos registrados.",
+    "en": "No recorded payments.",
+    "pt": "Nenhum pagamento registrado.",
+    "fr": "Aucun paiement enregistré."
+  },
+  "debts.vencimiento": {
+    "es": "Vencimiento",
+    "en": "Maturity",
+    "pt": "Maturidade",
+    "fr": "Maturité"
+  },
+  "debts.y-la-deuda-en": {
+    "es": "y la deuda en",
+    "en": "and the debt in",
+    "pt": "e a dívida em",
+    "fr": "et la dette en"
+  },
+  "debts.y-su-historial-de-pagos-los-movimientos-vinculad": {
+    "es": "y su historial de pagos. Los movimientos vinculados de tus cuentas se conservarán.",
+    "en": "and your payment history. The linked transactions of your accounts will be preserved.",
+    "pt": "e seu histórico de pagamentos. Os movimentos vinculados das suas contas serão preservados.",
+    "fr": "et votre historique de paiement. Les transactions liés de vos comptes seront conservés."
+  },
+  "goals.ahorro-total-en-metas": {
+    "es": "Ahorro total en metas",
+    "en": "Total savings on goals",
+    "pt": "Economia total em metas",
+    "fr": "Économies totales sur les objectifs"
+  },
+  "goals.aportacion-registrada": {
+    "es": "Aportación registrada",
+    "en": "Registered contribution",
+    "pt": "Contribuição registrada",
+    "fr": "Cotisation enregistrée"
+  },
+  "goals.aportar": {
+    "es": "Aportar",
+    "en": "Contribute",
+    "pt": "Contribuir",
+    "fr": "Verser"
+  },
+  "goals.archivada": {
+    "es": "Archivada",
+    "en": "Archived",
+    "pt": "Arquivado",
+    "fr": "Archivé"
+  },
+  "goals.archivar-meta": {
+    "es": "Archivar meta",
+    "en": "Archive meta",
+    "pt": "Arquivar meta",
+    "fr": "Archiver la méta"
+  },
+  "goals.aun-no-hay-aportaciones": {
+    "es": "Aún no hay aportaciones.",
+    "en": "There are no contributions yet.",
+    "pt": "Ainda não há contribuições.",
+    "fr": "Il n’y a pas encore de contributions."
+  },
+  "goals.completada": {
+    "es": "Completada",
+    "en": "Completed",
+    "pt": "Concluído",
+    "fr": "Complété"
+  },
+  "goals.crea-un-fondo-de-emergencia-ahorra-para-un-viaje": {
+    "es": "Crea un fondo de emergencia, ahorra para un viaje o para una entrada. Tú decides el objetivo.",
+    "en": "Create an emergency fund, save for a trip or an entry fee. You decide the objective.",
+    "pt": "Crie um fundo de emergência, economize para uma viagem ou taxa de entrada. Você decide o objetivo.",
+    "fr": "Créez un fonds d'urgence, économisez pour un voyage ou un droit d'entrée. Vous décidez de l'objectif."
+  },
+  "goals.crear-mi-primera-meta": {
+    "es": "Crear mi primera meta",
+    "en": "Create my first goal",
+    "pt": "Criar meu primeiro objetivo",
+    "fr": "Créer mon premier objectif"
+  },
+  "goals.cuenta-vinculada": {
+    "es": "Cuenta vinculada",
+    "en": "Linked account",
+    "pt": "Conta vinculada",
+    "fr": "Compte lié"
+  },
+  "goals.define-objetivos-registra-aportaciones-y-visuali": {
+    "es": "Define objetivos, registra aportaciones y visualiza cuánto te falta.",
+    "en": "Define objectives, record contributions and see how much you still need.",
+    "pt": "Defina objetivos, registre contribuições e veja quanto ainda precisa.",
+    "fr": "Définissez des objectifs, enregistrez les contributions et voyez de combien il vous reste encore besoin."
+  },
+  "goals.editar-meta": {
+    "es": "Editar meta",
+    "en": "Edit goal",
+    "pt": "Editar meta",
+    "fr": "Modifier l'objectif"
+  },
+  "goals.ej-fondo-de-emergencia": {
+    "es": "Ej. Fondo de emergencia",
+    "en": "Ex. Emergency fund",
+    "pt": "Ex. Fundo de emergência",
+    "fr": "Ex. Fonds d'urgence"
+  },
+  "goals.el-objetivo-debe-ser-mayor-que-cero": {
+    "es": "El objetivo debe ser mayor que cero.",
+    "en": "The target must be greater than zero.",
+    "pt": "A meta deve ser maior que zero.",
+    "fr": "La cible doit être supérieure à zéro."
+  },
+  "goals.eliminar-aportacion": {
+    "es": "Eliminar aportación",
+    "en": "Delete contribution",
+    "pt": "Excluir contribuição",
+    "fr": "Supprimer la contribution"
+  },
+  "goals.eliminar-meta": {
+    "es": "Eliminar meta",
+    "en": "Delete meta",
+    "pt": "Excluir meta",
+    "fr": "Supprimer la méta"
+  },
+  "goals.faltan": {
+    "es": "Faltan",
+    "en": "They are missing",
+    "pt": "Eles estão faltando",
+    "fr": "Ils manquent"
+  },
+  "goals.fecha-limite": {
+    "es": "Fecha límite",
+    "en": "Deadline",
+    "pt": "Prazo final",
+    "fr": "Date limite"
+  },
+  "goals.introduce-un-importe-mayor-que-cero": {
+    "es": "Introduce un importe mayor que cero.",
+    "en": "Enter an amount greater than zero.",
+    "pt": "Insira um valor maior que zero.",
+    "fr": "Entrez un montant supérieur à zéro."
+  },
+  "goals.meta-actualizada": {
+    "es": "Meta actualizada",
+    "en": "Updated goal",
+    "pt": "Meta atualizada",
+    "fr": "Objectif mis à jour"
+  },
+  "goals.meta-creada": {
+    "es": "Meta creada",
+    "en": "Goal created",
+    "pt": "Meta criada",
+    "fr": "Objectif créé"
+  },
+  "goals.meta-eliminada": {
+    "es": "Meta eliminada",
+    "en": "Deleted goal",
+    "pt": "Meta excluída",
+    "fr": "Objectif supprimé"
+  },
+  "goals.metas-archivadas": {
+    "es": "Metas archivadas (",
+    "en": "Archived Goals (",
+    "pt": "Metas arquivadas (",
+    "fr": "Objectifs archivés ("
+  },
+  "goals.metas-de-ahorro": {
+    "es": "Metas de ahorro",
+    "en": "Savings goals",
+    "pt": "Metas de poupança",
+    "fr": "Objectifs d'épargne"
+  },
+  "goals.nota": {
+    "es": "Nota",
+    "en": "Note",
+    "pt": "Observação",
+    "fr": "Note"
+  },
+  "goals.nueva-meta": {
+    "es": "Nueva meta",
+    "en": "New goal",
+    "pt": "Novo objetivo",
+    "fr": "Nouvel objectif"
+  },
+  "goals.objetivo": {
+    "es": "Objetivo",
+    "en": "Aim",
+    "pt": "Mirar",
+    "fr": "But"
+  },
+  "goals.opcional-solo-informativo-el-progreso-se-calcula": {
+    "es": "Opcional. Solo informativo: el progreso se calcula con tus aportaciones.",
+    "en": "Optional. Informational only: progress is calculated with your contributions.",
+    "pt": "Opcional. Apenas informativo: o progresso é calculado com suas contribuições.",
+    "fr": "Facultatif. À titre informatif : les progrès sont calculés avec vos contributions."
+  },
+  "goals.ponle-un-nombre-a-la-meta": {
+    "es": "Ponle un nombre a la meta.",
+    "en": "Give the goal a name.",
+    "pt": "Dê um nome ao objetivo.",
+    "fr": "Donnez un nom à l'objectif."
+  },
+  "goals.restante": {
+    "es": "% restante",
+    "en": "% remaining",
+    "pt": "% restante",
+    "fr": "% restant"
+  },
+  "goals.sin-cuenta-vinculada": {
+    "es": "Sin cuenta vinculada",
+    "en": "No linked account",
+    "pt": "Nenhuma conta vinculada",
+    "fr": "Aucun compte lié"
+  },
+  "goals.sin-metas-todavia": {
+    "es": "Sin metas todavía",
+    "en": "No goals yet",
+    "pt": "Ainda não há metas",
+    "fr": "Pas encore de but"
+  },
+  "goals.y-todo-su-historial-de-aportaciones-los-movimien": {
+    "es": "y todo su historial de aportaciones. Los movimientos de tus cuentas no se verán afectados.",
+    "en": "and all your contribution history. Your account transactions will not be affected.",
+    "pt": "e todo o seu histórico de contribuições. Os movimentos da sua conta não serão afetados.",
+    "fr": "et tout l'historique de vos contributions. Les transactions de votre compte ne seront pas affectés."
+  },
+  "import.arrastra-o-selecciona-un-archivo-csv": {
+    "es": "Arrastra o selecciona un archivo CSV",
+    "en": "Drag or select a CSV file",
+    "pt": "Arraste ou selecione um arquivo CSV",
+    "fr": "Faites glisser ou sélectionnez un fichier CSV"
+  },
+  "import.auto-negativo-gasto-positivo-ingreso": {
+    "es": "Auto: negativo = gasto, positivo = ingreso.",
+    "en": "Self: negative = expense, positive = income.",
+    "pt": "Próprio: negativo = despesa, positivo = receita.",
+    "fr": "Soi : négatif = dépense, positif = revenu."
+  },
+  "import.automatico-por-signo": {
+    "es": "Automático por signo",
+    "en": "Automatic by sign",
+    "pt": "Automático por sinal",
+    "fr": "Automatique par signe"
+  },
+  "import.categoria-para-gastos": {
+    "es": "Categoría para gastos",
+    "en": "Category for expenses",
+    "pt": "Categoria para despesas",
+    "fr": "Catégorie de dépenses"
+  },
+  "import.categoria-para-ingresos": {
+    "es": "Categoría para ingresos",
+    "en": "Income Category",
+    "pt": "Categoria de renda",
+    "fr": "Catégorie de revenu"
+  },
+  "import.columna-de-abonos-entradas": {
+    "es": "Columna de abonos (entradas)",
+    "en": "Subscription column (entries)",
+    "pt": "Coluna de assinatura (entradas)",
+    "fr": "Colonne Abonnement (entrées)"
+  },
+  "import.columna-de-cargos-salidas": {
+    "es": "Columna de cargos (salidas)",
+    "en": "Column of charges (outputs)",
+    "pt": "Coluna de cobranças (saídas)",
+    "fr": "Colonne de charges (sorties)"
+  },
+  "import.columna-de-comercio-beneficiario": {
+    "es": "Columna de comercio / beneficiario",
+    "en": "Trade/beneficiary column",
+    "pt": "Coluna Comércio/beneficiário",
+    "fr": "Colonne Commerce/bénéficiaire"
+  },
+  "import.columna-de-concepto": {
+    "es": "Columna de concepto",
+    "en": "Concept column",
+    "pt": "Coluna de conceito",
+    "fr": "Colonne conceptuelle"
+  },
+  "import.columna-de-fecha": {
+    "es": "Columna de fecha",
+    "en": "Date column",
+    "pt": "Coluna de data",
+    "fr": "Colonne Date"
+  },
+  "import.columna-de-importe": {
+    "es": "Columna de importe",
+    "en": "Amount column",
+    "pt": "Coluna de valor",
+    "fr": "Colonne Montant"
+  },
+  "import.con-errores": {
+    "es": "con errores",
+    "en": "with errors",
+    "pt": "com erros",
+    "fr": "avec des erreurs"
+  },
+  "import.con-errores-2": {
+    "es": "Con errores",
+    "en": "With errors",
+    "pt": "Com erros",
+    "fr": "Avec des erreurs"
+  },
+  "import.con-signo-o-formato-decimal": {
+    "es": "Con signo (+/-) o formato decimal.",
+    "en": "With sign (+/-) or decimal format.",
+    "pt": "Com sinal (+/-) ou formato decimal.",
+    "fr": "Avec signe (+/-) ou format décimal."
+  },
+  "import.concepto": {
+    "es": "Concepto",
+    "en": "Concept",
+    "pt": "Conceito",
+    "fr": "Concept"
+  },
+  "import.cuenta-de-destino": {
+    "es": "Cuenta de destino",
+    "en": "Target account",
+    "pt": "Conta alvo",
+    "fr": "Compte cible"
+  },
+  "import.descargar-plantilla": {
+    "es": "Descargar plantilla",
+    "en": "Download template",
+    "pt": "Baixar modelo",
+    "fr": "Télécharger le modèle"
+  },
+  "import.duplicadas": {
+    "es": "Duplicadas",
+    "en": "Duplicates",
+    "pt": "Duplicatas",
+    "fr": "Doublons"
+  },
+  "import.duplicado": {
+    "es": "Duplicado",
+    "en": "Duplicate",
+    "pt": "Duplicado",
+    "fr": "Double"
+  },
+  "import.el-archivo-esta-vacio-o-no-se-pudo-leer": {
+    "es": "El archivo está vacío o no se pudo leer.",
+    "en": "The file is empty or could not be read.",
+    "pt": "O arquivo está vazio ou não pôde ser lido.",
+    "fr": "Le fichier est vide ou n'a pas pu être lu."
+  },
+  "import.estado": {
+    "es": "Estado",
+    "en": "State",
+    "pt": "Estado",
+    "fr": "État"
+  },
+  "import.filas": {
+    "es": "Filas",
+    "en": "Rows",
+    "pt": "Linhas",
+    "fr": "Lignes"
+  },
+  "import.filas-detectadas": {
+    "es": "filas detectadas ·",
+    "en": "detected rows",
+    "pt": "linhas detectadas",
+    "fr": "lignes détectées"
+  },
+  "import.importacion-completada": {
+    "es": "Importación completada",
+    "en": "Import completed",
+    "pt": "Importação concluída",
+    "fr": "Importation terminée"
+  },
+  "import.importar-desde-csv": {
+    "es": "Importar desde CSV",
+    "en": "Import from CSV",
+    "pt": "Importar de CSV",
+    "fr": "Importer depuis CSV"
+  },
+  "import.invertir-el-signo-de-los-importes": {
+    "es": "Invertir el signo de los importes",
+    "en": "Reverse the sign of the amounts",
+    "pt": "Inverta o sinal dos valores",
+    "fr": "Inverser le signe des montants"
+  },
+  "import.la-primera-fila-es-cabecera": {
+    "es": "La primera fila es cabecera",
+    "en": "The first row is header",
+    "pt": "A primeira linha é o cabeçalho",
+    "fr": "La première ligne est l'en-tête"
+  },
+  "import.leyendo-archivo": {
+    "es": "Leyendo archivo…",
+    "en": "Reading file…",
+    "pt": "Lendo arquivo…",
+    "fr": "Lecture du fichier…"
+  },
+  "import.listo": {
+    "es": "Listo",
+    "en": "Ready",
+    "pt": "Preparar",
+    "fr": "Prêt"
+  },
+  "import.mostrando-las-primeras-100-filas-de": {
+    "es": "Mostrando las primeras 100 filas de",
+    "en": "Showing the first 100 rows of",
+    "pt": "Mostrando as primeiras 100 linhas de",
+    "fr": "Affichage des 100 premières lignes de"
+  },
+  "import.no-hay-movimientos-validos-para-importar": {
+    "es": "No hay movimientos válidos para importar.",
+    "en": "There are no valid transactions to import.",
+    "pt": "Não há movimentos válidos para importar.",
+    "fr": "Il n’y a aucune transaction valide à importer."
+  },
+  "import.no-se-pudo-leer-el-archivo": {
+    "es": "No se pudo leer el archivo.",
+    "en": "The file could not be read.",
+    "pt": "O arquivo não pôde ser lido.",
+    "fr": "Le fichier n'a pas pu être lu."
+  },
+  "import.no-tienes-un-csv-a-mano-descarga-una-plantilla-d": {
+    "es": "¿No tienes un CSV a mano? Descarga una plantilla de ejemplo.",
+    "en": "Don't have a CSV on hand? Download an example template.",
+    "pt": "Não tem um CSV em mãos? Baixe um modelo de exemplo.",
+    "fr": "Vous n'avez pas de CSV sous la main ? Téléchargez un exemple de modèle."
+  },
+  "import.omitir-movimientos-duplicados-ya-existentes": {
+    "es": "Omitir movimientos duplicados ya existentes",
+    "en": "Skip already existing duplicate transactions",
+    "pt": "Ignorar movimentos duplicados já existentes",
+    "fr": "Ignorer les transactions en double déjà existants"
+  },
+  "import.opcional-puedes-asignarla-despues": {
+    "es": "Opcional; puedes asignarla después.",
+    "en": "Optional; you can assign it later.",
+    "pt": "Opcional; você pode atribuí-lo mais tarde.",
+    "fr": "Facultatif; vous pourrez l'attribuer plus tard."
+  },
+  "import.opcional-si-el-banco-separa-cargos-y-abonos": {
+    "es": "Opcional, si el banco separa cargos y abonos.",
+    "en": "Optional, if the bank separates charges and credits.",
+    "pt": "Opcional, caso o banco separe encargos e créditos.",
+    "fr": "Facultatif, si la banque sépare les frais et les crédits."
+  },
+  "import.se-admiten-separadores-coma-punto-y-coma-o-tabul": {
+    "es": "Se admiten separadores coma, punto y coma o tabulador, importes con coma decimal y distintas fechas. Detectaremos las columnas automáticamente.",
+    "en": "Comma, semicolon or tab separators, amounts with decimal points and different dates are supported. We will detect the columns automatically.",
+    "pt": "São suportados separadores de vírgula, ponto e vírgula ou tabulação, valores com casas decimais e datas diferentes. Detectaremos as colunas automaticamente.",
+    "fr": "Les séparateurs virgules, points-virgules ou tabulations, les montants avec points décimaux et différentes dates sont pris en charge. Nous détecterons les colonnes automatiquement."
+  },
+  "import.se-importaran": {
+    "es": "Se importarán",
+    "en": "will be imported",
+    "pt": "será importado",
+    "fr": "sera importé"
+  },
+  "import.significado-del-importe": {
+    "es": "Significado del importe",
+    "en": "Meaning of the amount",
+    "pt": "Significado da quantia",
+    "fr": "Signification du montant"
+  },
+  "import.todo-son-gastos": {
+    "es": "Todo son gastos",
+    "en": "It's all expenses",
+    "pt": "São todas despesas",
+    "fr": "Ce sont toutes des dépenses"
+  },
+  "import.todo-son-ingresos": {
+    "es": "Todo son ingresos",
+    "en": "It's all income",
+    "pt": "É tudo renda",
+    "fr": "C'est tous les revenus"
+  },
+  "import.trae-movimientos-desde-tu-banco-o-desde-una-hoja": {
+    "es": "Trae movimientos desde tu banco o desde una hoja de cálculo.",
+    "en": "Bring transactions from your bank or from a spreadsheet.",
+    "pt": "Traga movimentos do seu banco ou de uma planilha.",
+    "fr": "Apportez des transactions depuis votre banque ou depuis une feuille de calcul."
+  },
+  "import.validas": {
+    "es": "válidas ·",
+    "en": "valid ·",
+    "pt": "válido ·",
+    "fr": "valide ·"
+  },
+  "import.validas-2": {
+    "es": "Válidas",
+    "en": "Valid",
+    "pt": "Válido",
+    "fr": "Valide"
+  },
+  "import.ver-vista-previa": {
+    "es": "Ver vista previa",
+    "en": "See preview",
+    "pt": "Ver pré-visualização",
+    "fr": "Voir l'aperçu"
+  },
+  "lib.contrasena-incorrecta-o-copia-de-seguridad-danad": {
+    "es": "Contraseña incorrecta o copia de seguridad dañada.",
+    "en": "Incorrect password or corrupted backup.",
+    "pt": "Senha incorreta ou backup corrompido.",
+    "fr": "Mot de passe incorrect ou sauvegarde corrompue."
+  },
+  "lib.copia-de-seguridad-de-countfirst": {
+    "es": "Copia de seguridad de CountFirst",
+    "en": "CountFirst Backup",
+    "pt": "Backup de contagem primeiro",
+    "fr": "Sauvegarde CountFirst"
+  },
+  "lib.datos-cifrados-invalidos": {
+    "es": "Datos cifrados inválidos",
+    "en": "Invalid encrypted data",
+    "pt": "Dados criptografados inválidos",
+    "fr": "Données cryptées invalides"
+  },
+  "lib.el-archivo-no-contiene-datos-de-countfirst": {
+    "es": "El archivo no contiene datos de CountFirst.",
+    "en": "The file does not contain CountFirst data.",
+    "pt": "O arquivo não contém dados CountFirst.",
+    "fr": "Le fichier ne contient pas de données CountFirst."
+  },
+  "lib.el-archivo-no-es-un-json-valido": {
+    "es": "El archivo no es un JSON válido.",
+    "en": "The file is not valid JSON.",
+    "pt": "O arquivo não é JSON válido.",
+    "fr": "Le fichier n'est pas un JSON valide."
+  },
+  "lib.el-archivo-no-parece-una-copia-de-seguridad-de-c": {
+    "es": "El archivo no parece una copia de seguridad de CountFirst.",
+    "en": "The file does not look like a CountFirst backup.",
+    "pt": "O arquivo não se parece com um backup do CountFirst.",
+    "fr": "Le fichier ne ressemble pas à une sauvegarde CountFirst."
+  },
+  "lib.la-copia-de-seguridad-esta-danada": {
+    "es": "La copia de seguridad está dañada.",
+    "en": "The backup is corrupted.",
+    "pt": "O backup está corrompido.",
+    "fr": "La sauvegarde est corrompue."
+  },
+  "lib.la-copia-de-seguridad-esta-vacia-o-danada": {
+    "es": "La copia de seguridad está vacía o dañada.",
+    "en": "The backup is empty or corrupted.",
+    "pt": "O backup está vazio ou corrompido.",
+    "fr": "La sauvegarde est vide ou corrompue."
+  },
+  "lib.la-copia-esta-cifrada-introduce-la-contrasena-ma": {
+    "es": "La copia está cifrada. Introduce la contraseña maestra para restaurarla.",
+    "en": "The copy is encrypted. Enter the master password to reset it.",
+    "pt": "A cópia é criptografada. Digite a senha mestra para redefini-la.",
+    "fr": "La copie est cryptée. Entrez le mot de passe principal pour le réinitialiser."
+  },
+  "lib.no-hay-una-clave-de-cifrado-disponible": {
+    "es": "No hay una clave de cifrado disponible.",
+    "en": "There is no encryption key available.",
+    "pt": "Não há chave de criptografia disponível.",
+    "fr": "Aucune clé de chiffrement n'est disponible."
+  },
+  "lock.borrar": {
+    "es": "BORRAR",
+    "en": "DELETE",
+    "pt": "EXCLUIR",
+    "fr": "SUPPRIMER"
+  },
+  "lock.borrar-todo": {
+    "es": "Borrar todo",
+    "en": "Delete all",
+    "pt": "Excluir tudo",
+    "fr": "Supprimer tout"
+  },
+  "lock.contrasena-maestra": {
+    "es": "Contraseña maestra",
+    "en": "Master password",
+    "pt": "Senha mestra",
+    "fr": "Mot de passe principal"
+  },
+  "lock.desbloquear": {
+    "es": "Desbloquear",
+    "en": "Unlock",
+    "pt": "Desbloquear",
+    "fr": "Ouvrir"
+  },
+  "lock.escribe": {
+    "es": "Escribe",
+    "en": "Writes",
+    "pt": "Escreve",
+    "fr": "Écrit"
+  },
+  "lock.esta-accion-es-irreversible": {
+    "es": "Esta acción es irreversible.",
+    "en": "This action is irreversible.",
+    "pt": "Esta ação é irreversível.",
+    "fr": "Cette action est irréversible."
+  },
+  "lock.he-olvidado-la-contrasena": {
+    "es": "He olvidado la contraseña",
+    "en": "I have forgotten the password",
+    "pt": "Esqueci a senha",
+    "fr": "J'ai oublié le mot de passe"
+  },
+  "lock.introduce-tu-contrasena": {
+    "es": "Introduce tu contraseña",
+    "en": "Enter your password",
+    "pt": "Digite sua senha",
+    "fr": "Entrez votre mot de passe"
+  },
+  "lock.para-confirmar": {
+    "es": "para confirmar",
+    "en": "to confirm",
+    "pt": "confirmar",
+    "fr": "pour confirmer"
+  },
+  "lock.restablecer-la-aplicacion": {
+    "es": "Restablecer la aplicación",
+    "en": "Reset the app",
+    "pt": "Redefinir o aplicativo",
+    "fr": "Réinitialiser l'application"
+  },
+  "lock.si-no-recuerdas-la-contrasena-la-unica-salida-es": {
+    "es": "Si no recuerdas la contraseña, la única salida es borrar el almacén cifrado y empezar de cero.",
+    "en": "If you don't remember the password, the only way out is to delete the encrypted store and start from scratch.",
+    "pt": "Caso você não se lembre da senha, a única saída é deletar o armazenamento criptografado e começar do zero.",
+    "fr": "Si vous ne vous souvenez pas du mot de passe, la seule solution est de supprimer la boutique cryptée et de recommencer à zéro."
+  },
+  "lock.sin-la-contrasena-no-es-posible-recuperar-los-da": {
+    "es": "Sin la contraseña no es posible recuperar los datos.",
+    "en": "Without the password it is not possible to recover the data.",
+    "pt": "Sem a senha não é possível recuperar os dados.",
+    "fr": "Sans le mot de passe, il n'est pas possible de récupérer les données."
+  },
+  "onboarding.activa-la-copia-automatica-en-disco-desde-ajuste": {
+    "es": "Activa la copia automática en disco desde Ajustes → Datos.",
+    "en": "Activate automatic disk copy from Settings → Data.",
+    "pt": "Ative a cópia automática do disco em Configurações → Dados.",
+    "fr": "Activez la copie automatique du disque depuis Paramètres → Données."
+  },
+  "onboarding.bancos-efectivo-tarjetas-e-inversion": {
+    "es": "Bancos, efectivo, tarjetas e inversión.",
+    "en": "Banks, cash, cards and investment.",
+    "pt": "Bancos, dinheiro, cartões e investimentos.",
+    "fr": "Banques, espèces, cartes et investissements."
+  },
+  "onboarding.bienvenido-a-countfirst": {
+    "es": "¡Bienvenido a CountFirst!",
+    "en": "Welcome to CountFirst!",
+    "pt": "Bem-vindo ao CountFirst!",
+    "fr": "Bienvenue sur CountFirst !"
+  },
+  "onboarding.bienvenido-a-countfirst-2": {
+    "es": "Bienvenido a CountFirst",
+    "en": "Welcome to CountFirst",
+    "pt": "Bem-vindo ao CountFirst",
+    "fr": "Bienvenue sur CountFirst"
+  },
+  "onboarding.cifrado-opcional": {
+    "es": "Cifrado opcional",
+    "en": "Optional encryption",
+    "pt": "Criptografia opcional",
+    "fr": "Chiffrement facultatif"
+  },
+  "onboarding.configura-lo-esencial-y-empieza-a-registrar-movi": {
+    "es": "Configura lo esencial y empieza a registrar movimientos. Podrás cambiar todo esto más tarde desde Ajustes.",
+    "en": "Set up the essentials and start recording transactions. You can change all this later from Settings.",
+    "pt": "Configure o essencial e comece a registrar movimentos. Você pode alterar tudo isso mais tarde em Configurações.",
+    "fr": "Configurez l’essentiel et commencez à enregistrer les transactions. Vous pourrez modifier tout cela plus tard depuis les paramètres."
+  },
+  "onboarding.controla-tus-gastos-con-informes-claros": {
+    "es": "Controla tus gastos con informes claros.",
+    "en": "Control your expenses with clear reports.",
+    "pt": "Controle suas despesas com relatórios claros.",
+    "fr": "Contrôlez vos dépenses avec des rapports clairs."
+  },
+  "onboarding.countfirst-v1-0-tus-datos-nunca-salen-de-este-di": {
+    "es": "CountFirst v1.0 — Tus datos nunca salen de este dispositivo.",
+    "en": "CountFirst v1.0 — Your data never leaves this device.",
+    "pt": "CountFirst v1.0 — Seus dados nunca saem deste dispositivo.",
+    "fr": "CountFirst v1.0 — Vos données ne quittent jamais cet appareil."
+  },
+  "onboarding.crea-la-cuenta-desde-la-que-quieres-empezar-pued": {
+    "es": "Crea la cuenta desde la que quieres empezar. Puedes añadir más después.",
+    "en": "Create the account you want to start from. You can add more later.",
+    "pt": "Crie a conta a partir da qual deseja começar. Você pode adicionar mais posteriormente.",
+    "fr": "Créez le compte à partir duquel vous souhaitez démarrer. Vous pourrez en ajouter d’autres plus tard."
+  },
+  "onboarding.cuentas-y-transferencias": {
+    "es": "Cuentas y transferencias",
+    "en": "Accounts and transfers",
+    "pt": "Contas e transferências",
+    "fr": "Comptes et virements"
+  },
+  "onboarding.empezar-sin-cuenta": {
+    "es": "Empezar sin cuenta",
+    "en": "Start without account",
+    "pt": "Comece sem conta",
+    "fr": "Commencer sans compte"
+  },
+  "onboarding.empieza-en-menos-de-un-minuto": {
+    "es": "Empieza en menos de un minuto",
+    "en": "Starts in less than a minute",
+    "pt": "Começa em menos de um minuto",
+    "fr": "Commence dans moins d'une minute"
+  },
+  "onboarding.entrar-en-countfirst": {
+    "es": "Entrar en CountFirst",
+    "en": "Enter CountFirst",
+    "pt": "Insira a contagem primeiro",
+    "fr": "Entrez CountFirst"
+  },
+  "onboarding.la-moneda-base-se-usa-para-consolidar-tus-inform": {
+    "es": "La moneda base se usa para consolidar tus informes. Cada cuenta puede tener su propia moneda.",
+    "en": "The base currency is used to consolidate your reports. Each account can have its own currency.",
+    "pt": "A moeda base é usada para consolidar seus relatórios. Cada conta pode ter sua própria moeda.",
+    "fr": "La devise de base est utilisée pour consolider vos rapports. Chaque compte peut avoir sa propre devise."
+  },
+  "onboarding.omitir-por-ahora": {
+    "es": "Omitir por ahora",
+    "en": "Skip for now",
+    "pt": "Pular por enquanto",
+    "fr": "Passer pour l'instant"
+  },
+  "onboarding.presupuestos-y-graficas": {
+    "es": "Presupuestos y gráficas",
+    "en": "Budgets and graphics",
+    "pt": "Orçamentos e gráficos",
+    "fr": "Budgets et graphiques"
+  },
+  "onboarding.protege-tus-datos-con-una-contrasena": {
+    "es": "Protege tus datos con una contraseña.",
+    "en": "Protect your data with a password.",
+    "pt": "Proteja seus dados com uma senha.",
+    "fr": "Protégez vos données avec un mot de passe."
+  },
+  "onboarding.puede-ser-negativo": {
+    "es": "Puede ser negativo",
+    "en": "It can be negative",
+    "pt": "Pode ser negativo",
+    "fr": "Cela peut être négatif"
+  },
+  "onboarding.puedes-activar-el-cifrado-con-contrasena-en-ajus": {
+    "es": "Puedes activar el cifrado con contraseña en Ajustes → Seguridad.",
+    "en": "You can activate password encryption in Settings → Security.",
+    "pt": "Você pode ativar a criptografia de senha em Configurações → Segurança.",
+    "fr": "Vous pouvez activer le chiffrement du mot de passe dans Paramètres → Sécurité."
+  },
+  "onboarding.puedes-crear-tu-primera-cuenta-cuando-quieras": {
+    "es": "Puedes crear tu primera cuenta cuando quieras.",
+    "en": "You can create your first account whenever you want.",
+    "pt": "Você pode criar sua primeira conta sempre que quiser.",
+    "fr": "Vous pouvez créer votre premier compte quand vous le souhaitez."
+  },
+  "onboarding.saldo-inicial": {
+    "es": "Saldo inicial",
+    "en": "Beginning balance",
+    "pt": "Saldo inicial",
+    "fr": "Solde d'ouverture"
+  },
+  "onboarding.saldo-inicial-2": {
+    "es": "Saldo inicial:",
+    "en": "Starting balance:",
+    "pt": "Saldo inicial:",
+    "fr": "Solde de départ :"
+  },
+  "onboarding.sin-cuentas-sin-nube-y-sin-telemetria": {
+    "es": "Sin cuentas, sin nube y sin telemetría.",
+    "en": "No accounts, no cloud and no telemetry.",
+    "pt": "Sem contas, sem nuvem e sem telemetria.",
+    "fr": "Pas de comptes, pas de cloud et pas de télémétrie."
+  },
+  "onboarding.sin-registros-ni-conexiones-todo-se-guarda-en-es": {
+    "es": "Sin registros ni conexiones: todo se guarda en este navegador.",
+    "en": "No logs or connections - everything is saved in this browser.",
+    "pt": "Sem registros ou conexões – tudo é salvo neste navegador.",
+    "fr": "Pas de journaux ni de connexions - tout est enregistré dans ce navigateur."
+  },
+  "onboarding.todo-listo": {
+    "es": "¡Todo listo!",
+    "en": "Everything ready!",
+    "pt": "Tudo pronto!",
+    "fr": "Tout est prêt !"
+  },
+  "onboarding.todo-local": {
+    "es": "Todo local",
+    "en": "All local",
+    "pt": "Todos locais",
+    "fr": "Tout local"
+  },
+  "onboarding.todo-preparado": {
+    "es": "Todo preparado",
+    "en": "Everything prepared",
+    "pt": "Tudo preparado",
+    "fr": "Tout est préparé"
+  },
+  "onboarding.toma-el-control-de-tu-dinero-sin-renunciar-a-tu": {
+    "es": "Toma el control de tu dinero, sin renunciar a tu privacidad.",
+    "en": "Take control of your money, without giving up your privacy.",
+    "pt": "Assuma o controle do seu dinheiro, sem abrir mão da sua privacidade.",
+    "fr": "Prenez le contrôle de votre argent, sans renoncer à votre vie privée."
+  },
+  "onboarding.tu-moneda-base-sera": {
+    "es": "Tu moneda base será",
+    "en": "Your base currency will be",
+    "pt": "Sua moeda base será",
+    "fr": "Votre devise de base sera"
+  },
+  "onboarding.tu-primera-cuenta": {
+    "es": "Tu primera cuenta",
+    "en": "Your first account",
+    "pt": "Sua primeira conta",
+    "fr": "Votre premier compte"
+  },
+  "onboarding.tu-primera-cuenta-se-ha-creado": {
+    "es": "Tu primera cuenta se ha creado.",
+    "en": "Your first account has been created.",
+    "pt": "Sua primeira conta foi criada.",
+    "fr": "Votre premier compte a été créé."
+  },
+  "onboarding.un-gestor-de-finanzas-completo-que-funciona-inte": {
+    "es": "Un gestor de finanzas completo que funciona íntegramente en tu navegador. Sin registros, sin servidores y sin sorpresas.",
+    "en": "A complete financial manager that works entirely in your browser. No registrations, no servers and no surprises.",
+    "pt": "Um gerenciador financeiro completo que funciona inteiramente no seu navegador. Sem registros, sem servidores e sem surpresas.",
+    "fr": "Un gestionnaire financier complet qui fonctionne entièrement dans votre navigateur. Pas d'inscription, pas de serveurs et pas de surprises."
+  },
+  "onboarding.y-tu-primera-cuenta": {
+    "es": "y tu primera cuenta",
+    "en": "and your first account",
+    "pt": "e sua primeira conta",
+    "fr": "et ton premier compte"
+  },
+  "onboarding.ya-usabas-countfirst-restaurar-copia-de-segurida": {
+    "es": "¿Ya usabas CountFirst? Restaurar copia de seguridad",
+    "en": "Did you already use CountFirst? Restore backup",
+    "pt": "Você já usou o CountFirst? Restaurar cópia de segurança",
+    "fr": "Avez-vous déjà utilisé CountFirst ? Restaurer la sauvegarde"
+  },
+  "rates.anadir-tasa-de-cambio": {
+    "es": "Añadir tasa de cambio",
+    "en": "Add exchange rate",
+    "pt": "Adicionar taxa de câmbio",
+    "fr": "Ajouter un taux de change"
+  },
+  "rates.cada-cuenta-mantiene-su-propia-moneda": {
+    "es": ". Cada cuenta mantiene su propia moneda.",
+    "en": ". Each account maintains its own currency.",
+    "pt": ". Cada conta mantém sua própria moeda.",
+    "fr": ". Chaque compte conserve sa propre devise."
+  },
+  "rates.desde": {
+    "es": "Desde",
+    "en": "From",
+    "pt": "De",
+    "fr": "Depuis"
+  },
+  "rates.eliminar-tasa": {
+    "es": "Eliminar tasa",
+    "en": "Delete rate",
+    "pt": "Taxa de exclusão",
+    "fr": "Supprimer le taux"
+  },
+  "rates.faltan-tasas-para-convertir": {
+    "es": "Faltan tasas para convertir",
+    "en": "There are no rates to convert",
+    "pt": "Não há taxas para converter",
+    "fr": "Il n'y a pas de taux à convertir"
+  },
+  "rates.hacia": {
+    "es": "Hacia",
+    "en": "Toward",
+    "pt": "Na direção",
+    "fr": "Vers"
+  },
+  "rates.la-tasa-debe-ser-mayor-que-cero": {
+    "es": "La tasa debe ser mayor que cero.",
+    "en": "The rate must be greater than zero.",
+    "pt": "A taxa deve ser maior que zero.",
+    "fr": "Le taux doit être supérieur à zéro."
+  },
+  "rates.las-monedas-deben-ser-distintas": {
+    "es": "Las monedas deben ser distintas.",
+    "en": "The currencies must be different.",
+    "pt": "As moedas devem ser diferentes.",
+    "fr": "Les devises doivent être différentes."
+  },
+  "rates.los-importes-se-mostraran-sin-convertir-1-1-hast": {
+    "es": ". Los importes se mostrarán sin convertir (1:1) hasta que añadas una tasa.",
+    "en": ". Amounts will be displayed unconverted (1:1) until you add a rate.",
+    "pt": ". Os valores serão exibidos não convertidos (1:1) até que você adicione uma taxa.",
+    "fr": ". Les montants seront affichés non convertis (1:1) jusqu'à ce que vous ajoutiez un taux."
+  },
+  "rates.no-hay-tasas-registradas": {
+    "es": "No hay tasas registradas.",
+    "en": "There are no registered rates.",
+    "pt": "Não há tarifas cadastradas.",
+    "fr": "Il n'y a pas de tarifs enregistrés."
+  },
+  "rates.se-usa-la-tasa-mas-reciente-anterior-a-la-fecha": {
+    "es": "Se usa la tasa más reciente anterior a la fecha de cada movimiento. También puedes introducir la inversa: la app la calcula sola.",
+    "en": "The most recent rate prior to the date of each transaction is used. You can also enter the inverse: the app calculates it on its own.",
+    "pt": "É utilizada a taxa mais recente anterior à data de cada movimento. Você também pode inserir o inverso: o aplicativo calcula por conta própria.",
+    "fr": "Le cours le plus récent avant la date de chaque transaction est utilisé. Vous pouvez également saisir l’inverse : l’application le calcule elle-même."
+  },
+  "rates.solo-se-usa": {
+    "es": "Solo se usa",
+    "en": "It is only used",
+    "pt": "Só é usado",
+    "fr": "Il est uniquement utilisé"
+  },
+  "rates.tasa": {
+    "es": "Tasa",
+    "en": "Rate",
+    "pt": "Avaliar",
+    "fr": "Taux"
+  },
+  "rates.tasa-guardada": {
+    "es": "Tasa guardada",
+    "en": "Saved rate",
+    "pt": "Taxa salva",
+    "fr": "Tarif économisé"
+  },
+  "rates.tasas-registradas": {
+    "es": "Tasas registradas",
+    "en": "Registered rates",
+    "pt": "Taxas registradas",
+    "fr": "Tarifs enregistrés"
+  },
+  "rates.todas-las-monedas-en-uso-tienen-una-tasa-de-conv": {
+    "es": "Todas las monedas en uso tienen una tasa de conversión hacia",
+    "en": "All currencies in use have a conversion rate towards",
+    "pt": "Todas as moedas em uso têm uma taxa de conversão para",
+    "fr": "Toutes les devises utilisées ont un taux de conversion vers"
+  },
+  "rates.todos-los-informes-consolidan-los-importes-en": {
+    "es": "Todos los informes consolidan los importes en",
+    "en": "All reports consolidate amounts into",
+    "pt": "Todos os relatórios consolidam valores em",
+    "fr": "Tous les rapports consolident les montants dans"
+  },
+  "recurringPage.activa": {
+    "es": "Activa",
+    "en": "Active",
+    "pt": "Ativo",
+    "fr": "Actif"
+  },
+  "recurringPage.al-cambiar-la-frecuencia-el-proximo-movimiento-m": {
+    "es": ". Al cambiar la frecuencia, el próximo movimiento mantiene la fecha actual programada.",
+    "en": ". By changing the frequency, the next transaction maintains the current programmed date.",
+    "pt": ". Ao alterar a frequência, o próximo movimento mantém a data atual programada.",
+    "fr": ". En changeant la fréquence, la transaction suivant maintient la date programmée actuelle."
+  },
+  "recurringPage.automatiza-nominas-alquileres-suscripciones-y-tr": {
+    "es": "Automatiza nóminas, alquileres, suscripciones y traspasos periódicos.",
+    "en": "Automate payrolls, rentals, subscriptions and periodic transfers.",
+    "pt": "Automatize folhas de pagamento, aluguéis, assinaturas e transferências periódicas.",
+    "fr": "Automatisez les paies, les locations, les abonnements et les transferts périodiques."
+  },
+  "recurringPage.balance-recurrente": {
+    "es": "Balance recurrente",
+    "en": "Recurring balance",
+    "pt": "Saldo recorrente",
+    "fr": "Solde récurrent"
+  },
+  "recurringPage.beneficiario-descripcion": {
+    "es": "Beneficiario / descripción",
+    "en": "Beneficiary / description",
+    "pt": "Beneficiário/descrição",
+    "fr": "Bénéficiaire / description"
+  },
+  "recurringPage.cada": {
+    "es": "Cada",
+    "en": "Each",
+    "pt": "Cada",
+    "fr": "Chaque"
+  },
+  "recurringPage.conversion-que-se-aplicara-en-cada-movimiento": {
+    "es": "Conversión que se aplicará en cada movimiento.",
+    "en": "Conversion that will be applied in each transaction.",
+    "pt": "Conversão que será aplicada em cada movimento.",
+    "fr": "Conversion qui sera appliquée à chaque transaction."
+  },
+  "recurringPage.crea-reglas-para-tus-gastos-e-ingresos-fijos-cou": {
+    "es": "Crea reglas para tus gastos e ingresos fijos. CountFirst llevará el control de las fechas y podrá registrarlos automáticamente.",
+    "en": "Create rules for your fixed expenses and income. CountFirst will keep track of the dates and can record them automatically.",
+    "pt": "Crie regras para suas despesas e receitas fixas. CountFirst acompanhará as datas e poderá registrá-las automaticamente.",
+    "fr": "Créez des règles pour vos dépenses et revenus fixes. CountFirst gardera une trace des dates et pourra les enregistrer automatiquement."
+  },
+  "recurringPage.crear-recurrencia": {
+    "es": "Crear recurrencia",
+    "en": "Create recurrence",
+    "pt": "Criar recorrência",
+    "fr": "Créer une récurrence"
+  },
+  "recurringPage.cuenta-destino": {
+    "es": "Cuenta destino",
+    "en": "Destination account",
+    "pt": "Conta de destino",
+    "fr": "Compte de destination"
+  },
+  "recurringPage.ej-alquiler": {
+    "es": "Ej. Alquiler",
+    "en": "Ex. Rental",
+    "pt": "Ex. Aluguel",
+    "fr": "Ex. De location"
+  },
+  "recurringPage.ej-inmobiliaria": {
+    "es": "Ej. Inmobiliaria",
+    "en": "Ex. Real Estate",
+    "pt": "Ex. Imobiliária",
+    "fr": "Ex. Immobilier"
+  },
+  "recurringPage.el-importe-debe-ser-mayor-que-cero": {
+    "es": "El importe debe ser mayor que cero.",
+    "en": "The amount must be greater than zero.",
+    "pt": "O valor deve ser maior que zero.",
+    "fr": "Le montant doit être supérieur à zéro."
+  },
+  "recurringPage.eliminar-recurrencia": {
+    "es": "Eliminar recurrencia",
+    "en": "Eliminate recurrence",
+    "pt": "Elimine a recorrência",
+    "fr": "Éliminer la récidive"
+  },
+  "recurringPage.estimado-segun-recurrencias-activas": {
+    "es": "estimado según recurrencias activas",
+    "en": "estimated according to active recurrences",
+    "pt": "estimado de acordo com recorrências ativas",
+    "fr": "estimé en fonction des récidives actives"
+  },
+  "recurringPage.fecha-de-fin": {
+    "es": "Fecha de fin",
+    "en": "End date",
+    "pt": "Data de término",
+    "fr": "Date de fin"
+  },
+  "recurringPage.fecha-de-inicio": {
+    "es": "Fecha de inicio",
+    "en": "Start date",
+    "pt": "Data de início",
+    "fr": "Date de début"
+  },
+  "recurringPage.frecuencia": {
+    "es": "Frecuencia",
+    "en": "Frequency",
+    "pt": "Freqüência",
+    "fr": "Fréquence"
+  },
+  "recurringPage.gasto": {
+    "es": "Gasto",
+    "en": "Spent",
+    "pt": "Gasto",
+    "fr": "Dépensé"
+  },
+  "recurringPage.gastos-mensuales": {
+    "es": "Gastos mensuales",
+    "en": "Monthly expenses",
+    "pt": "Despesas mensais",
+    "fr": "Dépenses mensuelles"
+  },
+  "recurringPage.ingreso": {
+    "es": "Ingreso",
+    "en": "Income",
+    "pt": "Renda",
+    "fr": "Revenu"
+  },
+  "recurringPage.ingresos-menos-gastos": {
+    "es": "ingresos menos gastos",
+    "en": "income minus expenses",
+    "pt": "receitas menos despesas",
+    "fr": "revenus moins dépenses"
+  },
+  "recurringPage.ingresos-mensuales": {
+    "es": "Ingresos mensuales",
+    "en": "Monthly income",
+    "pt": "Renda mensal",
+    "fr": "Revenu mensuel"
+  },
+  "recurringPage.la-fecha-de-fin-no-puede-ser-anterior-al-inicio": {
+    "es": "La fecha de fin no puede ser anterior al inicio.",
+    "en": "The end date cannot be before the start.",
+    "pt": "A data de término não pode ser anterior ao início.",
+    "fr": "La date de fin ne peut pas être antérieure au début."
+  },
+  "recurringPage.la-proxima-fecha-aun-no-ha-llegado": {
+    "es": "La próxima fecha aún no ha llegado.",
+    "en": "The next date has not yet arrived.",
+    "pt": "A próxima data ainda não chegou.",
+    "fr": "La prochaine date n'est pas encore arrivée."
+  },
+  "recurringPage.manual": {
+    "es": "Manual",
+    "en": "Manual",
+    "pt": "Manual",
+    "fr": "Manuel"
+  },
+  "recurringPage.no-hay-movimientos-pendientes": {
+    "es": "No hay movimientos pendientes",
+    "en": "There are no pending transactions",
+    "pt": "Não há movimentos pendentes",
+    "fr": "Il n'y a aucune transaction en attente"
+  },
+  "recurringPage.nominas-alquileres-suscripciones-y-transferencia": {
+    "es": "Nóminas, alquileres, suscripciones y transferencias periódicas.",
+    "en": "Payrolls, rentals, subscriptions and periodic transfers.",
+    "pt": "Folhas de pagamento, aluguéis, assinaturas e transferências periódicas.",
+    "fr": "Paies, locations, abonnements et virements périodiques."
+  },
+  "recurringPage.nueva-recurrencia": {
+    "es": "Nueva recurrencia",
+    "en": "New recurrence",
+    "pt": "Nova recorrência",
+    "fr": "Nouvelle récidive"
+  },
+  "recurringPage.opcional-sin-fecha-se-repite-indefinidamente": {
+    "es": "Opcional. Sin fecha, se repite indefinidamente.",
+    "en": "Optional. Without a date, it repeats itself indefinitely.",
+    "pt": "Opcional. Sem data, repete-se indefinidamente.",
+    "fr": "Facultatif. Sans date, cela se répète indéfiniment."
+  },
+  "recurringPage.pausada": {
+    "es": "Pausada",
+    "en": "Paused",
+    "pt": "Pausado",
+    "fr": "En pause"
+  },
+  "recurringPage.pendiente": {
+    "es": "Pendiente",
+    "en": "Earring",
+    "pt": "Brinco",
+    "fr": "Boucle"
+  },
+  "recurringPage.ponle-un-nombre-a-la-recurrencia": {
+    "es": "Ponle un nombre a la recurrencia.",
+    "en": "Give the recurrence a name.",
+    "pt": "Dê um nome à recorrência.",
+    "fr": "Donnez un nom à la récurrence."
+  },
+  "recurringPage.proximo": {
+    "es": "Próximo:",
+    "en": "Next:",
+    "pt": "Próximo:",
+    "fr": "Prochain :"
+  },
+  "recurringPage.proximo-movimiento-programado": {
+    "es": "Próximo movimiento programado:",
+    "en": "Next scheduled transaction:",
+    "pt": "Próximo movimento programado:",
+    "fr": "Prochaine transaction programmée :"
+  },
+  "recurringPage.recurrencia-actualizada": {
+    "es": "Recurrencia actualizada",
+    "en": "Recurring transaction updated",
+    "pt": "Recorrência atualizada",
+    "fr": "Récurrence mise à jour"
+  },
+  "recurringPage.recurrencia-creada": {
+    "es": "Recurrencia creada",
+    "en": "Recurring transaction created",
+    "pt": "Recorrência criada",
+    "fr": "Récurrence créée"
+  },
+  "recurringPage.recurrencia-eliminada": {
+    "es": "Recurrencia eliminada",
+    "en": "Recurring transaction deleted",
+    "pt": "Recorrência excluída",
+    "fr": "Récurrence supprimée"
+  },
+  "recurringPage.recurrencia-registrada": {
+    "es": "Recurrencia registrada",
+    "en": "Recorded recurrence",
+    "pt": "Recorrência registrada",
+    "fr": "Récidive enregistrée"
+  },
+  "recurringPage.registrar": {
+    "es": "Registrar",
+    "en": "Register",
+    "pt": "Cadastre-se",
+    "fr": "Registre"
+  },
+  "recurringPage.registrar-automaticamente": {
+    "es": "Registrar automáticamente",
+    "en": "Automatically register",
+    "pt": "Cadastre-se automaticamente",
+    "fr": "S'inscrire automatiquement"
+  },
+  "recurringPage.saltar": {
+    "es": "Saltar",
+    "en": "Hop",
+    "pt": "Saltar",
+    "fr": "Houblon"
+  },
+  "recurringPage.selecciona-una-cuenta": {
+    "es": "Selecciona una cuenta.",
+    "en": "Select an account.",
+    "pt": "Selecione uma conta.",
+    "fr": "Sélectionnez un compte."
+  },
+  "recurringPage.selecciona-una-cuenta-de-destino-distinta": {
+    "es": "Selecciona una cuenta de destino distinta.",
+    "en": "Select a different destination account.",
+    "pt": "Selecione uma conta de destino diferente.",
+    "fr": "Sélectionnez un autre compte de destination."
+  },
+  "recurringPage.sin-categoria": {
+    "es": "Sin categoría",
+    "en": "Uncategorized",
+    "pt": "Sem categoria",
+    "fr": "Non classé"
+  },
+  "recurringPage.sin-movimientos-recurrentes": {
+    "es": "Sin movimientos recurrentes",
+    "en": "No recurring transactions",
+    "pt": "Nenhum movimento recorrente",
+    "fr": "Aucune transaction récurrente"
+  },
+  "reports.12-meses": {
+    "es": "12 meses",
+    "en": "12 months",
+    "pt": "12 meses",
+    "fr": "12 mois"
+  },
+  "reports.3-meses": {
+    "es": "3 meses",
+    "en": "3 months",
+    "pt": "3 meses",
+    "fr": "3 mois"
+  },
+  "reports.6-meses": {
+    "es": "6 meses",
+    "en": "6 months",
+    "pt": "6 meses",
+    "fr": "6 mois"
+  },
+  "reports.anade-beneficiarios-a-tus-gastos-para-verlos-aqu": {
+    "es": "Añade beneficiarios a tus gastos para verlos aquí.",
+    "en": "Add beneficiaries to your expenses to see them here.",
+    "pt": "Adicione beneficiários às suas despesas para vê-los aqui.",
+    "fr": "Ajoutez des bénéficiaires à vos dépenses pour les voir ici."
+  },
+  "reports.analiza-tu-flujo-de-caja-categorias-y-evolucion": {
+    "es": "Analiza tu flujo de caja, categorías y evolución del patrimonio.",
+    "en": "Analyze your cash flow, categories and evolution of assets.",
+    "pt": "Analise seu fluxo de caixa, categorias e evolução de ativos.",
+    "fr": "Analysez votre trésorerie, vos catégories et l'évolution de vos actifs."
+  },
+  "reports.detalle-de-gastos": {
+    "es": "Detalle de gastos",
+    "en": "Expense details",
+    "pt": "Detalhes de despesas",
+    "fr": "Détails des dépenses"
+  },
+  "reports.en-el-periodo": {
+    "es": "en el periodo",
+    "en": "in the period",
+    "pt": "no período",
+    "fr": "dans la période"
+  },
+  "reports.este-ano": {
+    "es": "Este año",
+    "en": "This year",
+    "pt": "Este ano",
+    "fr": "Cette année"
+  },
+  "reports.este-mes": {
+    "es": "Este mes",
+    "en": "This month",
+    "pt": "Este mês",
+    "fr": "Ce mois-ci"
+  },
+  "reports.evolucion-del-patrimonio": {
+    "es": "Evolución del patrimonio",
+    "en": "Net worth evolution",
+    "pt": "Evolução do patrimônio",
+    "fr": "Evolution du patrimoine"
+  },
+  "reports.exportar-csv": {
+    "es": "Exportar CSV",
+    "en": "Export CSV",
+    "pt": "Exportar CSV",
+    "fr": "Exporter au format CSV"
+  },
+  "reports.flujo-de-caja": {
+    "es": "Flujo de caja",
+    "en": "Cash flow",
+    "pt": "Fluxo de caixa",
+    "fr": "Des flux de trésorerie"
+  },
+  "reports.gasto-medio": {
+    "es": "Gasto medio:",
+    "en": "Average expense:",
+    "pt": "Despesa média:",
+    "fr": "Dépense moyenne :"
+  },
+  "reports.gastos-por-categoria": {
+    "es": "Gastos por categoría",
+    "en": "Expenses by category",
+    "pt": "Despesas por categoria",
+    "fr": "Dépenses par catégorie"
+  },
+  "reports.informe-exportado": {
+    "es": "Informe exportado",
+    "en": "Exported report",
+    "pt": "Relatório exportado",
+    "fr": "Rapport exporté"
+  },
+  "reports.ingresos-gastos-y-balance-por-mes": {
+    "es": "Ingresos, gastos y balance por mes",
+    "en": "Income, expenses and balance per month",
+    "pt": "Receitas, despesas e saldo por mês",
+    "fr": "Revenus, dépenses et solde par mois"
+  },
+  "reports.ingresos-por-categoria": {
+    "es": "Ingresos por categoría",
+    "en": "Revenue by category",
+    "pt": "Receita por categoria",
+    "fr": "Chiffre d'affaires par catégorie"
+  },
+  "reports.no-hay-datos-en-este-periodo": {
+    "es": "No hay datos en este periodo",
+    "en": "There is no data in this period",
+    "pt": "Não há dados neste período",
+    "fr": "Il n'y a pas de données dans cette période"
+  },
+  "reports.principales-beneficiarios": {
+    "es": "Principales beneficiarios",
+    "en": "Main beneficiaries",
+    "pt": "Principais beneficiários",
+    "fr": "Principaux bénéficiaires"
+  },
+  "reports.registra-movimientos-o-elige-otro-rango-de-fecha": {
+    "es": "Registra movimientos o elige otro rango de fechas para ver tus informes.",
+    "en": "Record transactions or choose another date range to view your reports.",
+    "pt": "Registre movimentos ou escolha outro intervalo de datas para visualizar seus relatórios.",
+    "fr": "Enregistrez les transactions ou choisissez une autre plage de dates pour afficher vos rapports."
+  },
+  "reports.se-ha-descargado-el-csv-de-movimientos-del-perio": {
+    "es": "Se ha descargado el CSV de movimientos del periodo.",
+    "en": "The CSV of transactions for the period has been downloaded.",
+    "pt": "O CSV das movimentações do período foi baixado.",
+    "fr": "Le CSV des transactions de la période a été téléchargé."
+  },
+  "reports.sin-gastos-en-este-periodo": {
+    "es": "Sin gastos en este periodo.",
+    "en": "No expenses in this period.",
+    "pt": "Sem despesas neste período.",
+    "fr": "Aucune dépense pendant cette période."
+  },
+  "reports.sin-ingresos-en-este-periodo": {
+    "es": "Sin ingresos en este periodo.",
+    "en": "No income in this period.",
+    "pt": "Sem rendimentos neste período.",
+    "fr": "Aucun revenu sur cette période."
+  },
+  "reports.tasa-de-ahorro": {
+    "es": "Tasa de ahorro",
+    "en": "Savings rate",
+    "pt": "Taxa de poupança",
+    "fr": "Taux d'épargne"
+  },
+  "reports.valor-de-todas-tus-cuentas-al-cierre-de-cada-mes": {
+    "es": "Valor de todas tus cuentas al cierre de cada mes",
+    "en": "Value of all your accounts at the end of each month",
+    "pt": "Valor de todas as suas contas no final de cada mês",
+    "fr": "Valeur de tous vos comptes à la fin de chaque mois"
+  },
+  "restore.copia-cifrada": {
+    "es": "Copia cifrada",
+    "en": "Encrypted copy",
+    "pt": "Cópia criptografada",
+    "fr": "Copie cryptée"
+  },
+  "restore.descifrar": {
+    "es": "Descifrar",
+    "en": "Decipher",
+    "pt": "Decifrar",
+    "fr": "Déchiffrer"
+  },
+  "restore.elegir-archivo": {
+    "es": "Elegir archivo",
+    "en": "Choose file",
+    "pt": "Escolher arquivo",
+    "fr": "Choisir un fichier"
+  },
+  "restore.esta-accion-no-se-puede-deshacer-exporta-primero": {
+    "es": "Esta acción no se puede deshacer. Exporta primero una copia de los datos actuales si la necesitas.",
+    "en": "This action cannot be undone. Export a copy of the current data first if you need it.",
+    "pt": "Esta ação não pode ser desfeita. Exporte primeiro uma cópia dos dados atuais, se necessário.",
+    "fr": "Cette action ne peut pas être annulée. Exportez d’abord une copie des données actuelles si vous en avez besoin."
+  },
+  "restore.exportado-desde-countfirst-la-restauracion-reemp": {
+    "es": "exportado desde CountFirst. La restauración reemplaza todos los datos actuales.",
+    "en": "exported from CountFirst. The restore replaces all current data.",
+    "pt": "exportado de CountFirst. A restauração substitui todos os dados atuais.",
+    "fr": "exporté depuis CountFirst. La restauration remplace toutes les données actuelles."
+  },
+  "restore.introduce-la-contrasena-maestra-con-la-que-se-cr": {
+    "es": "Introduce la contraseña maestra con la que se creó esta copia.",
+    "en": "Enter the master password with which this copy was created.",
+    "pt": "Digite a senha mestra com a qual esta cópia foi criada.",
+    "fr": "Saisissez le mot de passe principal avec lequel cette copie a été créée."
+  },
+  "restore.json": {
+    "es": ".json",
+    "en": ".json",
+    "pt": ".json",
+    "fr": ".json"
+  },
+  "restore.la-copia-esta-cifrada-se-restaurara-manteniendo": {
+    "es": "La copia está cifrada: se restaurará manteniendo el cifrado y su contraseña maestra.",
+    "en": "The copy is encrypted: it will be restored keeping the encryption and your master password.",
+    "pt": "A cópia está criptografada: ela será restaurada mantendo a criptografia e sua senha mestra.",
+    "fr": "La copie est cryptée : elle sera restaurée en gardant le chiffrement et votre mot de passe maître."
+  },
+  "restore.los-datos-actuales-se-reemplazaran-por": {
+    "es": ". Los datos actuales se reemplazarán por:",
+    "en": ". The current data will be replaced by:",
+    "pt": ". Os dados atuais serão substituídos por:",
+    "fr": ". Les données actuelles seront remplacées par :"
+  },
+  "restore.reemplazar-datos": {
+    "es": "Reemplazar datos",
+    "en": "Replace data",
+    "pt": "Substituir dados",
+    "fr": "Remplacer les données"
+  },
+  "restore.restaurar-copia-de-seguridad": {
+    "es": "Restaurar copia de seguridad",
+    "en": "Restore backup",
+    "pt": "Restaurar cópia de segurança",
+    "fr": "Restaurer la sauvegarde"
+  },
+  "restore.selecciona-un-archivo": {
+    "es": "Selecciona un archivo",
+    "en": "Select a file",
+    "pt": "Selecione um arquivo",
+    "fr": "Sélectionnez un fichier"
+  },
+  "restore.tambien-puedes-restaurar-la-copia-automatica-que": {
+    "es": "También puedes restaurar la copia automática que CountFirst escribe en disco.",
+    "en": "You can also restore the automatic copy that CountFirst writes to disk.",
+    "pt": "Você também pode restaurar a cópia automática que CountFirst grava no disco.",
+    "fr": "Vous pouvez également restaurer la copie automatique que CountFirst écrit sur le disque."
+  },
+  "restore.todos-los-datos-se-han-reemplazado": {
+    "es": "Todos los datos se han reemplazado.",
+    "en": "All data has been replaced.",
+    "pt": "Todos os dados foram substituídos.",
+    "fr": "Toutes les données ont été remplacées."
+  },
+  "restore.vas-a-restaurar": {
+    "es": "Vas a restaurar",
+    "en": "You are going to restore",
+    "pt": "Você vai restaurar",
+    "fr": "Vous allez restaurer"
+  },
+  "security.activar-cifrado": {
+    "es": "Activar cifrado",
+    "en": "Enable encryption",
+    "pt": "Habilitar criptografia",
+    "fr": "Activer le chiffrement"
+  },
+  "security.aes-256-gcm": {
+    "es": "AES-256-GCM",
+    "en": "AES-256-GCM",
+    "pt": "AES-256-GCM",
+    "fr": "AES-256-GCM"
+  },
+  "security.al-bloquear-la-aplicacion-la-clave-se-borra-de-l": {
+    "es": "Al bloquear la aplicación, la clave se borra de la memoria y la sesión se cierra.",
+    "en": "When you lock the app, the key is erased from memory and the session is logged out.",
+    "pt": "Ao bloquear o aplicativo, a chave é apagada da memória e a sessão é encerrada.",
+    "fr": "Lorsque vous verrouillez l'application, la clé est effacée de la mémoire et la session est déconnectée."
+  },
+  "security.bloquear-ahora": {
+    "es": "Bloquear ahora",
+    "en": "Block now",
+    "pt": "Bloquear agora",
+    "fr": "Bloquer maintenant"
+  },
+  "security.cambiar-contrasena": {
+    "es": "Cambiar contraseña",
+    "en": "Change password",
+    "pt": "Alterar a senha",
+    "fr": "Changer le mot de passe"
+  },
+  "security.clave-solo-en-memoria": {
+    "es": "Clave solo en memoria",
+    "en": "Memory-only key",
+    "pt": "Chave somente de memória",
+    "fr": "Clé mémoire uniquement"
+  },
+  "security.como-funciona": {
+    "es": "Cómo funciona",
+    "en": "How it works",
+    "pt": "Como funciona",
+    "fr": "Comment ça marche"
+  },
+  "security.contrasena-actual": {
+    "es": "Contraseña actual",
+    "en": "Current password",
+    "pt": "Senha atual",
+    "fr": "Mot de passe actuel"
+  },
+  "security.desactivar-cifrado": {
+    "es": "Desactivar cifrado",
+    "en": "Disable encryption",
+    "pt": "Desativar criptografia",
+    "fr": "Désactiver le chiffrement"
+  },
+  "security.el-cifrado-protege-el-almacen-local-las-copias-d": {
+    "es": "El cifrado protege el almacén local; las copias de seguridad JSON no cifradas debes custodiarlas tú.",
+    "en": "Encryption protects the local store; unencrypted JSON backups must be kept by you.",
+    "pt": "A criptografia protege o armazenamento local; backups JSON não criptografados devem ser mantidos por você.",
+    "fr": "Le chiffrement protège le magasin local ; les sauvegardes JSON non chiffrées doivent être conservées par vous."
+  },
+  "security.elige-una-contrasena-que-puedas-recordar": {
+    "es": "Elige una contraseña que puedas recordar.",
+    "en": "Choose a password that you can remember.",
+    "pt": "Escolha uma senha que você possa lembrar.",
+    "fr": "Choisissez un mot de passe dont vous vous souviendrez."
+  },
+  "security.exporta-una-copia-de-seguridad-antes-de-cambiar": {
+    "es": "Exporta una copia de seguridad antes de cambiar o desactivar el cifrado, por seguridad.",
+    "en": "Export a backup before changing or disabling encryption, for security.",
+    "pt": "Exporte um backup antes de alterar ou desabilitar a criptografia, por segurança.",
+    "fr": "Exportez une sauvegarde avant de modifier ou de désactiver le chiffrement, pour des raisons de sécurité."
+  },
+  "security.la-contrasena-debe-tener-al-menos-8-caracteres": {
+    "es": "La contraseña debe tener al menos 8 caracteres.",
+    "en": "The password must be at least 8 characters.",
+    "pt": "A senha deve ter pelo menos 8 caracteres.",
+    "fr": "Le mot de passe doit comporter au moins 8 caractères."
+  },
+  "security.la-contrasena-nunca-se-guarda-se-deriva-una-clav": {
+    "es": "La contraseña nunca se guarda: se deriva una clave AES con PBKDF2 y sal aleatoria.",
+    "en": "The password is never saved: an AES key is derived with PBKDF2 and random salt.",
+    "pt": "A senha nunca é salva: uma chave AES é derivada com PBKDF2 e salt aleatório.",
+    "fr": "Le mot de passe n'est jamais enregistré : une clé AES est dérivée avec PBKDF2 et du sel aléatoire."
+  },
+  "security.las-contrasenas-no-coinciden": {
+    "es": "Las contraseñas no coinciden.",
+    "en": "Passwords do not match.",
+    "pt": "As senhas não coincidem.",
+    "fr": "Les mots de passe ne correspondent pas."
+  },
+  "security.los-datos-se-guardaran-sin-cifrar-en-este-navega": {
+    "es": "Los datos se guardarán sin cifrar en este navegador. Confirma tu contraseña actual.",
+    "en": "Data will be saved unencrypted in this browser. Confirm your current password.",
+    "pt": "Os dados serão salvos sem criptografia neste navegador. Confirme sua senha atual.",
+    "fr": "Les données seront enregistrées en clair dans ce navigateur. Confirmez votre mot de passe actuel."
+  },
+  "security.los-datos-se-vuelven-a-cifrar-con-la-nueva-contr": {
+    "es": "Los datos se vuelven a cifrar con la nueva contraseña.",
+    "en": "The data is re-encrypted with the new password.",
+    "pt": "Os dados são criptografados novamente com a nova senha.",
+    "fr": "Les données sont rechiffrées avec le nouveau mot de passe."
+  },
+  "security.minimo-8-caracteres": {
+    "es": "Mínimo 8 caracteres",
+    "en": "Minimum 8 characters",
+    "pt": "Mínimo 8 caracteres",
+    "fr": "Minimum 8 caractères"
+  },
+  "security.no-se-puede-recuperar": {
+    "es": "No se puede recuperar",
+    "en": "cannot be recovered",
+    "pt": "não pode ser recuperado",
+    "fr": "ne peut pas être récupéré"
+  },
+  "security.nueva-contrasena": {
+    "es": "Nueva contraseña",
+    "en": "New password",
+    "pt": "Nova Senha",
+    "fr": "Nouveau mot de passe"
+  },
+  "security.pbkdf2-sha256-310-000-iteraciones": {
+    "es": "PBKDF2-SHA256 · 310.000 iteraciones",
+    "en": "PBKDF2-SHA256 · 310,000 iterations",
+    "pt": "PBKDF2-SHA256 · 310.000 iterações",
+    "fr": "PBKDF2-SHA256 · 310 000 itérations"
+  },
+  "security.repetir-contrasena": {
+    "es": "Repetir contraseña",
+    "en": "Repeat password",
+    "pt": "Repetir senha",
+    "fr": "Répéter le mot de passe"
+  },
+  "security.repite-la-contrasena": {
+    "es": "Repite la contraseña",
+    "en": "Repeat the password",
+    "pt": "Repita a senha",
+    "fr": "Répétez le mot de passe"
+  },
+  "security.si-la-olvidas-tendras-que-borrar-los-datos-cifra": {
+    "es": ": si la olvidas, tendrás que borrar los datos cifrados.",
+    "en": ": If you forget it, you will have to delete the encrypted data.",
+    "pt": ": Se você esquecer, terá que excluir os dados criptografados.",
+    "fr": ": Si vous l'oubliez, vous devrez supprimer les données cryptées."
+  },
+  "settingsPage.cifrado-con-contrasena-maestra": {
+    "es": "Cifrado con contraseña maestra.",
+    "en": "Encryption with master password.",
+    "pt": "Criptografia com senha mestra.",
+    "fr": "Chiffrement avec mot de passe maître."
+  },
+  "settingsPage.clasifica-movimientos-de-forma-transversal": {
+    "es": "Clasifica movimientos de forma transversal.",
+    "en": "Classifies transactions transversally.",
+    "pt": "Classifica os movimentos transversalmente.",
+    "fr": "Classifie les transactions transversalement."
+  },
+  "settingsPage.configura-countfirst-a-tu-medida-todo-se-guarda": {
+    "es": "Configura CountFirst a tu medida. Todo se guarda en este dispositivo.",
+    "en": "Configure CountFirst to suit you. Everything is saved on this device.",
+    "pt": "Configure o CountFirst de acordo com você. Tudo é salvo neste dispositivo.",
+    "fr": "Configurez CountFirst à votre convenance. Tout est enregistré sur cet appareil."
+  },
+  "settingsPage.copias-de-seguridad-csv-y-reinicio": {
+    "es": "Copias de seguridad, CSV y reinicio.",
+    "en": "Backups, CSV and reset.",
+    "pt": "Backups, CSV e redefinição.",
+    "fr": "Sauvegardes, CSV et réinitialisation."
+  },
+  "settingsPage.divisas": {
+    "es": "Divisas",
+    "en": "Foreign exchange",
+    "pt": "Câmbio",
+    "fr": "Change"
+  },
+  "settingsPage.general": {
+    "es": "General",
+    "en": "General",
+    "pt": "Em geral",
+    "fr": "Général"
+  },
+  "settingsPage.moneda-base-formato-regional-y-tema": {
+    "es": "Moneda base, formato regional y tema.",
+    "en": "Base currency, regional format and theme.",
+    "pt": "Moeda base, formato regional e tema.",
+    "fr": "Devise de base, format régional et thème."
+  },
+  "settingsPage.organiza-ingresos-y-gastos-con-subcategorias": {
+    "es": "Organiza ingresos y gastos con subcategorías.",
+    "en": "Organize income and expenses with subcategories.",
+    "pt": "Organize receitas e despesas com subcategorias.",
+    "fr": "Organisez les revenus et les dépenses avec des sous-catégories."
+  },
+  "settingsPage.seguridad": {
+    "es": "Seguridad",
+    "en": "Security",
+    "pt": "Segurança",
+    "fr": "Sécurité"
+  },
+  "settingsPage.tasas-de-cambio-para-consolidar-monedas": {
+    "es": "Tasas de cambio para consolidar monedas.",
+    "en": "Exchange rates to consolidate currencies.",
+    "pt": "Taxas de câmbio para consolidar moedas.",
+    "fr": "Taux de change pour consolider les devises."
+  },
+  "shell.abrir-menu": {
+    "es": "Abrir menú",
+    "en": "Open menu",
+    "pt": "Abrir menu",
+    "fr": "Ouvrir le menu"
+  },
+  "shell.bloquear": {
+    "es": "Bloquear",
+    "en": "Block",
+    "pt": "Bloquear",
+    "fr": "Bloc"
+  },
+  "shell.bloquear-la-aplicacion": {
+    "es": "Bloquear la aplicación",
+    "en": "Lock the app",
+    "pt": "Bloqueie o aplicativo",
+    "fr": "Verrouiller l'application"
+  },
+  "shell.cambiar-tema": {
+    "es": "Cambiar tema",
+    "en": "change theme",
+    "pt": "mudar tema",
+    "fr": "changer de thème"
+  },
+  "shell.cerrar-menu": {
+    "es": "Cerrar menú",
+    "en": "Close menu",
+    "pt": "Fechar menu",
+    "fr": "Fermer le menu"
+  },
+  "shell.nuevo-movimiento": {
+    "es": "Nuevo movimiento",
+    "en": "New transaction",
+    "pt": "Novo movimento",
+    "fr": "Nouvelle transaction"
+  },
+  "shell.nuevo-movimiento-n": {
+    "es": "Nuevo movimiento (N)",
+    "en": "New move (N)",
+    "pt": "Novo movimento (N)",
+    "fr": "Nouveau coup (N)"
+  },
+  "shell.tus-datos-viven-en-este-navegador-nada-se-envia": {
+    "es": "Tus datos viven en este navegador. Nada se envía a ningún servidor.",
+    "en": "Your data lives in this browser. Nothing is sent to any server.",
+    "pt": "Seus dados residem neste navegador. Nada é enviado para nenhum servidor.",
+    "fr": "Vos données résident dans ce navigateur. Rien n'est envoyé à un serveur."
+  },
+  "tags.clasifica-movimientos-con-etiquetas-transversale": {
+    "es": "Clasifica movimientos con etiquetas transversales como “vacaciones” o “trabajo”.",
+    "en": "It classifies transactions with cross-cutting labels such as “vacation” or “work.”",
+    "pt": "Classifica os movimentos com rótulos transversais como “férias” ou “trabalho”.",
+    "fr": "Il classe les transactions avec des étiquettes transversales telles que « vacances » ou « travail »."
+  },
+  "tags.editar-etiqueta": {
+    "es": "Editar etiqueta",
+    "en": "Edit tag",
+    "pt": "Editar etiqueta",
+    "fr": "Modifier la balise"
+  },
+  "tags.ej-trabajo": {
+    "es": "Ej. Trabajo",
+    "en": "Ex. Work",
+    "pt": "Ex. Trabalhar",
+    "fr": "Ex. Travail"
+  },
+  "tags.eliminar-etiqueta": {
+    "es": "Eliminar etiqueta",
+    "en": "Delete tag",
+    "pt": "Excluir etiqueta",
+    "fr": "Supprimer la balise"
+  },
+  "tags.etiqueta-actualizada": {
+    "es": "Etiqueta actualizada",
+    "en": "Updated label",
+    "pt": "Etiqueta atualizada",
+    "fr": "Étiquette mise à jour"
+  },
+  "tags.etiqueta-creada": {
+    "es": "Etiqueta creada",
+    "en": "Label created",
+    "pt": "Etiqueta criada",
+    "fr": "Étiquette créée"
+  },
+  "tags.etiqueta-eliminada": {
+    "es": "Etiqueta eliminada",
+    "en": "Tag removed",
+    "pt": "Etiqueta removida",
+    "fr": "Balise supprimée"
+  },
+  "tags.la-etiqueta": {
+    "es": "La etiqueta",
+    "en": "The label",
+    "pt": "O rótulo",
+    "fr": "L'étiquette"
+  },
+  "tags.nueva-etiqueta": {
+    "es": "Nueva etiqueta",
+    "en": "New label",
+    "pt": "Novo rótulo",
+    "fr": "Nouvelle étiquette"
+  },
+  "tags.ponle-un-nombre-a-la-etiqueta": {
+    "es": "Ponle un nombre a la etiqueta.",
+    "en": "Give the label a name.",
+    "pt": "Dê um nome ao rótulo.",
+    "fr": "Donnez un nom à l'étiquette."
+  },
+  "tags.se-quitara-de-todos-los-movimientos-los-movimien": {
+    "es": "se quitará de todos los movimientos. Los movimientos no se eliminarán.",
+    "en": "will be removed from all transactions. Transactions will not be deleted.",
+    "pt": "será removido de todos os movimentos. Os movimentos não serão excluídos.",
+    "fr": "sera retiré de tous les transactions. Les transactions ne seront pas supprimés."
+  },
+  "tags.todavia-no-hay-etiquetas": {
+    "es": "Todavía no hay etiquetas.",
+    "en": "There are no labels yet.",
+    "pt": "Ainda não há rótulos.",
+    "fr": "Il n'y a pas encore d'étiquettes."
+  },
+  "tags.ya-existe-una-etiqueta-con-ese-nombre": {
+    "es": "Ya existe una etiqueta con ese nombre.",
+    "en": "There is already a tag with that name.",
+    "pt": "Já existe uma tag com esse nome.",
+    "fr": "Il existe déjà une balise portant ce nom."
+  },
+  "transfer.cuenta-origen": {
+    "es": "Cuenta origen",
+    "en": "Origin account",
+    "pt": "Conta de origem",
+    "fr": "Compte d'origine"
+  },
+  "transfer.el-importe-recibido-debe-ser-mayor-que-cero": {
+    "es": "El importe recibido debe ser mayor que cero.",
+    "en": "The amount received must be greater than zero.",
+    "pt": "O valor recebido deve ser maior que zero.",
+    "fr": "Le montant reçu doit être supérieur à zéro."
+  },
+  "transfer.la-comision-no-puede-ser-negativa": {
+    "es": "La comisión no puede ser negativa.",
+    "en": "The commission cannot be negative.",
+    "pt": "A comissão não pode ser negativa.",
+    "fr": "La commission ne peut pas être négative."
+  },
+  "transfer.las-cuentas-de-origen-y-destino-deben-ser-distin": {
+    "es": "Las cuentas de origen y destino deben ser distintas.",
+    "en": "The source and destination accounts must be different.",
+    "pt": "As contas de origem e de destino devem ser diferentes.",
+    "fr": "Les comptes source et destination doivent être différents."
+  },
+  "transfer.motivo-de-la-transferencia": {
+    "es": "Motivo de la transferencia…",
+    "en": "Reason for transfer…",
+    "pt": "Motivo da transferência…",
+    "fr": "Raison du transfert…"
+  },
+  "transfer.mueve-dinero-entre-tus-cuentas-sin-afectar-a-tus": {
+    "es": "Mueve dinero entre tus cuentas sin afectar a tus ingresos o gastos.",
+    "en": "Move money between your accounts without affecting your income or expenses.",
+    "pt": "Mova dinheiro entre suas contas sem afetar suas receitas ou despesas.",
+    "fr": "Déplacez de l'argent entre vos comptes sans affecter vos revenus ou vos dépenses."
+  },
+  "transfer.necesitas-al-menos-dos-cuentas-para-hacer-una-tr": {
+    "es": "Necesitas al menos dos cuentas para hacer una transferencia.",
+    "en": "You need at least two accounts to make a transfer.",
+    "pt": "Você precisa de pelo menos duas contas para fazer uma transferência.",
+    "fr": "Vous avez besoin d'au moins deux comptes pour effectuer un virement."
+  },
+  "transfer.opcional-se-descuenta-del-origen": {
+    "es": "Opcional, se descuenta del origen.",
+    "en": "Optional, it is deducted from the origin.",
+    "pt": "Opcional, é descontado da origem.",
+    "fr": "Facultatif, il est déduit de l'origine."
+  },
+  "transfer.saldos-estimados-despues-de-la-transferencia": {
+    "es": "Saldos estimados después de la transferencia",
+    "en": "Estimated balances after transfer",
+    "pt": "Saldos estimados após transferência",
+    "fr": "Soldes estimés après transfert"
+  },
+  "transfer.selecciona-las-cuentas-de-origen-y-destino": {
+    "es": "Selecciona las cuentas de origen y destino.",
+    "en": "Select the source and destination accounts.",
+    "pt": "Selecione as contas de origem e destino.",
+    "fr": "Sélectionnez les comptes source et de destination."
+  },
+  "tx.balance": {
+    "es": "Balance",
+    "en": "Balance",
+    "pt": "Saldo",
+    "fr": "Solde"
+  },
+  "tx.buscar-por-comercio-nota-categoria": {
+    "es": "Buscar por comercio, nota, categoría…",
+    "en": "Search by business, note, category...",
+    "pt": "Pesquise por empresa, nota, categoria...",
+    "fr": "Recherche par entreprise, note, catégorie..."
+  },
+  "tx.calendario": {
+    "es": "Calendario",
+    "en": "Calendar",
+    "pt": "Calendário",
+    "fr": "Calendrier"
+  },
+  "tx.cargar-mas": {
+    "es": "Cargar más (",
+    "en": "Load more (",
+    "pt": "Carregue mais (",
+    "fr": "Charger plus ("
+  },
+  "tx.esta-accion-no-se-puede-deshacer": {
+    "es": ". Esta acción no se puede deshacer.",
+    "en": ". This action cannot be undone.",
+    "pt": ". Esta ação não pode ser desfeita.",
+    "fr": ". Cette action ne peut pas être annulée."
+  },
+  "tx.etiqueta": {
+    "es": "Etiqueta",
+    "en": "Label",
+    "pt": "Rótulo",
+    "fr": "Étiquette"
+  },
+  "tx.filtros": {
+    "es": "Filtros",
+    "en": "Filters",
+    "pt": "Filtros",
+    "fr": "Filtres"
+  },
+  "tx.limpiar-filtros": {
+    "es": "Limpiar filtros",
+    "en": "Clean filters",
+    "pt": "Filtros limpos",
+    "fr": "Nettoyer les filtres"
+  },
+  "tx.lista": {
+    "es": "Lista",
+    "en": "List",
+    "pt": "Lista",
+    "fr": "Liste"
+  },
+  "tx.mes-anterior": {
+    "es": "Mes anterior",
+    "en": "Previous month",
+    "pt": "Mês anterior",
+    "fr": "Mois précédent"
+  },
+  "tx.mes-siguiente": {
+    "es": "Mes siguiente",
+    "en": "Next month",
+    "pt": "Próximo mês",
+    "fr": "Mois prochain"
+  },
+  "tx.mov": {
+    "es": "mov.",
+    "en": "mov.",
+    "pt": "movimento.",
+    "fr": "déménager."
+  },
+  "tx.no-hay-movimientos": {
+    "es": "No hay movimientos",
+    "en": "There are no transactions",
+    "pt": "Não há movimentos",
+    "fr": "Il n'y a aucune transaction"
+  },
+  "tx.restantes": {
+    "es": "restantes)",
+    "en": "remaining)",
+    "pt": "restante)",
+    "fr": "restant)"
+  },
+  "tx.se-eliminara": {
+    "es": "Se eliminará",
+    "en": "will be removed",
+    "pt": "será removido",
+    "fr": "sera supprimé"
+  },
+  "tx.se-eliminaran-los-dos-apuntes-de-la-transferenci": {
+    "es": "Se eliminarán los dos apuntes de la transferencia en ambas cuentas.",
+    "en": "The two notes of the transfer in both accounts will be deleted.",
+    "pt": "As duas notas da transferência em ambas as contas serão excluídas.",
+    "fr": "Les deux notes du virement dans les deux comptes seront supprimées."
+  },
+  "tx.todas": {
+    "es": "Todas",
+    "en": "All",
+    "pt": "Todos",
+    "fr": "Tous"
+  },
+  "tx.todas-las-cuentas": {
+    "es": "Todas las cuentas",
+    "en": "All accounts",
+    "pt": "Todas as contas",
+    "fr": "Tous les comptes"
+  },
+  "tx.todo-el-historial": {
+    "es": "Todo el historial",
+    "en": "All history",
+    "pt": "Toda a histórico",
+    "fr": "Toute l'historique"
+  },
+  "tx.transferir": {
+    "es": "Transferir",
+    "en": "Transfer",
+    "pt": "Transferir",
+    "fr": "Transfert"
+  },
+  "txform.beneficiario-comercio": {
+    "es": "Beneficiario / Comercio",
+    "en": "Beneficiary / Trade",
+    "pt": "Beneficiário / Comércio",
+    "fr": "Bénéficiaire / Commerce"
+  },
+  "txform.detalles-opcionales": {
+    "es": "Detalles opcionales…",
+    "en": "Optional details…",
+    "pt": "Detalhes opcionais…",
+    "fr": "Détails facultatifs…"
+  },
+  "txform.ej-supermercado": {
+    "es": "Ej. Supermercado",
+    "en": "Ex. Supermarket",
+    "pt": "Ex. Supermercado",
+    "fr": "Ex. Supermarché"
+  },
+  "txform.movimiento-actualizado": {
+    "es": "Movimiento actualizado",
+    "en": "Transaction updated",
+    "pt": "Movimento atualizado",
+    "fr": "Transaction mise à jour"
+  },
+  "txform.necesitas-crear-una-cuenta-antes-de-registrar-mo": {
+    "es": "Necesitas crear una cuenta antes de registrar movimientos.",
+    "en": "You need to create an account before registering transactions.",
+    "pt": "Você precisa criar uma conta antes de registrar movimentos.",
+    "fr": "Vous devez créer un compte avant d'enregistrer des transactions."
+  },
+  "txform.selecciona-cuenta": {
+    "es": "Selecciona cuenta",
+    "en": "Select account",
+    "pt": "Selecione a conta",
+    "fr": "Sélectionnez un compte"
+  },
+  "txform.selecciona-una-fecha": {
+    "es": "Selecciona una fecha.",
+    "en": "Select a date.",
+    "pt": "Selecione uma data.",
+    "fr": "Sélectionnez une date."
+  },
+  "ui.cerrar-aviso": {
+    "es": "Cerrar aviso",
+    "en": "Close notice",
+    "pt": "Aviso de encerramento",
+    "fr": "Fermer l'avis"
+  },
+  "ui.limpiar-busqueda": {
+    "es": "Limpiar búsqueda",
+    "en": "Clear search",
+    "pt": "Limpar pesquisa",
+    "fr": "Effacer la recherche"
+  },
+  "dash.crea-tu-primera-cuenta": {
+    "es": "Crea tu primera cuenta",
+    "en": "Create your first account",
+    "pt": "Crie sua primeira conta",
+    "fr": "Créez votre premier compte"
+  },
+  "dash.registra-un-movimiento": {
+    "es": "Registra un movimiento",
+    "en": "Register a transaction",
+    "pt": "Registrar um movimento",
+    "fr": "Enregistrer une transaction"
+  },
+  "dash.define-un-presupuesto": {
+    "es": "Define un presupuesto",
+    "en": "Define a budget",
+    "pt": "Defina um orçamento",
+    "fr": "Définir un budget"
+  },
+  "dash.activa-el-cifrado": {
+    "es": "Activa el cifrado",
+    "en": "Activate encryption",
+    "pt": "Ativar criptografia",
+    "fr": "Activer le chiffrement"
+  },
+  "dash.movimiento-registrado": {
+    "es": "Movimiento registrado",
+    "en": "Transaction recorded",
+    "pt": "Movimento registado",
+    "fr": "Transaction enregistrée"
+  },
+  "dash.tu-resumen-de": {
+    "es": "Tu resumen de",
+    "en": "Your summary for",
+    "pt": "O seu resumo de",
+    "fr": "Votre résumé de"
+  },
+  "dash.todos-los-importes-en": {
+    "es": "· Todos los importes en",
+    "en": "· All amounts in",
+    "pt": "· Todos os valores em",
+    "fr": "· Tous les montants en"
+  },
+  "dash.transferir": {
+    "es": "Transferir",
+    "en": "Transfer",
+    "pt": "Transferir",
+    "fr": "Transfert"
+  },
+  "dash.nuevo-movimiento": {
+    "es": "Nuevo movimiento",
+    "en": "New transaction",
+    "pt": "Novo movimento",
+    "fr": "Nouvelle transaction"
+  },
+  "dash.de-registrar": {
+    "es": "de registrar",
+    "en": "to register",
+    "pt": "registrar",
+    "fr": "s'inscrire"
+  },
+  "dash.ver-todos": {
+    "es": "Ver todos",
+    "en": "See all",
+    "pt": "Ver tudo",
+    "fr": "Voir tout"
+  },
+  "dash.patrimonio-neto": {
+    "es": "Patrimonio neto",
+    "en": "Net worth",
+    "pt": "Patrimônio líquido",
+    "fr": "Patrimoine net"
+  },
+  "dash.ingresos-del-mes": {
+    "es": "Ingresos del mes",
+    "en": "Income for the month",
+    "pt": "Renda do mês",
+    "fr": "Revenu du mois"
+  },
+  "dash.gastos-del-mes": {
+    "es": "Gastos del mes",
+    "en": "Expenses of the month",
+    "pt": "Despesas do mês",
+    "fr": "Dépenses du mois"
+  },
+  "dash.ahorro-del-mes": {
+    "es": "Ahorro del mes",
+    "en": "Savings of the month",
+    "pt": "Economia do mês",
+    "fr": "Les économies du mois"
+  },
+  "dash.primeros-pasos": {
+    "es": "Primeros pasos",
+    "en": "First steps",
+    "pt": "Primeiros passos",
+    "fr": "Premiers pas"
+  },
+  "dash.evolucion-del-patrimonio": {
+    "es": "Evolución del patrimonio",
+    "en": "Net worth evolution",
+    "pt": "Evolução do patrimônio",
+    "fr": "Évolution du patrimoine"
+  },
+  "dash.ultimos-6-meses-en": {
+    "es": "Últimos 6 meses en",
+    "en": "Last 6 months in",
+    "pt": "Últimos 6 meses em",
+    "fr": "Les 6 derniers mois"
+  },
+  "dash.este-mes": {
+    "es": "este mes",
+    "en": "this month",
+    "pt": "este mês",
+    "fr": "ce mois-ci"
+  },
+  "dash.gestionar": {
+    "es": "Gestionar",
+    "en": "Manage",
+    "pt": "Gerenciar",
+    "fr": "Gérer"
+  },
+  "dash.sin-presupuestos-este-mes": {
+    "es": "Sin presupuestos este mes",
+    "en": "No budgets this month",
+    "pt": "Sem orçamentos este mês",
+    "fr": "Pas de budget ce mois-ci"
+  },
+  "dash.crear-presupuesto": {
+    "es": "Crear presupuesto",
+    "en": "Create budget",
+    "pt": "Criar orçamento",
+    "fr": "Créer un budget"
+  },
+  "dash.ultimos-movimientos": {
+    "es": "Últimos movimientos",
+    "en": "Last moves",
+    "pt": "Últimos movimentos",
+    "fr": "Dernières transactions"
+  },
+  "dash.todavia-no-hay-movimientos": {
+    "es": "Todavía no hay movimientos",
+    "en": "Still no transactions",
+    "pt": "Ainda sem movimentos",
+    "fr": "Toujours aucune transaction"
+  },
+  "dash.anade-tu-primer-ingreso-o-gasto-y-veras-aqui-el": {
+    "es": "Añade tu primer ingreso o gasto y verás aquí el resumen.",
+    "en": "Add your first income or expense and you will see the summary here.",
+    "pt": "Adicione sua primeira receita ou despesa e você verá o resumo aqui.",
+    "fr": "Ajoutez votre premier revenu ou dépense et vous verrez le résumé ici."
+  },
+  "dash.proximos-recurrentes": {
+    "es": "Próximos recurrentes",
+    "en": "Upcoming recurring",
+    "pt": "Recorrências próximas",
+    "fr": "Prochaines récurrences"
+  },
+  "dash.configura-suscripciones-o-nominas-para-automatiz": {
+    "es": "Configura suscripciones o nóminas para automatizar tus finanzas.",
+    "en": "Set up subscriptions or payroll to automate your finances.",
+    "pt": "Configure assinaturas ou folha de pagamento para automatizar suas finanças.",
+    "fr": "Configurez des abonnements ou une paie pour automatiser vos finances."
+  },
+  "dash.metas-de-ahorro": {
+    "es": "Metas de ahorro",
+    "en": "Savings goals",
+    "pt": "Metas de poupança",
+    "fr": "Objectifs d'épargne"
+  },
+  "dash.ver-todas": {
+    "es": "Ver todas",
+    "en": "See all",
+    "pt": "Ver tudo",
+    "fr": "Voir tout"
+  },
+  "dash.define-un-objetivo-y-sigue-tu-progreso-mes-a-mes": {
+    "es": "Define un objetivo y sigue tu progreso mes a mes.",
+    "en": "Define a goal and track your progress month by month.",
+    "pt": "Defina uma meta e acompanhe seu progresso mês a mês.",
+    "fr": "Définissez un objectif et suivez vos progrès mois par mois."
+  },
+  "dash.tus-cuentas": {
+    "es": "Tus cuentas",
+    "en": "Your accounts",
+    "pt": "Suas contas",
+    "fr": "Vos comptes"
+  },
+  "dash.ver-cuentas": {
+    "es": "Ver cuentas",
+    "en": "View accounts",
+    "pt": "Ver contas",
+    "fr": "Afficher les comptes"
+  },
+  "dash.empieza-creando-una-cuenta": {
+    "es": "Empieza creando una cuenta",
+    "en": "Get started by creating an account",
+    "pt": "Comece criando uma conta",
+    "fr": "Commencez par créer un compte"
+  },
+  "dash.cuentas-bancarias-efectivo-tarjetas-o-inversion": {
+    "es": "Cuentas bancarias, efectivo, tarjetas o inversión: todo en un mismo panel.",
+    "en": "Bank accounts, cash, cards or investments: all in one panel.",
+    "pt": "Contas bancárias, dinheiro, cartões ou investimentos: tudo em um só painel.",
+    "fr": "Comptes bancaires, espèces, cartes ou investissements : le tout dans un seul panneau."
+  },
+  "dash.ir-a-cuentas": {
+    "es": "Ir a cuentas",
+    "en": "Go to accounts",
+    "pt": "Ir para contas",
+    "fr": "Aller aux comptes"
+  },
+  "app.ha-ocurrido-un-error-inesperado-al-leer-el-almac": {
+    "es": "Ha ocurrido un error inesperado al leer el almacenamiento local.",
+    "en": "An unexpected error occurred while reading local storage.",
+    "pt": "Ocorreu um erro inesperado ao ler o armazenamento local.",
+    "fr": "Une erreur inattendue s'est produite lors de la lecture du stockage local."
+  },
+  "lock.hemos-encontrado-una-copia-de-seguridad-cifrada": {
+    "es": "Hemos encontrado una copia de seguridad cifrada. Introduce su contraseña para restaurarla.",
+    "en": "We have found an encrypted backup. Enter your password to reset it.",
+    "pt": "Encontramos um backup criptografado. Digite sua senha para redefini-la.",
+    "fr": "Nous avons trouvé une sauvegarde cryptée. Entrez votre mot de passe pour le réinitialiser."
+  },
+  "lock.tus-finanzas-cifradas-y-solo-tuyas": {
+    "es": "Tus finanzas, cifradas y solo tuyas.",
+    "en": "Your finances, encrypted and only yours.",
+    "pt": "Suas finanças, criptografadas e somente suas.",
+    "fr": "Vos finances, cryptées et uniquement les vôtres."
+  },
+  "restore.no-se-pudo-leer-la-copia": {
+    "es": "No se pudo leer la copia.",
+    "en": "The copy could not be read.",
+    "pt": "A cópia não pôde ser lida.",
+    "fr": "La copie n'a pas pu être lue."
+  },
+  "restore.no-se-pudo-descifrar-la-copia": {
+    "es": "No se pudo descifrar la copia.",
+    "en": "The copy could not be deciphered.",
+    "pt": "A cópia não pôde ser decifrada.",
+    "fr": "La copie n'a pas pu être déchiffrée."
+  },
+  "categories.guardar-cambios": {
+    "es": "Guardar cambios",
+    "en": "Save changes",
+    "pt": "Salvar alterações",
+    "fr": "Enregistrer les modifications"
+  },
+  "categories.crear-categoria": {
+    "es": "Crear categoría",
+    "en": "Create category",
+    "pt": "Criar categoria",
+    "fr": "Créer une catégorie"
+  },
+  "categories.nombre-de-la-categoria": {
+    "es": "Nombre de la categoría",
+    "en": "Category name",
+    "pt": "Nome da categoria",
+    "fr": "Nom de la catégorie"
+  },
+  "data.se-descargara-una-copia-al-abrir-la-app-si-han-p": {
+    "es": "Se descargará una copia al abrir la app si han pasado 7 días.",
+    "en": "A copy will be downloaded when you open the app if 7 days have passed.",
+    "pt": "Uma cópia será baixada quando você abrir o aplicativo, após 7 dias.",
+    "fr": "Une copie sera téléchargée lorsque vous ouvrirez l'application si 7 jours se sont écoulés."
+  },
+  "data.se-pausa-mientras-el-cifrado-este-activo": {
+    "es": "(se pausa mientras el cifrado esté activo)",
+    "en": "(pauses while encryption is active)",
+    "pt": "(pausa enquanto a criptografia está ativa)",
+    "fr": "(fait une pause pendant que le chiffrement est actif)"
+  },
+  "data.reconectar-y-guardar": {
+    "es": "Reconectar y guardar",
+    "en": "Reconnect and save",
+    "pt": "Reconecte e salve",
+    "fr": "Reconnectez-vous et enregistrez"
+  },
+  "data.guardar-ahora": {
+    "es": "Guardar ahora",
+    "en": "Save now",
+    "pt": "Salve agora",
+    "fr": "Économisez maintenant"
+  },
+  "data.puedes-restaurar-la-ultima-copia-manual-desde-es": {
+    "es": "Puedes restaurar la última copia manual desde este panel.",
+    "en": "You can restore the last manual copy from this panel.",
+    "pt": "Você pode restaurar a última cópia manual deste painel.",
+    "fr": "Vous pouvez restaurer la dernière copie manuelle à partir de ce panneau."
+  },
+  "data.no-hay-ninguna-copia-de-seguridad-manual-recient": {
+    "es": "No hay ninguna copia de seguridad manual reciente.",
+    "en": "There is no recent manual backup.",
+    "pt": "Não há backup manual recente.",
+    "fr": "Il n'y a pas de sauvegarde manuelle récente."
+  },
+  "rates.sin-tasa": {
+    "es": "sin tasa",
+    "en": "no fee",
+    "pt": "sem taxa",
+    "fr": "pas de frais"
+  },
+  "security.ocultar-contrasena": {
+    "es": "Ocultar contraseña",
+    "en": "Hide password",
+    "pt": "Ocultar senha",
+    "fr": "Masquer le mot de passe"
+  },
+  "security.mostrar-contrasena": {
+    "es": "Mostrar contraseña",
+    "en": "Show password",
+    "pt": "Mostrar senha",
+    "fr": "Afficher le mot de passe"
+  },
+  "security.no-se-pudo-activar-el-cifrado-intentalo-de-nuevo": {
+    "es": "No se pudo activar el cifrado. Inténtalo de nuevo.",
+    "en": "Failed to activate encryption. Try again.",
+    "pt": "Falha ao ativar a criptografia. Tente novamente.",
+    "fr": "Échec de l'activation du chiffrement. Essayer à nouveau."
+  },
+  "security.no-se-pudo-cambiar-la-contrasena": {
+    "es": "No se pudo cambiar la contraseña.",
+    "en": "Could not change password.",
+    "pt": "Não foi possível alterar a senha.",
+    "fr": "Impossible de changer le mot de passe."
+  },
+  "security.introduce-tu-contrasena-actual": {
+    "es": "Introduce tu contraseña actual.",
+    "en": "Enter your current password.",
+    "pt": "Digite sua senha atual.",
+    "fr": "Entrez votre mot de passe actuel."
+  },
+  "security.contrasena-incorrecta": {
+    "es": "Contraseña incorrecta.",
+    "en": "Incorrect password.",
+    "pt": "Senha incorreta.",
+    "fr": "Mot de passe incorrect."
+  },
+  "security.no-se-pudo-desactivar-el-cifrado": {
+    "es": "No se pudo desactivar el cifrado.",
+    "en": "Failed to disable encryption.",
+    "pt": "Falha ao desativar a criptografia.",
+    "fr": "Échec de la désactivation du chiffrement."
+  },
+  "security.sin-proteccion": {
+    "es": "Sin protección",
+    "en": "No protection",
+    "pt": "Sem proteção",
+    "fr": "Aucune protection"
+  },
+  "security.tus-datos-se-guardan-cifrados-con-aes-256-gcm-y": {
+    "es": "Tus datos se guardan cifrados con AES-256-GCM y una clave derivada de tu contraseña mediante PBKDF2. Sin la contraseña no se pueden leer.",
+    "en": "Your data is stored encrypted with AES-256-GCM and a key derived from your password using PBKDF2. Without the password they cannot be read.",
+    "pt": "Seus dados são armazenados criptografados com AES-256-GCM e uma chave derivada de sua senha usando PBKDF2. Sem a senha eles não podem ser lidos.",
+    "fr": "Vos données sont stockées cryptées avec AES-256-GCM et une clé dérivée de votre mot de passe à l'aide de PBKDF2. Sans le mot de passe, ils ne peuvent pas être lus."
+  },
+  "security.activa-el-cifrado-para-proteger-tus-datos-con-un": {
+    "es": "Activa el cifrado para proteger tus datos con una contraseña maestra. Se guardarán cifrados en este navegador.",
+    "en": "Turn on encryption to protect your data with a master password. They will be saved encrypted in this browser.",
+    "pt": "Ative a criptografia para proteger seus dados com uma senha mestra. Eles serão salvos criptografados neste navegador.",
+    "fr": "Activez le chiffrement pour protéger vos données avec un mot de passe principal. Ils seront enregistrés cryptés dans ce navigateur."
+  },
+  "txform.ingreso-registrado": {
+    "es": "Ingreso registrado",
+    "en": "Registered entry",
+    "pt": "Entrada registrada",
+    "fr": "Inscription enregistrée"
+  },
+  "txform.gasto-registrado": {
+    "es": "Gasto registrado",
+    "en": "Recorded expense",
+    "pt": "Despesa registrada",
+    "fr": "Dépense enregistrée"
+  },
+  "txform.editar-movimiento": {
+    "es": "Editar movimiento",
+    "en": "Edit transaction",
+    "pt": "Editar movimento",
+    "fr": "Modifier la transaction"
+  },
+  "txform.registrar-movimiento": {
+    "es": "Registrar movimiento",
+    "en": "Register transaction",
+    "pt": "Registrar movimento",
+    "fr": "Enregistrer la transaction"
+  },
+  "transfer.editar-transferencia": {
+    "es": "Editar transferencia",
+    "en": "Edit transfer",
+    "pt": "Editar transferência",
+    "fr": "Modifier le transfert"
+  },
+  "transfer.nueva-transferencia": {
+    "es": "Nueva transferencia",
+    "en": "New transfer",
+    "pt": "Nova transferência",
+    "fr": "Nouveau transfert"
+  },
+  "transfer.misma-moneda-se-calcula-automaticamente": {
+    "es": "Misma moneda: se calcula automáticamente.",
+    "en": "Same currency: calculated automatically.",
+    "pt": "Mesma moeda: calculada automaticamente.",
+    "fr": "Même devise : calculé automatiquement."
+  },
+  "transfer.indica-la-conversion-aplicada": {
+    "es": "Indica la conversión aplicada.",
+    "en": "Indicates the conversion applied.",
+    "pt": "Indica a conversão aplicada.",
+    "fr": "Indique la conversion appliquée."
+  },
+  "transfer.incluye-la-comision": {
+    "es": "(incluye la comisión)",
+    "en": "(includes commission)",
+    "pt": "(inclui comissão)",
+    "fr": "(comprend les commissions)"
+  },
+  "accounts.editar-cuenta": {
+    "es": "Editar cuenta",
+    "en": "Edit account",
+    "pt": "Editar conta",
+    "fr": "Modifier le compte"
+  },
+  "accounts.crear-cuenta": {
+    "es": "Crear cuenta",
+    "en": "Create account",
+    "pt": "Criar uma conta",
+    "fr": "Créer un compte"
+  },
+  "accounts.nombre-de-la-cuenta": {
+    "es": "Nombre de la cuenta",
+    "en": "Account name",
+    "pt": "Nome da conta",
+    "fr": "Nom du compte"
+  },
+  "accounts.modificar-el-saldo-inicial-altera-todos-los-sald": {
+    "es": "Modificar el saldo inicial altera todos los saldos históricos de la cuenta.",
+    "en": "Changing the opening balance alters all historical account balances.",
+    "pt": "A alteração do saldo inicial altera todos os saldos históricos das contas.",
+    "fr": "La modification du solde d'ouverture modifie tous les soldes historiques des comptes."
+  },
+  "accounts.el-saldo-actual-de-la-cuenta-en-este-momento": {
+    "es": "El saldo actual de la cuenta en este momento.",
+    "en": "The current account balance at this time.",
+    "pt": "O saldo da conta corrente neste momento.",
+    "fr": "Le solde du compte courant à ce moment."
+  },
+  "accounts.sin-cambios": {
+    "es": "Sin cambios",
+    "en": "No changes",
+    "pt": "Sem alterações",
+    "fr": "Aucun changement"
+  },
+  "budgets.el-presupuesto-se-eliminara-de-este-mes-los-movi": {
+    "es": "El presupuesto se eliminará de este mes. Los movimientos no se verán afectados.",
+    "en": "The budget will be removed from this month. Transactions will not be affected.",
+    "pt": "O orçamento será retirado a partir deste mês. Os movimentos não serão afetados.",
+    "fr": "Le budget sera supprimé à partir de ce mois-ci. Les transactions ne seront pas affectées."
+  },
+  "dash.sin-concepto": {
+    "es": "Sin concepto",
+    "en": "No concept",
+    "pt": "Nenhum conceito",
+    "fr": "Aucune notion"
+  },
+  "debts.dinero-que-debo-a-alguien": {
+    "es": "Dinero que debo a alguien",
+    "en": "Money I owe someone",
+    "pt": "Dinheiro que devo a alguém",
+    "fr": "L'argent que je dois à quelqu'un"
+  },
+  "debts.dinero-que-alguien-me-debe": {
+    "es": "Dinero que alguien me debe",
+    "en": "Money that someone owes me",
+    "pt": "Dinheiro que alguém me deve",
+    "fr": "L'argent que quelqu'un me doit"
+  },
+  "debts.pago-de-deuda": {
+    "es": "Pago de deuda",
+    "en": "Debt payment",
+    "pt": "Pagamento de dívida",
+    "fr": "Paiement de la dette"
+  },
+  "debts.cobro-de-deuda": {
+    "es": "Cobro de deuda",
+    "en": "debt collection",
+    "pt": "cobrança de dívidas",
+    "fr": "recouvrement de créances"
+  },
+  "debts.se-creara-un-gasto-en-la-cuenta-seleccionada": {
+    "es": "Se creará un gasto en la cuenta seleccionada.",
+    "en": "An expense will be created in the selected account.",
+    "pt": "Uma despesa será criada na conta selecionada.",
+    "fr": "Une dépense sera créée dans le compte sélectionné."
+  },
+  "debts.se-creara-un-ingreso-en-la-cuenta-seleccionada": {
+    "es": "Se creará un ingreso en la cuenta seleccionada.",
+    "en": "A deposit will be created in the selected account.",
+    "pt": "Um depósito será criado na conta selecionada.",
+    "fr": "Un dépôt sera créé sur le compte sélectionné."
+  },
+  "debts.pendiente-de-pagar": {
+    "es": "Pendiente de pagar",
+    "en": "Pending payment",
+    "pt": "Pagamento pendente",
+    "fr": "En attente de paiement"
+  },
+  "debts.pendiente-de-cobrar": {
+    "es": "Pendiente de cobrar",
+    "en": "Pending collection",
+    "pt": "Coleta pendente",
+    "fr": "En attente de recouvrement"
+  },
+  "goals.nueva-meta-de-ahorro": {
+    "es": "Nueva meta de ahorro",
+    "en": "New savings goal",
+    "pt": "Nova meta de poupança",
+    "fr": "Nouvel objectif d’épargne"
+  },
+  "recurringPage.editar-recurrencia": {
+    "es": "Editar recurrencia",
+    "en": "Edit recurrence",
+    "pt": "Editar recorrência",
+    "fr": "Modifier la récurrence"
+  },
+  "recurringPage.los-movimientos-ya-registrados-se-conservaran-so": {
+    "es": "Los movimientos ya registrados se conservarán. Solo se eliminará la regla futura.",
+    "en": "Transactions already registered will be preserved. Only the future rule will be removed.",
+    "pt": "Os movimentos já registrados serão preservados. Apenas a regra futura será removida.",
+    "fr": "Les transactions déjà enregistrés seront conservés. Seule la future règle sera supprimée."
+  },
+  "tx.ver-todo-el-historial": {
+    "es": "Ver todo el historial",
+    "en": "View all history",
+    "pt": "Ver todo o histórico",
+    "fr": "Afficher tout l'historique"
+  },
+  "tx.prueba-a-cambiar-los-filtros-o-el-periodo-selecc": {
+    "es": "Prueba a cambiar los filtros o el periodo seleccionado.",
+    "en": "Try changing the filters or the selected period.",
+    "pt": "Experimente alterar os filtros ou o período selecionado.",
+    "fr": "Essayez de changer les filtres ou la période sélectionnée."
+  },
+  "tx.registra-tu-primer-ingreso-o-gasto-para-empezar": {
+    "es": "Registra tu primer ingreso o gasto para empezar.",
+    "en": "Record your first income or expense to get started.",
+    "pt": "Registre sua primeira receita ou despesa para começar.",
+    "fr": "Enregistrez votre premier revenu ou dépense pour commencer."
+  },
+  "tx.movimiento-eliminado": {
+    "es": "Movimiento eliminado",
+    "en": "Transaction deleted",
+    "pt": "Movimento excluído",
+    "fr": "Transaction supprimée"
+  },
+  "tx.eliminar-transferencia": {
+    "es": "Eliminar transferencia",
+    "en": "Delete transfer",
+    "pt": "Excluir transferência",
+    "fr": "Supprimer le transfert"
+  },
+  "tx.eliminar-movimiento": {
+    "es": "Eliminar movimiento",
+    "en": "Delete motion",
+    "pt": "Excluir movimento",
+    "fr": "Supprimer la transaction"
+  },
+  "tx.este-movimiento": {
+    "es": "este movimiento",
+    "en": "this transaction",
+    "pt": "esse movimento",
+    "fr": "cette transaction"
+  },
+  "lib.el-navegador-necesita-permiso-para-escribir-en-e": {
+    "es": "El navegador necesita permiso para escribir en el archivo.",
+    "en": "The browser needs permission to write to the file.",
+    "pt": "O navegador precisa de permissão para gravar no arquivo.",
+    "fr": "Le navigateur a besoin de l'autorisation pour écrire dans le fichier."
+  },
+  "lib.no-se-pudo-escribir-la-copia-automatica": {
+    "es": "No se pudo escribir la copia automática.",
+    "en": "Failed to write auto copy.",
+    "pt": "Falha ao gravar cópia automática.",
+    "fr": "Échec de l'écriture de la copie automatique."
+  },
+  "lib.no-se-pudo-actualizar-la-copia-automatica": {
+    "es": "No se pudo actualizar la copia automática",
+    "en": "Failed to update automatic copy",
+    "pt": "Falha ao atualizar a cópia automática",
+    "fr": "Échec de la mise à jour de la copie automatique"
+  },
+  "lib.fecha-no-valida": {
+    "es": "Fecha no válida",
+    "en": "Invalid date",
+    "pt": "Data inválida",
+    "fr": "Date invalide"
+  },
+  "lib.importe-no-valido": {
+    "es": "Importe no válido",
+    "en": "Invalid amount",
+    "pt": "Valor inválido",
+    "fr": "Montant invalide"
+  },
+  "lib.fecha-importe-beneficiario-descripcion": {
+    "es": "Fecha,Importe,Beneficiario,Descripción",
+    "en": "Date, Amount, Beneficiary, Description",
+    "pt": "Data, Valor, Beneficiário, Descrição",
+    "fr": "Date, Montant, Bénéficiaire, Description"
+  },
+  "lib.2026-01-16-1800-nomina-enero": {
+    "es": "2026-01-16,1800,Nómina,Enero",
+    "en": "2026-01-16,1800,Payroll,January",
+    "pt": "2026-01-16,1800,Folha de pagamento,Janeiro",
+    "fr": "2026-01-16,1800,Paie,janvier"
+  },
+  "store.error-guardando-los-datos": {
+    "es": "Error guardando los datos",
+    "en": "Error saving data",
+    "pt": "Erro ao salvar dados",
+    "fr": "Erreur lors de l'enregistrement des données"
+  },
+  "store.no-se-pudo-leer-la-copia-automatica": {
+    "es": "No se pudo leer la copia automática",
+    "en": "Failed to read auto copy",
+    "pt": "Falha ao ler a cópia automática",
+    "fr": "Échec de la lecture de la copie automatique"
+  },
+  "store.no-se-pudo-desactivar-la-copia-automatica": {
+    "es": "No se pudo desactivar la copia automática",
+    "en": "Failed to disable auto copy",
+    "pt": "Falha ao desativar a cópia automática",
+    "fr": "Échec de la désactivation de la copie automatique"
+  }
+}

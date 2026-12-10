@@ -22,17 +22,19 @@ import clsx from 'clsx';
 import { useAppStore } from '../../store/useAppStore';
 import { applyTheme, nextTheme } from '../../lib/theme';
 import { Button, Tooltip } from '../ui';
+import { t } from '../../i18n';
+
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Panel', icon: LayoutDashboard, end: true },
-  { to: '/transactions', label: 'Movimientos', icon: ArrowLeftRight },
-  { to: '/accounts', label: 'Cuentas', icon: Wallet },
-  { to: '/budgets', label: 'Presupuestos', icon: PiggyBank },
-  { to: '/recurring', label: 'Recurrentes', icon: CalendarClock },
-  { to: '/goals', label: 'Metas', icon: Target },
-  { to: '/debts', label: 'Deudas', icon: HandCoins },
-  { to: '/reports', label: 'Informes', icon: BarChart3 },
-  { to: '/settings', label: 'Ajustes', icon: Settings },
+  { to: '/', labelKey: 'nav.dashboard', icon: LayoutDashboard, end: true },
+  { to: '/transactions', labelKey: 'nav.transactions', icon: ArrowLeftRight },
+  { to: '/accounts', labelKey: 'common.accounts', icon: Wallet },
+  { to: '/budgets', labelKey: 'nav.budgets', icon: PiggyBank },
+  { to: '/recurring', labelKey: 'nav.recurring', icon: CalendarClock },
+  { to: '/goals', labelKey: 'nav.goals', icon: Target },
+  { to: '/debts', labelKey: 'nav.debts', icon: HandCoins },
+  { to: '/reports', labelKey: 'nav.reports', icon: BarChart3 },
+  { to: '/settings', labelKey: 'nav.settings', icon: Settings },
 ];
 
 function Logo({ compact = false }: { compact?: boolean }) {
@@ -45,7 +47,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
             Count<span className="text-brand-300">First</span>
           </p>
           <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-400">
-            Finanzas locales
+            {t('app.tagline')}
           </p>
         </div>
       )}
@@ -67,7 +69,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <nav className="mt-3 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
-        {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+        {NAV_ITEMS.map(({ to, labelKey, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}
@@ -90,7 +92,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
                     isActive ? 'text-brand-300' : 'text-ink-400 group-hover:text-ink-200',
                   )}
                 />
-                {label}
+                {t(labelKey)}
               </>
             )}
           </NavLink>
@@ -101,10 +103,10 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         <div className="rounded-xl bg-white/[0.04] p-3 ring-1 ring-white/[0.05]">
           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-emerald-300">
             <ShieldCheck className="h-3.5 w-3.5" />
-            {encrypted ? 'Datos cifrados' : '100% local'}
+            {encrypted ? t('shell.encryptedData') : t('shell.local100')}
           </div>
           <p className="mt-1 text-[11px] leading-relaxed text-ink-400">
-            Tus datos viven en este navegador. Nada se envía a ningún servidor.
+            {t('shell.tus-datos-viven-en-este-navegador-nada-se-envia')}
           </p>
         </div>
         <div className="flex items-center gap-1">
@@ -116,24 +118,24 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
               updateSettings({ theme: next });
             }}
             className="flex flex-1 items-center justify-center gap-2 rounded-lg px-2 py-2 text-xs font-medium text-ink-300 transition hover:bg-white/[0.06] hover:text-white"
-            title="Cambiar tema"
+            title={t('shell.cambiar-tema')}
           >
             {theme === 'dark' || (theme === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) ? (
               <Moon className="h-4 w-4" />
             ) : (
               <Sun className="h-4 w-4" />
             )}
-            Tema
+            {t('common.theme')}
           </button>
           {encrypted && (
             <button
               type="button"
               onClick={() => void lock()}
               className="flex flex-1 items-center justify-center gap-2 rounded-lg px-2 py-2 text-xs font-medium text-ink-300 transition hover:bg-white/[0.06] hover:text-white"
-              title="Bloquear la aplicación"
+              title={t('shell.bloquear-la-aplicacion')}
             >
               <Lock className="h-4 w-4" />
-              Bloquear
+              {t('shell.bloquear')}
             </button>
           )}
         </div>
@@ -187,7 +189,7 @@ export function AppShell() {
               type="button"
               onClick={() => setMobileOpen(false)}
               className="absolute right-3 top-4 rounded-lg p-2 text-ink-400 hover:bg-white/10 hover:text-white"
-              aria-label="Cerrar menú"
+              aria-label={t('shell.cerrar-menu')}
             >
               <X className="h-5 w-5" />
             </button>
@@ -202,7 +204,7 @@ export function AppShell() {
             type="button"
             onClick={() => setMobileOpen(true)}
             className="rounded-lg p-2 text-ink-600 hover:bg-ink-200/60 dark:text-ink-300 dark:hover:bg-white/10"
-            aria-label="Abrir menú"
+            aria-label={t('shell.abrir-menu')}
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -213,12 +215,12 @@ export function AppShell() {
             </span>
           </div>
           <div className="flex items-center gap-1">
-            <Tooltip label="Nuevo movimiento (N)" align="end">
+            <Tooltip label={t('shell.nuevo-movimiento-n')} align="end">
               <button
                 type="button"
                 onClick={() => navigate('/transactions?new=1')}
                 className="rounded-lg bg-brand-600 p-2 text-white shadow-sm"
-                aria-label="Nuevo movimiento"
+                aria-label={t('shell.nuevo-movimiento')}
               >
                 <Plus className="h-4 w-4" />
               </button>

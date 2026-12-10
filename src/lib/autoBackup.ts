@@ -6,6 +6,9 @@ import {
 } from '../db/database';
 import type { AppData } from '../types';
 import { buildBackupJson, buildEncryptedBackupJson } from './backup';
+import { t } from '../i18n';
+import { tActive } from '../i18n';
+
 
 export const AUTO_BACKUP_FILENAME = 'countfirst-backup.json';
 
@@ -67,13 +70,13 @@ export async function getAutoBackupStatus(): Promise<AutoBackupStatus> {
 export async function chooseAutoBackupFile(): Promise<AutoBackupRow> {
   const picker = (window as SaveFilePickerWindow).showSaveFilePicker;
   if (!picker) {
-    throw new Error('Este navegador no permite escribir archivos automáticamente.');
+    throw new Error(t('store.unsupportedBrowser'));
   }
   const handle = await picker({
     suggestedName: AUTO_BACKUP_FILENAME,
     types: [
       {
-        description: 'Copia de seguridad de CountFirst',
+        description: t('lib.copia-de-seguridad-de-countfirst'),
         accept: { 'application/json': ['.json'] },
       },
     ],
@@ -138,7 +141,7 @@ export async function writeAutoBackup(
   }
   if (permission !== 'granted') {
     await db.autoBackup.update(AUTO_BACKUP_KEY, {
-      lastError: 'El navegador necesita permiso para escribir en el archivo.',
+      lastError: tActive('lib.el-navegador-necesita-permiso-para-escribir-en-e'),
     });
     return false;
   }
@@ -147,7 +150,7 @@ export async function writeAutoBackup(
     let text: string;
     if (options.encrypted) {
       if (!options.key || !options.salt) {
-        throw new Error('No hay una clave de cifrado disponible.');
+        throw new Error(t('lib.no-hay-una-clave-de-cifrado-disponible'));
       }
       text = await buildEncryptedBackupJson(data, options.salt, options.key);
     } else {
@@ -162,7 +165,7 @@ export async function writeAutoBackup(
   } catch (err) {
     await db.autoBackup.update(AUTO_BACKUP_KEY, {
       lastError:
-        err instanceof Error ? err.message : 'No se pudo escribir la copia automática.',
+        err instanceof Error ? err.message : tActive('lib.no-se-pudo-escribir-la-copia-automatica'),
     });
     throw err;
   }
@@ -220,6 +223,6 @@ export async function flushAutoBackup(): Promise<void> {
   try {
     await writeAutoBackup(job.data, job.options);
   } catch (err) {
-    console.error('No se pudo actualizar la copia automática', err);
+    console.error(tActive('lib.no-se-pudo-actualizar-la-copia-automatica'), err);
   }
 }

@@ -5,6 +5,8 @@ import { useAppStore } from '../store/useAppStore';
 import { decryptBackupJson, inspectBackupJson } from '../lib/backup';
 import { Button, Input, Modal } from './ui';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 type Step = 'choose' | 'password' | 'confirm';
 
@@ -54,7 +56,7 @@ export function RestoreBackupDialog({
         setStep('password');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo leer la copia.');
+      setError(err instanceof Error ? err.message : t('restore.no-se-pudo-leer-la-copia'));
     } finally {
       setBusy(false);
     }
@@ -72,7 +74,7 @@ export function RestoreBackupDialog({
       setStep('confirm');
     } catch (err) {
       setPassword('');
-      setError(err instanceof Error ? err.message : 'No se pudo descifrar la copia.');
+      setError(err instanceof Error ? err.message : t('restore.no-se-pudo-descifrar-la-copia'));
     } finally {
       setBusy(false);
     }
@@ -81,28 +83,28 @@ export function RestoreBackupDialog({
   const confirm = () => {
     if (!data) return;
     restoreBackup(data, encryption);
-    toast.success('Copia restaurada', 'Todos los datos se han reemplazado.');
+    toast.success(t('store.backupRestored'), t('restore.todos-los-datos-se-han-reemplazado'));
     onClose();
   };
 
   const footer = (
     <>
       <Button variant="ghost" onClick={onClose} disabled={busy}>
-        Cancelar
+        {t('common.cancel')}
       </Button>
       {step === 'choose' && (
         <Button onClick={() => fileRef.current?.click()} loading={busy} icon={<Upload className="h-4 w-4" />}>
-          Elegir archivo
+          {t('restore.elegir-archivo')}
         </Button>
       )}
       {step === 'password' && (
         <Button onClick={() => void decrypt()} loading={busy} disabled={!password}>
-          Descifrar
+          {t('restore.descifrar')}
         </Button>
       )}
       {step === 'confirm' && (
         <Button onClick={confirm} disabled={!data}>
-          Reemplazar datos
+          {t('restore.reemplazar-datos')}
         </Button>
       )}
     </>
@@ -112,7 +114,7 @@ export function RestoreBackupDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title="Restaurar copia de seguridad"
+      title={t('restore.restaurar-copia-de-seguridad')}
       size="sm"
       footer={footer}
     >
@@ -131,8 +133,7 @@ export function RestoreBackupDialog({
       {step === 'choose' && (
         <div>
           <p className="text-sm text-ink-600 dark:text-ink-300">
-            Selecciona un archivo <strong>.json</strong> exportado desde CountFirst. La restauración
-            reemplaza todos los datos actuales.
+            {t('restore.selecciona-un-archivo')} <strong>{t('restore.json')}</strong> {t('restore.exportado-desde-countfirst-la-restauracion-reemp')}
           </p>
           <button
             type="button"
@@ -142,11 +143,11 @@ export function RestoreBackupDialog({
           >
             <FileJson className="h-8 w-8" />
             <span className="text-xs font-semibold">
-              {busy ? 'Leyendo archivo…' : 'Elegir archivo JSON'}
+              {busy ? t('import.leyendo-archivo') : t('restore.chooseJson')}
             </span>
           </button>
           <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
-            También puedes restaurar la copia automática que CountFirst escribe en disco.
+            {t('restore.tambien-puedes-restaurar-la-copia-automatica-que')}
           </p>
         </div>
       )}
@@ -159,10 +160,10 @@ export function RestoreBackupDialog({
             </span>
             <div>
               <p className="text-sm font-medium text-ink-900 dark:text-white">
-                Copia cifrada
+                {t('restore.copia-cifrada')}
               </p>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Introduce la contraseña maestra con la que se creó esta copia.
+                {t('restore.introduce-la-contrasena-maestra-con-la-que-se-cr')}
               </p>
             </div>
           </div>
@@ -177,7 +178,7 @@ export function RestoreBackupDialog({
             onKeyDown={(event) => {
               if (event.key === 'Enter') void decrypt();
             }}
-            placeholder="Contraseña maestra"
+            placeholder={t('lock.contrasena-maestra')}
             autoComplete="current-password"
             className="mt-3"
           />
@@ -187,13 +188,13 @@ export function RestoreBackupDialog({
       {step === 'confirm' && data && (
         <div>
           <p className="text-sm text-ink-600 dark:text-ink-300">
-            Vas a restaurar <strong>{fileName}</strong>. Los datos actuales se reemplazarán por:
+            {t('restore.vas-a-restaurar')} <strong>{fileName}</strong>{t('restore.los-datos-actuales-se-reemplazaran-por')}
           </p>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {[
-              { label: 'Cuentas', value: data.accounts.length },
-              { label: 'Movimientos', value: data.transactions.length },
-              { label: 'Categorías', value: data.categories.length },
+              { label: t('common.accounts'), value: data.accounts.length },
+              { label: t('nav.transactions'), value: data.transactions.length },
+              { label: t('common.categories'), value: data.categories.length },
             ].map((item) => (
               <div
                 key={item.label}
@@ -206,12 +207,11 @@ export function RestoreBackupDialog({
           </div>
           {encryption && (
             <p className="mt-3 rounded-xl bg-brand-50 p-3 text-xs text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
-              La copia está cifrada: se restaurará manteniendo el cifrado y su contraseña maestra.
+              {t('restore.la-copia-esta-cifrada-se-restaurara-manteniendo')}
             </p>
           )}
           <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
-            Esta acción no se puede deshacer. Exporta primero una copia de los datos actuales si la
-            necesitas.
+            {t('restore.esta-accion-no-se-puede-deshacer-exporta-primero')}
           </p>
         </div>
       )}

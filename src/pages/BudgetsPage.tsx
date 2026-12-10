@@ -44,6 +44,8 @@ import {
 } from '../components/ui';
 import { buildCategoryOptions } from '../lib/categoryTree';
 import { toast } from '../store/useToast';
+import { t } from '../i18n';
+
 
 function BudgetForm({
   open,
@@ -91,15 +93,15 @@ function BudgetForm({
     event.preventDefault();
     const value = parseAmount(limit);
     if (!categoryId) {
-      setError('Selecciona una categoría.');
+      setError(t('budgets.selecciona-una-categoria'));
       return;
     }
     if (value === null || value <= 0) {
-      setError('El límite debe ser mayor que cero.');
+      setError(t('budgets.el-limite-debe-ser-mayor-que-cero'));
       return;
     }
     if (used.has(categoryId)) {
-      setError('Ya existe un presupuesto para esa categoría en ese mes.');
+      setError(t('budgets.ya-existe-un-presupuesto-para-esa-categoria-en-e'));
       return;
     }
     if (budget) {
@@ -109,7 +111,7 @@ function BudgetForm({
           draft.budgets[index] = { ...draft.budgets[index], month, categoryId, limit: value, rollover };
         }
       });
-      toast.success('Presupuesto actualizado');
+      toast.success(t('budgets.presupuesto-actualizado'));
     } else {
       mutate((draft) => {
         draft.budgets.push({
@@ -120,7 +122,7 @@ function BudgetForm({
           rollover,
         });
       });
-      toast.success('Presupuesto creado');
+      toast.success(t('budgets.presupuesto-creado'));
     }
     onClose();
   };
@@ -129,30 +131,30 @@ function BudgetForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={budget ? 'Editar presupuesto' : 'Nuevo presupuesto'}
-      description="Define cuánto quieres gastar como máximo en una categoría."
+      title={budget ? t('budgets.editar-presupuesto') : t('budgets.nuevo-presupuesto')}
+      description={t('budgets.define-cuanto-quieres-gastar-como-maximo-en-una')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="budget-form">
-            {budget ? 'Guardar cambios' : 'Crear presupuesto'}
+            {budget ? t('categories.guardar-cambios') : t('budgets.crear-presupuesto')}
           </Button>
         </>
       }
     >
       <form id="budget-form" onSubmit={submit} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Mes" required>
+          <Field label={t('common.month')} required>
             <Input
               type="month"
               value={month}
               onChange={(e) => setMonth(e.target.value)}
             />
           </Field>
-          <Field label="Límite mensual" required>
+          <Field label={t('budgets.limite-mensual')} required>
             <Input
               inputMode="decimal"
               value={limit}
@@ -163,14 +165,14 @@ function BudgetForm({
           </Field>
         </div>
 
-        <Field label="Categoría" required>
+        <Field label={t('common.category')} required>
           <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-            <option value="">Selecciona una categoría</option>
+            <option value="">{t('budgets.selecciona-una-categoria-2')}</option>
             {options.map((option) => (
               <option key={option.id} value={option.id} disabled={used.has(option.id)}>
                 {'· '.repeat(option.depth)}
                 {option.name}
-                {used.has(option.id) ? ' · ya presupuestada' : ''}
+                {used.has(option.id) ? ` ${t('budgets.alreadyBudgeted')}` : ''}
               </option>
             ))}
           </Select>
@@ -185,11 +187,10 @@ function BudgetForm({
           />
           <span>
             <span className="flex items-center gap-1.5 text-sm font-medium text-ink-800 dark:text-ink-100">
-              <RotateCcw className="h-3.5 w-3.5" /> Arrastrar sobrante
+              <RotateCcw className="h-3.5 w-3.5" /> {t('budgets.arrastrar-sobrante')}
             </span>
             <span className="mt-0.5 block text-xs text-ink-500 dark:text-ink-400">
-              Si el mes anterior te sobró presupuesto, se sumará al de este mes. Si te pasaste, no se
-              resta.
+              {t('budgets.si-el-mes-anterior-te-sobro-presupuesto-se-sumar')}
             </span>
           </span>
         </label>
@@ -333,19 +334,23 @@ export function BudgetsPage() {
         copied += 1;
       }
     });
-    toast.success(`${copied} presupuesto${copied === 1 ? '' : 's'} copiado${copied === 1 ? '' : 's'}`);
+    toast.success(
+      copied === 1
+        ? t('budgets.copiedOne', { count: copied })
+        : t('budgets.copiedOther', { count: copied }),
+    );
   };
 
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Presupuestos"
-        subtitle="Pon límites claros a tus categorías y detecta desviaciones a tiempo."
+        title={t('nav.budgets')}
+        subtitle={t('budgets.pon-limites-claros-a-tus-categorias-y-detecta-de')}
         actions={
           <>
             {previousBudgets.length > 0 && (
               <Button variant="outline" onClick={copyPrevious} icon={<Copy className="h-4 w-4" />}>
-                Copiar mes anterior
+                {t('budgets.copiar-mes-anterior')}
               </Button>
             )}
             <Button
@@ -356,7 +361,7 @@ export function BudgetsPage() {
               }}
               icon={<Plus className="h-4 w-4" />}
             >
-              Nuevo presupuesto
+              {t('budgets.nuevo-presupuesto')}
             </Button>
           </>
         }
@@ -364,32 +369,32 @@ export function BudgetsPage() {
 
       <Card className="mb-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" onClick={() => setMonth(shiftMonthKey(month, -1))} aria-label="Mes anterior">
+          <Button variant="ghost" size="icon" onClick={() => setMonth(shiftMonthKey(month, -1))} aria-label={t('tx.mes-anterior')}>
             <ChevronLeft className="h-4 w-4" />
           </Button>
           <h2 className="min-w-[170px] text-center text-sm font-semibold text-ink-900 dark:text-white">
             {monthLabel(month)}
           </h2>
-          <Button variant="ghost" size="icon" onClick={() => setMonth(shiftMonthKey(month, 1))} aria-label="Mes siguiente">
+          <Button variant="ghost" size="icon" onClick={() => setMonth(shiftMonthKey(month, 1))} aria-label={t('tx.mes-siguiente')}>
             <ChevronRight className="h-4 w-4" />
           </Button>
           {month !== currentMonthKey() && (
             <Button variant="ghost" size="sm" onClick={() => setMonth(currentMonthKey())}>
-              Hoy
+              {t('common.today')}
             </Button>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div>
-            <span className="text-ink-500 dark:text-ink-400">Presupuestado </span>
+            <span className="text-ink-500 dark:text-ink-400">{t('budgets.presupuestado')} </span>
             <span className="font-semibold text-ink-900 dark:text-white">{formatMoney(totals.limit, base)}</span>
           </div>
           <div>
-            <span className="text-ink-500 dark:text-ink-400">Gastado </span>
+            <span className="text-ink-500 dark:text-ink-400">{t('budgets.gastado')} </span>
             <span className="font-semibold text-rose-600 dark:text-rose-400">{formatMoney(totals.spent, base)}</span>
           </div>
           <div>
-            <span className="text-ink-500 dark:text-ink-400">Disponible </span>
+            <span className="text-ink-500 dark:text-ink-400">{t('budgets.disponible')} </span>
             <span className={cn('font-semibold', totals.remaining >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400')}>
               {formatMoney(totals.remaining, base)}
             </span>
@@ -400,7 +405,7 @@ export function BudgetsPage() {
       {totals.limit > 0 && (
         <Card className="mb-4 p-5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-ink-700 dark:text-ink-200">Progreso global</span>
+            <span className="font-semibold text-ink-700 dark:text-ink-200">{t('budgets.progreso-global')}</span>
             <span className="text-ink-500 dark:text-ink-400">
               {formatPercent(totals.limit > 0 ? totals.spent / totals.limit : 0, 0)} consumido
             </span>
@@ -418,8 +423,8 @@ export function BudgetsPage() {
         <Card>
           <EmptyState
             icon="piggy-bank"
-            title="Sin presupuestos para este mes"
-            description="Crea un límite por categoría para controlar tus gastos y recibir avisos visuales cuando te acerques al máximo."
+            title={t('budgets.sin-presupuestos-para-este-mes')}
+            description={t('budgets.crea-un-limite-por-categoria-para-controlar-tus')}
             action={
               <Button
                 onClick={() => {
@@ -428,7 +433,7 @@ export function BudgetsPage() {
                 }}
                 icon={<Plus className="h-4 w-4" />}
               >
-                Crear presupuesto
+                {t('budgets.crear-presupuesto')}
               </Button>
             }
           />
@@ -451,15 +456,15 @@ export function BudgetsPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="truncate text-sm font-semibold text-ink-900 dark:text-white">
-                        {category?.name ?? 'Categoría'}
+                        {category?.name ?? t('common.category')}
                       </p>
                       {carry > 0 && <Badge tone="brand">+{formatMoney(carry, base, { compact: true })} arrastrado</Badge>}
                       {pct > 1 && (
                         <Badge tone="danger">
-                          <AlertTriangle className="h-3 w-3" /> Excedido
+                          <AlertTriangle className="h-3 w-3" /> {t('budgets.excedido')}
                         </Badge>
                       )}
-                      {pct > 0.8 && pct <= 1 && <Badge tone="warning">Al límite</Badge>}
+                      {pct > 0.8 && pct <= 1 && <Badge tone="warning">{t('budgets.al-limite')}</Badge>}
                     </div>
                     <div className="mt-2 flex items-center gap-3">
                       <Progress
@@ -476,7 +481,9 @@ export function BudgetsPage() {
                     <p className="mt-1.5 text-[11px] text-ink-500 dark:text-ink-400">
                       {formatMoney(spent, base)} de {formatMoney(available, base)}
                       <span className={cn('ml-2 font-semibold', remaining >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500')}>
-                        {remaining >= 0 ? `${formatMoney(remaining, base)} disponible` : `${formatMoney(-remaining, base)} de exceso`}
+                        {remaining >= 0
+                          ? t('budgets.availableSuffix', { amount: formatMoney(remaining, base) })
+                          : t('budgets.overSuffix', { amount: formatMoney(-remaining, base) })}
                       </span>
                     </p>
                   </div>
@@ -490,7 +497,7 @@ export function BudgetsPage() {
                       setDefaultCategory(undefined);
                       setFormOpen(true);
                     }}
-                    aria-label="Editar presupuesto"
+                    aria-label={t('budgets.editar-presupuesto')}
                   >
                     <Pencil className="h-4 w-4" />
                   </Button>
@@ -498,7 +505,7 @@ export function BudgetsPage() {
                     variant="ghost"
                     size="icon-sm"
                     onClick={() => setDeleting(budget)}
-                    aria-label="Eliminar presupuesto"
+                    aria-label={t('budgets.eliminar-presupuesto')}
                     className="hover:text-rose-600"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -515,10 +522,10 @@ export function BudgetsPage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
-                Gastos sin presupuesto
+                {t('budgets.gastos-sin-presupuesto')}
               </h3>
               <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Estas categorías tienen gastos este mes pero ningún límite.
+                {t('budgets.estas-categorias-tienen-gastos-este-mes-pero-nin')}
               </p>
             </div>
             <PiggyBank className="h-5 w-5 text-ink-300" />
@@ -543,7 +550,7 @@ export function BudgetsPage() {
                   >
                     <AppIcon name={category?.icon ?? 'shapes'} className="h-3.5 w-3.5" />
                   </span>
-                  {category?.name ?? 'Sin categoría'}
+                  {category?.name ?? t('recurringPage.sin-categoria')}
                 </span>
                 <span className="text-xs font-semibold text-ink-600 dark:text-ink-300">
                   {formatMoney(amount, base, { compact: true })}
@@ -570,11 +577,11 @@ export function BudgetsPage() {
           mutate((draft) => {
             draft.budgets = draft.budgets.filter((b) => b.id !== deleting.id);
           });
-          toast.success('Presupuesto eliminado');
+          toast.success(t('budgets.presupuesto-eliminado'));
           setDeleting(null);
         }}
-        title="Eliminar presupuesto"
-        message="El presupuesto se eliminará de este mes. Los movimientos no se verán afectados."
+        title={t('budgets.eliminar-presupuesto')}
+        message={t('budgets.el-presupuesto-se-eliminara-de-este-mes-los-movi')}
       />
     </div>
   );

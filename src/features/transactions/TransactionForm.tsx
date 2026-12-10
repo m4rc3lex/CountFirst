@@ -9,6 +9,8 @@ import { buildCategoryOptions, categoryById } from '../../lib/categoryTree';
 import { AppIcon } from '../../lib/icons';
 import { Button, Field, Input, Modal, Segmented, Select, Textarea, cn } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 export function TransactionForm({
   open,
@@ -88,15 +90,15 @@ export function TransactionForm({
     if (!data) return;
     const value = parseAmount(amount);
     if (value === null || value <= 0) {
-      setError('Introduce un importe mayor que cero.');
+      setError(t('goals.introduce-un-importe-mayor-que-cero'));
       return;
     }
     if (!accountId) {
-      setError('Selecciona una cuenta.');
+      setError(t('recurringPage.selecciona-una-cuenta'));
       return;
     }
     if (!date) {
-      setError('Selecciona una fecha.');
+      setError(t('txform.selecciona-una-fecha'));
       return;
     }
     const now = new Date().toISOString();
@@ -118,7 +120,7 @@ export function TransactionForm({
           };
         }
       });
-      toast.success('Movimiento actualizado');
+      toast.success(t('txform.movimiento-actualizado'));
     } else {
       mutate((draft) => {
         draft.transactions.push(
@@ -135,7 +137,7 @@ export function TransactionForm({
           }),
         );
       });
-      toast.success(kind === 'income' ? 'Ingreso registrado' : 'Gasto registrado');
+      toast.success(kind === 'income' ? t('txform.ingreso-registrado') : t('txform.gasto-registrado'));
     }
     onClose();
   };
@@ -144,15 +146,15 @@ export function TransactionForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={transaction ? 'Editar movimiento' : 'Nuevo movimiento'}
+      title={transaction ? t('txform.editar-movimiento') : t('dash.nuevo-movimiento')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="transaction-form">
-            {transaction ? 'Guardar cambios' : 'Registrar movimiento'}
+            {transaction ? t('categories.guardar-cambios') : t('txform.registrar-movimiento')}
           </Button>
         </>
       }
@@ -165,12 +167,12 @@ export function TransactionForm({
             options={[
               {
                 value: 'expense',
-                label: 'Gasto',
+                label: t('recurringPage.gasto'),
                 icon: <ArrowUpRight className="h-4 w-4" />,
               },
               {
                 value: 'income',
-                label: 'Ingreso',
+                label: t('recurringPage.ingreso'),
                 icon: <ArrowDownLeft className="h-4 w-4" />,
               },
             ]}
@@ -180,7 +182,7 @@ export function TransactionForm({
 
         <div className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5 text-center dark:border-white/[0.07] dark:bg-white/[0.03]">
           <label htmlFor="tx-amount" className="text-[11px] font-semibold uppercase tracking-wide text-ink-500">
-            Importe
+            {t('common.amount')}
           </label>
           <div className="mt-1 flex items-center justify-center gap-2">
             <input
@@ -200,7 +202,7 @@ export function TransactionForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Fecha" required>
+          <Field label={t('common.date')} required>
             <div className="relative">
               <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
               <Input
@@ -211,7 +213,7 @@ export function TransactionForm({
               />
             </div>
           </Field>
-          <Field label="Cuenta" required>
+          <Field label={t('common.account')} required>
             <div className="relative">
               <Wallet className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
               <Select
@@ -219,7 +221,7 @@ export function TransactionForm({
                 onChange={(e) => setAccountId(e.target.value)}
                 className="pl-9"
               >
-                <option value="">Selecciona cuenta</option>
+                <option value="">{t('txform.selecciona-cuenta')}</option>
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name} ({a.currency})
@@ -231,9 +233,9 @@ export function TransactionForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Categoría">
+          <Field label={t('common.category')}>
             <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-              <option value="">Sin categoría</option>
+              <option value="">{t('recurringPage.sin-categoria')}</option>
               {categoryOptions.map((option) => (
                 <option key={option.id} value={option.id}>
                   {'· '.repeat(option.depth)}
@@ -242,11 +244,11 @@ export function TransactionForm({
               ))}
             </Select>
           </Field>
-          <Field label="Beneficiario / Comercio">
+          <Field label={t('txform.beneficiario-comercio')}>
             <Input
               value={payee}
               onChange={(e) => setPayee(e.target.value)}
-              placeholder="Ej. Supermercado"
+              placeholder={t('txform.ej-supermercado')}
             />
           </Field>
         </div>
@@ -261,15 +263,15 @@ export function TransactionForm({
             </span>
             {selectedCategory.name}
             <span className="text-ink-400">·</span>
-            <span>{kind === 'income' ? 'Ingreso' : 'Gasto'}</span>
+            <span>{kind === 'income' ? t('recurringPage.ingreso') : t('recurringPage.gasto')}</span>
           </div>
         )}
 
-        <Field label="Notas">
+        <Field label={t('common.notes')}>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Detalles opcionales…"
+            placeholder={t('txform.detalles-opcionales')}
             rows={2}
           />
         </Field>
@@ -277,7 +279,7 @@ export function TransactionForm({
         {tags.length > 0 && (
           <div>
             <p className="label flex items-center gap-1.5">
-              <TagIcon className="h-3.5 w-3.5" /> Etiquetas
+              <TagIcon className="h-3.5 w-3.5" /> {t('common.tags')}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {tags.map((tag) => {
@@ -309,7 +311,7 @@ export function TransactionForm({
 
         {accounts.length === 0 && (
           <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
-            Necesitas crear una cuenta antes de registrar movimientos.
+            {t('txform.necesitas-crear-una-cuenta-antes-de-registrar-mo')}
           </p>
         )}
 

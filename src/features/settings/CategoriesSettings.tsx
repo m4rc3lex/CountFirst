@@ -20,6 +20,8 @@ import {
   cn,
 } from '../../components/ui';
 import { toast } from '../../store/useToast';
+import { t } from '../../i18n';
+
 
 function CategoryForm({
   open,
@@ -64,7 +66,7 @@ function CategoryForm({
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!name.trim()) {
-      setError('Ponle un nombre a la categoría.');
+      setError(t('categories.ponle-un-nombre-a-la-categoria'));
       return;
     }
     const duplicate = data.categories.some(
@@ -74,7 +76,7 @@ function CategoryForm({
         c.name.trim().toLowerCase() === name.trim().toLowerCase(),
     );
     if (duplicate) {
-      setError('Ya existe una categoría con ese nombre.');
+      setError(t('categories.ya-existe-una-categoria-con-ese-nombre'));
       return;
     }
     if (category) {
@@ -90,7 +92,7 @@ function CategoryForm({
           };
         }
       });
-      toast.success('Categoría actualizada');
+      toast.success(t('categories.categoria-actualizada'));
     } else {
       const maxOrder = Math.max(
         0,
@@ -107,7 +109,7 @@ function CategoryForm({
           order: maxOrder + 1,
         });
       });
-      toast.success('Categoría creada');
+      toast.success(t('categories.categoria-creada'));
     }
     onClose();
   };
@@ -116,15 +118,15 @@ function CategoryForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={category ? 'Editar categoría' : 'Nueva categoría'}
+      title={category ? t('categories.editar-categoria') : t('categories.nueva-categoria')}
       size="md"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button type="submit" form="category-form">
-            {category ? 'Guardar cambios' : 'Crear categoría'}
+            {category ? t('categories.guardar-cambios') : t('categories.crear-categoria')}
           </Button>
         </>
       }
@@ -139,18 +141,18 @@ function CategoryForm({
           </span>
           <div>
             <p className="text-sm font-semibold text-ink-900 dark:text-white">
-              {name || 'Nombre de la categoría'}
+              {name || t('categories.nombre-de-la-categoria')}
             </p>
-            <p className="text-[11px] text-ink-500">{kind === 'expense' ? 'Gasto' : 'Ingreso'}</p>
+            <p className="text-[11px] text-ink-500">{kind === 'expense' ? t('recurringPage.gasto') : t('recurringPage.ingreso')}</p>
           </div>
         </div>
 
-        <Field label="Nombre" required>
-          <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Comida" />
+        <Field label={t('common.name')} required>
+          <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={t('categories.ej-comida')} />
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Tipo">
+          <Field label={t('common.type')}>
             <Select
               value={kind}
               onChange={(e) => {
@@ -159,13 +161,13 @@ function CategoryForm({
               }}
               disabled={Boolean(category)}
             >
-              <option value="expense">Gasto</option>
-              <option value="income">Ingreso</option>
+              <option value="expense">{t('recurringPage.gasto')}</option>
+              <option value="income">{t('recurringPage.ingreso')}</option>
             </Select>
           </Field>
-          <Field label="Categoría padre" hint="Opcional, para crear subcategorías.">
+          <Field label={t('categories.categoria-padre')} hint={t('categories.opcional-para-crear-subcategorias')}>
             <Select value={parentId} onChange={(e) => setParentId(e.target.value)}>
-              <option value="">Ninguna</option>
+              <option value="">{t('categories.ninguna')}</option>
               {parents.map((option) => (
                 <option key={option.id} value={option.id}>
                   {'· '.repeat(option.depth)}
@@ -177,10 +179,10 @@ function CategoryForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Color">
+          <Field label={t('common.color')}>
             <ColorPicker value={color} onChange={setColor} />
           </Field>
-          <Field label="Icono">
+          <Field label={t('common.icon')}>
             <IconPicker value={icon} onChange={setIcon} />
           </Field>
         </div>
@@ -241,7 +243,7 @@ export function CategoriesSettings() {
                   : 'text-ink-500 hover:text-ink-800 dark:text-ink-400',
               )}
             >
-              {option === 'expense' ? 'Gastos' : 'Ingresos'}
+              {option === 'expense' ? t('common.expense') : t('common.income')}
             </button>
           ))}
         </div>
@@ -253,13 +255,13 @@ export function CategoriesSettings() {
           icon={<Plus className="h-4 w-4" />}
           size="sm"
         >
-          Nueva categoría
+          {t('categories.nueva-categoria')}
         </Button>
       </div>
 
       <Card className="overflow-hidden">
         {options.length === 0 ? (
-          <div className="p-8 text-center text-sm text-ink-500">No hay categorías.</div>
+          <div className="p-8 text-center text-sm text-ink-500">{t('categories.no-hay-categorias')}</div>
         ) : (
           options.map((option) => {
             const category = data.categories.find((c) => c.id === option.id)!;
@@ -281,13 +283,23 @@ export function CategoriesSettings() {
                     {option.name}
                   </p>
                   <p className="text-[11px] text-ink-500 dark:text-ink-400">
-                    {stats?.transactions ?? 0} movimientos
-                    {stats?.budgets ? ` · ${stats.budgets} presupuestos` : ''}
-                    {stats?.recurring ? ` · ${stats.recurring} recurrentes` : ''}
+                    {(stats?.transactions ?? 0) === 1
+                      ? t('tx.countOne', { count: stats?.transactions ?? 0 })
+                      : t('tx.countOther', { count: stats?.transactions ?? 0 })}
+                    {stats?.budgets
+                      ? stats.budgets === 1
+                        ? ` · ${t('budgets.countOne', { count: stats.budgets })}`
+                        : ` · ${t('budgets.countOther', { count: stats.budgets })}`
+                      : ''}
+                    {stats?.recurring
+                      ? stats.recurring === 1
+                        ? ` · ${t('recurringPage.countOne', { count: stats.recurring })}`
+                        : ` · ${t('recurringPage.countOther', { count: stats.recurring })}`
+                      : ''}
                   </p>
                 </div>
                 <Badge tone={category.kind === 'expense' ? 'danger' : 'success'}>
-                  {category.kind === 'expense' ? 'Gasto' : 'Ingreso'}
+                  {category.kind === 'expense' ? t('recurringPage.gasto') : t('recurringPage.ingreso')}
                 </Badge>
                 <div className="flex items-center gap-0.5">
                   <Button
@@ -297,7 +309,7 @@ export function CategoriesSettings() {
                       setEditing(category);
                       setFormOpen(true);
                     }}
-                    aria-label="Editar categoría"
+                    aria-label={t('categories.editar-categoria')}
                   >
                     <Pencil className="h-4 w-4" />
                   </Button>
@@ -306,7 +318,7 @@ export function CategoriesSettings() {
                     size="icon-sm"
                     className="hover:text-rose-600"
                     onClick={() => setDeleting(category)}
-                    aria-label="Eliminar categoría"
+                    aria-label={t('categories.eliminar-categoria')}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -330,15 +342,14 @@ export function CategoriesSettings() {
         onConfirm={() => {
           if (!deleting) return;
           deleteCategory(deleting.id);
-          toast.success('Categoría eliminada');
+          toast.success(t('categories.categoria-eliminada'));
           setDeleting(null);
         }}
-        title="Eliminar categoría"
+        title={t('categories.eliminar-categoria')}
         message={
           <p>
-            La categoría <strong>{deleting?.name}</strong> se eliminará. Sus{' '}
-            <strong>{deletingCount}</strong> movimientos quedarán sin categoría y sus presupuestos
-            asociados también se eliminarán. Las subcategorías pasarán al nivel superior.
+            {t('categories.la-categoria')} <strong>{deleting?.name}</strong> {t('categories.se-eliminara-sus')}{' '}
+            <strong>{deletingCount}</strong> {t('categories.movimientos-quedaran-sin-categoria-y-sus-presupu')}
           </p>
         }
       />
