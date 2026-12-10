@@ -3,6 +3,8 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AlertTriangle, Loader2, RotateCcw } from 'lucide-react';
 import { useAppStore } from './store/useAppStore';
 import { applyTheme, watchTheme } from './lib/theme';
+import { downloadBackup } from './lib/backup';
+import { toast } from './store/useToast';
 import { AppShell } from './components/layout/AppShell';
 import { LockScreen } from './components/LockScreen';
 import { Onboarding } from './components/Onboarding';
@@ -74,8 +76,11 @@ function ErrorScreen() {
 function MainApp() {
   const status = useAppStore((s) => s.status);
   const data = useAppStore((s) => s.data);
+  const encrypted = useAppStore((s) => s.encrypted);
   const runAutoPost = useAppStore((s) => s.runAutoPost);
+  const updateSettings = useAppStore((s) => s.updateSettings);
   const autoPosted = useRef(false);
+  const autoDownloaded = useRef(false);
 
   const theme = data?.settings.theme ?? 'system';
 
@@ -89,6 +94,29 @@ function MainApp() {
     autoPosted.current = true;
     runAutoPost();
   }, [status, data, runAutoPost]);
+
+  useEffect(() => {
+    if (
+      status !== 'unlocked' ||
+      !data?.settings.onboarded ||
+      !data.settings.autoDownloadBackup ||
+      encrypted ||
+      autoDownloaded.current
+    ) {
+      return;
+    }
+    const last = data.settings.lastBackupAt
+      ? new Date(data.settings.lastBackupAt).getTime()
+      : 0;
+    if (Date.now() - last < 7 * 24 * 60 * 60 * 1000) return;
+    autoDownloaded.current = true;
+    downloadBackup(data);
+    updateSettings({ lastBackupAt: new Date().toISOString() });
+    toast.info(
+      'Copia de seguridad semanal',
+      'Se ha descargado una copia automática en tu carpeta de descargas.',
+    );
+  }, [status, data, encrypted, updateSettings]);
 
   if (status === 'loading') return <Splash />;
   if (status === 'error') return <ErrorScreen />;

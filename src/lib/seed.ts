@@ -43,6 +43,7 @@ export function defaultSettings(overrides: Partial<Settings> = {}): Settings {
     onboarded: false,
     createdAt: new Date().toISOString(),
     lastBackupAt: null,
+    autoDownloadBackup: false,
     ...overrides,
   };
 }

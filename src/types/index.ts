@@ -20,6 +20,8 @@ export interface Settings {
   onboarded: boolean;
   createdAt: string;
   lastBackupAt: string | null;
+  /** Fallback for browsers without the File System Access API. */
+  autoDownloadBackup: boolean;
 }
 
 export interface Account {

@@ -6,6 +6,7 @@ import { Button, Input, Modal } from './ui';
 export function LockScreen() {
   const unlock = useAppStore((s) => s.unlock);
   const error = useAppStore((s) => s.error);
+  const recoveryMode = useAppStore((s) => s.recoveryMode);
   const wipeAndReset = useAppStore((s) => s.wipeAndReset);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -34,7 +35,11 @@ export function LockScreen() {
           <h1 className="mt-5 text-2xl font-bold text-white">
             Count<span className="text-brand-300">First</span>
           </h1>
-          <p className="mt-1 text-sm text-ink-400">Tus finanzas, cifradas y solo tuyas.</p>
+          <p className="mt-1 max-w-xs text-center text-sm text-ink-400">
+            {recoveryMode
+              ? 'Hemos encontrado una copia de seguridad cifrada. Introduce su contraseña para restaurarla.'
+              : 'Tus finanzas, cifradas y solo tuyas.'}
+          </p>
         </div>
 
         <form

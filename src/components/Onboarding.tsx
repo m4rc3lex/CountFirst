@@ -16,6 +16,7 @@ import { newId } from '../lib/id';
 import { parseAmount, toAmountInput } from '../lib/money';
 import { AppIcon } from '../lib/icons';
 import { Button, Card, Field, IconPicker, Input, Select, ColorPicker, cn } from './ui';
+import { RestoreBackupDialog } from './RestoreBackupDialog';
 import { toast } from '../store/useToast';
 import { applyTheme } from '../lib/theme';
 
@@ -39,6 +40,7 @@ export function Onboarding() {
   const [initial, setInitial] = useState('0');
   const [color, setColor] = useState('#6366f1');
   const [icon, setIcon] = useState('landmark');
+  const [restoreOpen, setRestoreOpen] = useState(false);
 
   const finish = (createAccount: boolean) => {
     updateSettings({ onboarded: true, baseCurrency, theme });
@@ -175,6 +177,13 @@ export function Onboarding() {
                 La moneda base se usa para consolidar tus informes. Cada cuenta puede tener su propia
                 moneda.
               </p>
+              <button
+                type="button"
+                onClick={() => setRestoreOpen(true)}
+                className="mt-4 w-full text-center text-xs text-ink-400 underline-offset-4 hover:text-white hover:underline"
+              >
+                ¿Ya usabas CountFirst? Restaurar copia de seguridad
+              </button>
             </div>
           )}
 
@@ -280,7 +289,7 @@ export function Onboarding() {
                 </p>
                 <p className="flex items-center gap-2 text-xs text-ink-300">
                   <CloudOff className="h-4 w-4 text-brand-300" />
-                  Exporta copias de seguridad periódicamente desde Ajustes.
+                  Activa la copia automática en disco desde Ajustes → Datos.
                 </p>
                 <p className="flex items-center gap-2 text-xs text-ink-300">
                   <ShieldCheck className="h-4 w-4 text-amber-300" />
@@ -306,6 +315,8 @@ export function Onboarding() {
           )}
         </div>
       </div>
+
+      <RestoreBackupDialog open={restoreOpen} onClose={() => setRestoreOpen(false)} />
     </div>
   );
 }

@@ -1,21 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { buildBackupJson, parseBackupJson } from '../src/lib/backup';
+import {
+  buildBackupJson,
+  buildEncryptedBackupJson,
+  decryptBackupJson,
+  inspectBackupJson,
+  parseBackupJson,
+} from '../src/lib/backup';
+import { createSaltAndKey } from '../src/lib/crypto';
 import { createEmptyData, ensureDataShape } from '../src/lib/seed';
+
+function sampleData() {
+  const data = createEmptyData({ baseCurrency: 'USD', onboarded: true });
+  data.accounts.push({
+    id: 'a1',
+    name: 'Cuenta',
+    type: 'bank',
+    currency: 'USD',
+    initialBalance: 500,
+    color: '#6366f1',
+    icon: 'landmark',
+    archived: false,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  });
+  return data;
+}
 
 describe('backup', () => {
   it('round-trips app data', () => {
-    const data = createEmptyData({ baseCurrency: 'USD', onboarded: true });
-    data.accounts.push({
-      id: 'a1',
-      name: 'Cuenta',
-      type: 'bank',
-      currency: 'USD',
-      initialBalance: 500,
-      color: '#6366f1',
-      icon: 'landmark',
-      archived: false,
-      createdAt: '2026-01-01T00:00:00.000Z',
-    });
+    const data = sampleData();
     const json = buildBackupJson(data);
     const restored = parseBackupJson(json);
     expect(restored.settings.baseCurrency).toBe('USD');
@@ -28,6 +40,25 @@ describe('backup', () => {
     expect(() => parseBackupJson('{')).toThrow('JSON');
     expect(() => parseBackupJson('"hola"')).toThrow('CountFirst');
     expect(() => parseBackupJson('{"foo":1}')).toThrow('CountFirst');
+  });
+
+  it('encrypts and decrypts backups', async () => {
+    const data = sampleData();
+    const { salt, key } = await createSaltAndKey('contraseña-maestra');
+    const json = await buildEncryptedBackupJson(data, salt, key);
+    expect(json).not.toContain('"Cuenta"');
+    expect(inspectBackupJson(json)).toMatchObject({ kind: 'encrypted', salt });
+
+    await expect(decryptBackupJson(json, 'incorrecta')).rejects.toThrow('Contraseña');
+    const restored = await decryptBackupJson(json, 'contraseña-maestra');
+    expect(restored.data.accounts[0].name).toBe('Cuenta');
+    expect(restored.encryption?.salt).toBe(salt);
+  });
+
+  it('does not parse encrypted backups as plain JSON', async () => {
+    const { salt, key } = await createSaltAndKey('clave');
+    const json = await buildEncryptedBackupJson(sampleData(), salt, key);
+    expect(() => parseBackupJson(json)).toThrow('cifrada');
   });
 });
 

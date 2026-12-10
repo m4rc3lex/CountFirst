@@ -13,6 +13,15 @@ import { newId } from '../lib/id';
 import { advancePast, dueDates, pendingRecurring } from '../lib/recurring';
 import { todayISO } from '../lib/dates';
 import { toast } from './useToast';
+import {
+  cancelScheduledAutoBackup,
+  disableAutoBackup,
+  flushAutoBackup,
+  readAutoBackupFile,
+  scheduleAutoBackup,
+  writeAutoBackup,
+} from '../lib/autoBackup';
+import { inspectBackupJson } from '../lib/backup';
 
 export type AppStatus = 'loading' | 'locked' | 'unlocked' | 'error';
 
@@ -33,6 +42,8 @@ interface AppStore {
   encrypted: boolean;
   cryptoKey: CryptoKey | null;
   error: string | null;
+  /** True when the lock screen is asking for the password of a recovered backup. */
+  recoveryMode: boolean;
   init: () => Promise<void>;
   unlock: (password: string) => Promise<boolean>;
   lock: () => Promise<void>;
@@ -41,10 +52,14 @@ interface AppStore {
   changePassword: (password: string) => Promise<void>;
   wipeAndReset: () => Promise<void>;
   mutate: (recipe: (draft: AppData) => void) => void;
-  replaceData: (data: AppData) => void;
-  resetData: () => void;
+  restoreBackup: (
+    data: AppData,
+    encryption?: { key: CryptoKey; salt: string } | null,
+  ) => void;
+  resetData: () => Promise<void>;
   updateSettings: (patch: Partial<Settings>) => void;
   flush: () => Promise<void>;
+  writeAutoBackupNow: () => Promise<boolean>;
   upsertTransfer: (input: TransferInput) => void;
   deleteTransfer: (transferId: string) => void;
   deleteTransaction: (id: string) => void;
@@ -61,6 +76,7 @@ interface AppStore {
 let initPromise: Promise<void> | null = null;
 let salt: string | null = null;
 let pendingVault: VaultRow | null = null;
+let pendingRestore = false;
 let writeChain: Promise<void> = Promise.resolve();
 
 function addRecurringTransactions(data: AppData, rule: RecurringRule, date: string): void {
@@ -154,6 +170,11 @@ export const useAppStore = create<AppStore>((set, get) => {
             updatedAt: Date.now(),
           });
         }
+        scheduleAutoBackup(snapshot, {
+          encrypted,
+          key,
+          salt: saltValue,
+        });
       })
       .catch((err) => {
         console.error('Error guardando los datos', err);
@@ -174,6 +195,7 @@ export const useAppStore = create<AppStore>((set, get) => {
     encrypted: false,
     cryptoKey: null,
     error: null,
+    recoveryMode: false,
 
     init: async () => {
       if (initPromise) return initPromise;
@@ -181,6 +203,58 @@ export const useAppStore = create<AppStore>((set, get) => {
         try {
           const row = await db.vault.get(VAULT_KEY);
           if (!row) {
+            // A missing vault can mean that browser storage was cleared. If an
+            // automatic backup file is still accessible, recover it first.
+            const auto = await readAutoBackupFile();
+            if (auto) {
+              try {
+                const payload = inspectBackupJson(auto.text);
+                if (payload.kind === 'plain') {
+                  await db.vault.put({
+                    key: VAULT_KEY,
+                    version: APP_VERSION,
+                    encrypted: false,
+                    payload: JSON.stringify(payload.data),
+                    updatedAt: Date.now(),
+                  });
+                  set({
+                    status: 'unlocked',
+                    data: payload.data,
+                    encrypted: false,
+                    cryptoKey: null,
+                    error: null,
+                    recoveryMode: false,
+                  });
+                  toast.success(
+                    'Copia restaurada',
+                    `Se han recuperado tus datos desde ${auto.name}.`,
+                  );
+                  return;
+                }
+                // Encrypted backups need the password, so show the lock screen.
+                pendingVault = {
+                  key: VAULT_KEY,
+                  version: APP_VERSION,
+                  encrypted: true,
+                  salt: payload.salt,
+                  payload: payload.payload,
+                  updatedAt: Date.now(),
+                };
+                pendingRestore = true;
+                set({
+                  status: 'locked',
+                  data: null,
+                  encrypted: true,
+                  cryptoKey: null,
+                  error: null,
+                  recoveryMode: true,
+                });
+                return;
+              } catch (err) {
+                console.error('No se pudo leer la copia automática', err);
+              }
+            }
+
             const data = createEmptyData();
             await db.vault.put({
               key: VAULT_KEY,
@@ -189,7 +263,14 @@ export const useAppStore = create<AppStore>((set, get) => {
               payload: JSON.stringify(data),
               updatedAt: Date.now(),
             });
-            set({ status: 'unlocked', data, encrypted: false, cryptoKey: null, error: null });
+            set({
+              status: 'unlocked',
+              data,
+              encrypted: false,
+              cryptoKey: null,
+              error: null,
+              recoveryMode: false,
+            });
             return;
           }
           if (row.encrypted) {
@@ -220,9 +301,25 @@ export const useAppStore = create<AppStore>((set, get) => {
         const key = await deriveKeyFromSalt(password, row.salt);
         const plain = await decryptWithKey(row.payload, key);
         const data = ensureDataShape(JSON.parse(plain) as AppData);
+        const restored = pendingRestore;
         salt = row.salt;
         pendingVault = null;
-        set({ status: 'unlocked', data, cryptoKey: key, encrypted: true, error: null });
+        pendingRestore = false;
+        if (restored) {
+          await enqueueWrite(data, true, key, row.salt);
+          toast.success(
+            'Copia restaurada',
+            'Se han recuperado tus datos desde la copia automática cifrada.',
+          );
+        }
+        set({
+          status: 'unlocked',
+          data,
+          cryptoKey: key,
+          encrypted: true,
+          error: null,
+          recoveryMode: false,
+        });
         return true;
       } catch {
         set({ error: 'Contraseña incorrecta. Vuelve a intentarlo.' });
@@ -278,8 +375,15 @@ export const useAppStore = create<AppStore>((set, get) => {
     },
 
     wipeAndReset: async () => {
+      cancelScheduledAutoBackup();
+      try {
+        await disableAutoBackup();
+      } catch (err) {
+        console.error('No se pudo desactivar la copia automática', err);
+      }
       const data = createResetData(get().data?.settings);
       pendingVault = null;
+      pendingRestore = false;
       salt = null;
       await db.vault.put({
         key: VAULT_KEY,
@@ -288,7 +392,14 @@ export const useAppStore = create<AppStore>((set, get) => {
         payload: JSON.stringify(data),
         updatedAt: Date.now(),
       });
-      set({ status: 'unlocked', data, encrypted: false, cryptoKey: null, error: null });
+      set({
+        status: 'unlocked',
+        data,
+        encrypted: false,
+        cryptoKey: null,
+        error: null,
+        recoveryMode: false,
+      });
     },
 
     mutate: (recipe) => {
@@ -300,15 +411,34 @@ export const useAppStore = create<AppStore>((set, get) => {
       void persistCurrent(draft);
     },
 
-    replaceData: (data) => {
-      set({ data, error: null });
-      void persistCurrent(data);
+    restoreBackup: (data, encryption) => {
+      if (encryption) {
+        salt = encryption.salt;
+        set({
+          data,
+          encrypted: true,
+          cryptoKey: encryption.key,
+          error: null,
+          recoveryMode: false,
+        });
+        void enqueueWrite(data, true, encryption.key, encryption.salt);
+      } else {
+        set({ data, error: null, recoveryMode: false });
+        void persistCurrent(data);
+      }
     },
 
-    resetData: () => {
+    resetData: async () => {
+      // Keep the last backup file intact: never overwrite it with an empty app.
+      cancelScheduledAutoBackup();
+      try {
+        await disableAutoBackup();
+      } catch (err) {
+        console.error('No se pudo desactivar la copia automática', err);
+      }
       const data = createResetData(get().data?.settings);
       set({ data, error: null });
-      void persistCurrent(data);
+      await persistCurrent(data);
     },
 
     updateSettings: (patch) => {
@@ -322,6 +452,35 @@ export const useAppStore = create<AppStore>((set, get) => {
     flush: async () => {
       await persistCurrent();
       await writeChain;
+      await flushAutoBackup();
+    },
+
+    writeAutoBackupNow: async () => {
+      const data = get().data;
+      if (!data) return false;
+      try {
+        const ok = await writeAutoBackup(data, {
+          encrypted: get().encrypted,
+          key: get().cryptoKey,
+          salt,
+          requestPermission: true,
+        });
+        if (ok) {
+          toast.success('Copia actualizada', 'El archivo de respaldo se ha actualizado.');
+        } else {
+          toast.error(
+            'No se pudo actualizar la copia',
+            'Concede permiso al archivo desde Ajustes → Datos.',
+          );
+        }
+        return ok;
+      } catch (err) {
+        toast.error(
+          'No se pudo actualizar la copia',
+          err instanceof Error ? err.message : 'Ha ocurrido un error inesperado.',
+        );
+        return false;
+      }
     },
 
     upsertTransfer: (input) => {

@@ -28,6 +28,9 @@ cifrados con una contraseña maestra.
 - **Importación CSV** con asistente de columnas, detección automática de fechas/importes y
   protección frente a duplicados.
 - **Copias de seguridad** JSON completas y restauración desde Ajustes.
+- **Copia automática en disco**: elige un archivo JSON y CountFirst lo actualiza tras cada cambio.
+  El archivo sobrevive al borrado de los datos del navegador. También hay descarga semanal de
+  respaldo para navegadores sin File System Access API.
 - **Cifrado opcional** con contraseña maestra (AES-256-GCM + PBKDF2-SHA256, 310 000 iteraciones).
 - **PWA instalable** y funcional sin conexión.
 - **Tema claro, oscuro o según el sistema** y diseño responsive.
@@ -89,8 +92,24 @@ El cifrado se activa en **Ajustes → Seguridad**:
 > ⚠️ **No hay recuperación de contraseña.** Si la olvidas, la única opción es borrar el
 > almacén local y empezar de cero. Guarda copias de seguridad con frecuencia.
 >
-> Las copias de seguridad JSON **no están cifradas**, aunque el cifrado esté activo.
+> Las copias de seguridad **manuales** son JSON sin cifrar, aunque el cifrado esté activo.
 > Custódialas en un lugar seguro.
+
+### Copia automática en disco
+
+En **Ajustes → Datos** puedes elegir un archivo JSON (por ejemplo,
+`Documentos/countfirst-backup.json`). CountFirst lo reescribe en segundo plano después de cada
+cambio, de modo que el respaldo vive **fuera del navegador**.
+
+- Si el cifrado está activo, la copia automática también se guarda cifrada y se restaura con la
+  contraseña maestra.
+- Si borras los datos del navegador, el archivo sigue en disco. Al abrir CountFirst de nuevo
+  tendrás que volver a seleccionarlo una vez para restaurarlo, porque el navegador también elimina
+  el permiso de acceso.
+- Al restablecer la aplicación, la copia automática se **desactiva antes** de vaciar los datos
+  para no sobrescribir el último respaldo bueno. El archivo no se borra.
+- La copia automática requiere **Chrome o Edge** (File System Access API). En Firefox/Safari
+  puedes activar una descarga de seguridad cada 7 días.
 
 ---
 
