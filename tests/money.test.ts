@@ -9,6 +9,7 @@ import {
   rateBetween,
   toAmountInput,
 } from '../src/lib/money';
+import { currencyInfo } from '../src/lib/currencies';
 import type { ExchangeRate } from '../src/types';
 
 const rate = (from: string, to: string, value: number, date = '2026-01-01'): ExchangeRate => ({
@@ -66,6 +67,18 @@ describe('formatting', () => {
     expect(formatMoney(15000, 'EUR', { compact: true })).toMatch(/15/);
     expect(formatMoney(10, 'EUR', { signed: true }).startsWith('+')).toBe(true);
     expect(formatMoney(-10, 'EUR', { signed: true }).startsWith('-')).toBe(true);
+  });
+
+  it('includes and formats the Cuban peso', () => {
+    expect(currencyInfo('CUP')).toEqual({
+      code: 'CUP',
+      name: 'Peso cubano',
+      symbol: 'CUP',
+      decimals: 2,
+    });
+    const formatted = formatMoney(1234.5, 'CUP');
+    expect(formatted).toContain('1234,50');
+    expect(formatted).toContain('CUP');
   });
 });
 

@@ -17,6 +17,7 @@ export const CURRENCIES: CurrencyInfo[] = [
   { code: 'ARS', name: 'Peso argentino', symbol: 'AR$', decimals: 2 },
   { code: 'CLP', name: 'Peso chileno', symbol: 'CL$', decimals: 0 },
   { code: 'COP', name: 'Peso colombiano', symbol: 'CO$', decimals: 0 },
+  { code: 'CUP', name: 'Peso cubano', symbol: 'CUP', decimals: 2 },
   { code: 'BRL', name: 'Real brasileño', symbol: 'R$', decimals: 2 },
   { code: 'PEN', name: 'Sol peruano', symbol: 'S/', decimals: 2 },
   { code: 'UYU', name: 'Peso uruguayo', symbol: '$U', decimals: 2 },
