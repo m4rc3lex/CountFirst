@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import {
   Database,
   Download,
+  ExternalLink,
   FileJson,
   FileSpreadsheet,
   FolderOpen,
   HardDrive,
   RefreshCw,
   RotateCcw,
+  Smartphone,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -22,10 +24,15 @@ import {
   supportsAutoBackup,
   type AutoBackupStatus,
 } from '../../lib/autoBackup';
-import { Badge, Button, Card, ConfirmDialog } from '../../components/ui';
+import { Badge, Button, Card, ConfirmDialog, buttonClasses } from '../../components/ui';
 import { RestoreBackupDialog } from '../../components/RestoreBackupDialog';
 import { toast } from '../../store/useToast';
 import { ImportWizard } from '../import/ImportWizard';
+import {
+  ANDROID_APK_URL,
+  ANDROID_RELEASE_URL,
+  isRunningInAndroidApp,
+} from '../../lib/appLinks';
 import { t } from '../../i18n';
 
 
@@ -363,6 +370,47 @@ export function DataSettings() {
           </p>
         </Card>
       </div>
+
+      {!isRunningInAndroidApp() && (
+        <Card className="p-5">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
+              <Smartphone className="h-5 w-5" />
+            </span>
+            <div>
+              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
+                {t('data.app-para-android')}
+              </h3>
+              <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
+                {t('data.la-misma-app-como-apk-funciona-sin-conexion-sin-p')}
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href={ANDROID_APK_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClasses('primary')}
+            >
+              <Download className="h-4 w-4" />
+              {t('data.descargar-apk')}
+            </a>
+            <a
+              href={ANDROID_RELEASE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClasses('outline')}
+            >
+              <ExternalLink className="h-4 w-4" />
+              {t('data.notas-y-versiones')}
+            </a>
+          </div>
+          <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
+            {t('data.el-codigo-de-la-app-esta-en-el-repositorio-countfirstandroi')}
+          </p>
+        </Card>
+      )}
 
       <Card className="border-rose-200 p-5 dark:border-rose-500/20">
         <div className="flex items-start gap-3">

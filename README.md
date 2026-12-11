@@ -1,5 +1,7 @@
 # CountFirst
 
+[![Descargar para Android](https://img.shields.io/badge/Android-APK%201.0.0-3DDC84?logo=android&logoColor=white)](https://github.com/m4rc3lex/CountFirst/releases/tag/android-v1.0.0)
+
 Gestor de finanzas personales **100 % local**, en español y sin servidores. Tus datos viven
 únicamente en el almacenamiento de tu navegador (IndexedDB) y, si lo activas, se guardan
 cifrados con una contraseña maestra.
@@ -33,6 +35,8 @@ cifrados con una contraseña maestra.
   respaldo para navegadores sin File System Access API.
 - **Cifrado opcional** con contraseña maestra (AES-256-GCM + PBKDF2-SHA256, 310 000 iteraciones).
 - **PWA instalable** y funcional sin conexión.
+- **App Android** en APK con la misma interfaz, sin permiso de Internet y con las mismas copias
+  de seguridad JSON.
 - **Tema claro, oscuro o según el sistema** y diseño responsive.
 
 ---
@@ -74,6 +78,26 @@ El build es completamente estático. Sube el contenido de `dist/` a cualquier ho
 así que funciona tanto en la raíz del dominio como en una subcarpeta, **sin reglas de
 reescritura**. Para que el service worker y la instalación PWA funcionen, sirve la app por
 HTTPS (o en `localhost`).
+
+---
+
+## App Android
+
+La misma app, empaquetada como APK. Interfaz, lógica financiera, cifrado y copias de
+seguridad son exactamente los mismos archivos que la web.
+
+- **100 % local**: la app no declara el permiso de Internet, así que no puede enviar datos.
+- Funciona **sin conexión**.
+- Restaura las copias `countfirst-backup-*.json` exportadas desde la web.
+- Exportaciones JSON y CSV se guardan en `Descargas/CountFirst` (Android 10+) o en la carpeta
+  que elijas (Android 8 y 9).
+
+**[Descargar APK](https://github.com/m4rc3lex/CountFirst/releases/download/android-v1.0.0/countfirst-android-1.0.0.apk)**
+· [Notas y versiones](https://github.com/m4rc3lex/CountFirst/releases/tag/android-v1.0.0)
+
+Tras descargar el archivo, ábrelo en el teléfono y permite la instalación desde esa fuente
+cuando Android lo pida. El código de la app Android vive en un repositorio aparte:
+[`CountFirstAndroid`](https://github.com/m4rc3lex/CountFirstAndroid).
 
 ---
 
