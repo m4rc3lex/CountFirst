@@ -31,7 +31,9 @@ import { ImportWizard } from '../import/ImportWizard';
 import {
   ANDROID_APK_URL,
   ANDROID_RELEASE_URL,
+  getAndroidBridge,
   isRunningInAndroidApp,
+  type AndroidUpdatePayload,
 } from '../../lib/appLinks';
 import { t } from '../../i18n';
 
@@ -63,7 +65,10 @@ export function DataSettings() {
   const [storage, setStorage] = useState<{ usage: number; quota: number } | null>(null);
   const [autoStatus, setAutoStatus] = useState<AutoBackupStatus | null>(null);
   const [autoBusy, setAutoBusy] = useState(false);
+  const [updateBusy, setUpdateBusy] = useState(false);
   const supported = supportsAutoBackup();
+  const isAndroid = isRunningInAndroidApp();
+  const androidBridge = getAndroidBridge();
 
   const refreshAuto = async () => {
     try {
@@ -77,14 +82,30 @@ export function DataSettings() {
     if (typeof navigator !== 'undefined' && navigator.storage?.estimate) {
       navigator.storage
         .estimate()
-        .then((estimate) =>
-          setStorage({ usage: estimate.usage ?? 0, quota: estimate.quota ?? 0 }),
-        )
+        .then((estimate) => setStorage({ usage: estimate.usage ?? 0, quota: estimate.quota ?? 0 }))
         .catch(() => undefined);
     }
     void refreshAuto();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!isAndroid) return;
+    (window as Window & { __cfAndroidUpdate?: (s: string, m: string, n: string, nt: string, c: number) => void })
+      .__cfAndroidUpdate = (s, m, n, nt) => {
+        setUpdateBusy(false);
+        if (s === 'upToDate') toast.success(t('data.app-android'), m || t('data.ya-tienes-la-ultima-version'));
+        else if (s === 'error') toast.error(t('data.actualizaciones'), m || t('data.no-se-pudo-comprobar-actualizaciones'));
+        else if (s === 'available') {
+          toast.info(t('data.actualizacion-disponible'), n ? `${n}${nt ? ` · ${nt}` : ''}` : undefined);
+        }
+        if (s !== 'available') {
+          (window as Window & { __cfAndroidUpdate?: unknown }).__cfAndroidUpdate = undefined;
+        }
+      };
+    return () => {
+      (window as Window & { __cfAndroidUpdate?: unknown }).__cfAndroidUpdate = undefined;
+    };
+  }, [isAndroid]);
 
   const backup = () => {
     downloadBackup(data);
@@ -100,6 +121,13 @@ export function DataSettings() {
       'text/csv;charset=utf-8',
     );
     toast.success(t('data.movimientos-exportados'), t('data.se-ha-descargado-el-csv-completo'));
+  };
+
+  const checkUpdate = () => {
+    if (!androidBridge) return;
+    setUpdateBusy(true);
+    toast.info(t('data.busqueda-actualizaciones'), t('data.comprobando-versiones'));
+    androidBridge.checkForUpdate();
   };
 
   const enableAutoBackup = async () => {
@@ -371,46 +399,51 @@ export function DataSettings() {
         </Card>
       </div>
 
-      {!isRunningInAndroidApp() && (
-        <Card className="p-5">
-          <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
-              <Smartphone className="h-5 w-5" />
-            </span>
-            <div>
-              <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
-                {t('data.app-para-android')}
-              </h3>
-              <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                {t('data.la-misma-app-como-apk-funciona-sin-conexion-sin-p')}
+      <Card className="p-5">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
+            <Smartphone className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-sm font-semibold text-ink-900 dark:text-white">
+              {t('data.app-para-android')}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
+              {isAndroid
+                ? t('data.tus-datos-se-guardan-en-el-almacenamiento-privado-de-la-ap')
+                : t('data.la-misma-app-como-apk-funciona-sin-conexion-sin-p')}
+            </p>
+            {isAndroid && androidBridge && (
+              <p className="mt-2 text-xs text-ink-600 dark:text-ink-300">
+                {t('data.version')}: <strong>{androidBridge.getVersionName()}</strong>
               </p>
-            </div>
+            )}
           </div>
+        </div>
+        {isAndroid ? (
           <div className="mt-4 flex flex-wrap gap-2">
-            <a
-              href={ANDROID_APK_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={buttonClasses('primary')}
-            >
-              <Download className="h-4 w-4" />
-              {t('data.descargar-apk')}
-            </a>
-            <a
-              href={ANDROID_RELEASE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={buttonClasses('outline')}
-            >
-              <ExternalLink className="h-4 w-4" />
-              {t('data.notas-y-versiones')}
-            </a>
+            <Button onClick={checkUpdate} loading={updateBusy} icon={<RefreshCw className="h-4 w-4" />}>
+              {t('data.buscar-actualizaciones')}
+            </Button>
           </div>
-          <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
-            {t('data.el-codigo-de-la-app-esta-en-el-repositorio-countfirstandroi')}
-          </p>
-        </Card>
-      )}
+        ) : (
+          <>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a href={ANDROID_APK_URL} target="_blank" rel="noreferrer" className={buttonClasses('primary')}>
+                <Download className="h-4 w-4" />
+                {t('data.descargar-apk')}
+              </a>
+              <a href={ANDROID_RELEASE_URL} target="_blank" rel="noreferrer" className={buttonClasses('outline')}>
+                <ExternalLink className="h-4 w-4" />
+                {t('data.notas-y-versiones')}
+              </a>
+            </div>
+            <p className="mt-3 text-[11px] text-ink-500 dark:text-ink-400">
+              {t('data.el-codigo-de-la-app-esta-en-el-repositorio-countfirstandroi')}
+            </p>
+          </>
+        )}
+      </Card>
 
       <Card className="border-rose-200 p-5 dark:border-rose-500/20">
         <div className="flex items-start gap-3">

@@ -879,5 +879,15 @@
   "txform.selecciona-una-fecha": "Sélectionnez une date.",
   "ui.cerrar-aviso": "Fermer l'avis",
   "ui.colorLabel": "Couleur {color}",
-  "ui.limpiar-busqueda": "Effacer la recherche"
+  "ui.limpiar-busqueda": "Effacer la recherche",
+  "data.tus-datos-se-guardan-en-el-almacenamiento-privado-de-la-ap": "Vos données sont dans le stockage privé de l’app. Exportez des sauvegardes JSON pour les conserver hors du téléphone.",
+  "data.version": "Version",
+  "data.buscar-actualizaciones": "Vérifier les mises à jour",
+  "data.busqueda-actualizaciones": "Vérification des mises à jour",
+  "data.comprobando-versiones": "Vérification des versions…",
+  "data.actualizaciones": "Mises à jour",
+  "data.no-se-pudo-comprobar-actualizaciones": "Impossible de vérifier les mises à jour.",
+  "data.actualizacion-disponible": "Mise à jour disponible",
+  "data.app-android": "Appli Android",
+  "data.ya-tienes-la-ultima-version": "Vous avez déjà la dernière version."
 }

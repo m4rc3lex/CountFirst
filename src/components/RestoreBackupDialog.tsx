@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileJson, KeyRound, ShieldAlert, Upload } from 'lucide-react';
+import { FileJson, KeyRound, ShieldAlert, Upload, Smartphone } from 'lucide-react';
 import type { AppData } from '../types';
 import { useAppStore } from '../store/useAppStore';
 import { decryptBackupJson, inspectBackupJson } from '../lib/backup';
 import { Button, Input, Modal } from './ui';
 import { toast } from '../store/useToast';
 import { t } from '../i18n';
+import { getAndroidBridge, isRunningInAndroidApp } from '../lib/appLinks';
 
 
 type Step = 'choose' | 'password' | 'confirm';
@@ -40,13 +41,12 @@ export function RestoreBackupDialog({
     setError(null);
   }, [open]);
 
-  const handleFile = async (file: File) => {
+  const loadText = (content: string, name: string) => {
     setError(null);
     setBusy(true);
     try {
-      const content = await file.text();
       const payload = inspectBackupJson(content);
-      setFileName(file.name);
+      setFileName(name);
       setText(content);
       if (payload.kind === 'plain') {
         setData(payload.data);
@@ -60,6 +60,27 @@ export function RestoreBackupDialog({
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleFile = async (file: File) => {
+    setError(null);
+    setBusy(true);
+    try {
+      const content = await file.text();
+      loadText(content, file.name);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('restore.no-se-pudo-leer-la-copia'));
+      setBusy(false);
+    }
+  };
+
+  const handleAndroidPick = () => {
+    setError(null);
+    (window as Window & { __cfAndroidBackupText?: (txt: string) => void }).__cfAndroidBackupText = (txt: string) => {
+      (window as Window & { __cfAndroidBackupText?: unknown }).__cfAndroidBackupText = undefined;
+      loadText(txt, t('data.copia-backup-json'));
+    };
+    getAndroidBridge()?.pickBackupFile();
   };
 
   const decrypt = async () => {
@@ -137,7 +158,7 @@ export function RestoreBackupDialog({
           </p>
           <button
             type="button"
-            onClick={() => fileRef.current?.click()}
+            onClick={() => (isRunningInAndroidApp() ? handleAndroidPick() : fileRef.current?.click())}
             disabled={busy}
             className="mt-4 flex w-full flex-col items-center gap-2 rounded-xl border border-dashed border-ink-300 p-6 text-ink-500 transition hover:border-brand-400 hover:text-brand-600 disabled:opacity-60 dark:border-white/15 dark:text-ink-400 dark:hover:border-brand-400 dark:hover:text-brand-300"
           >
