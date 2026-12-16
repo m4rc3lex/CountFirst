@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Flujo local de datos en CountFirst: movimientos, IndexedDB, cifrado opcional, copia JSON y acceso desde web o APK">
+  <defs>
+    <linearGradient id="flowBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F9FF"/>
+      <stop offset="1" stop-color="#E8ECFF"/>
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="nodeShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#312E81" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7C3AED"/>
+    </marker>
+    <clipPath id="card">
+      <rect x="1" y="1" width="1198" height="418" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect x="1" y="1" width="1198" height="418" rx="24" fill="url(#flowBg)"/>
+    <rect x="1" y="1" width="1198" height="418" rx="24" fill="none" stroke="#C7D2FE" stroke-width="2"/>
+    <circle cx="1160" cy="20" r="170" fill="#7C3AED" opacity="0.05"/>
+    <circle cx="40" cy="400" r="150" fill="#6366F1" opacity="0.05"/>
+
+    <g font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+      <text x="56" y="52" font-size="12" font-weight="800" letter-spacing="2.2" fill="#6366F1">CÓMO VIVEN TUS DATOS</text>
+      <text x="1144" y="52" text-anchor="end" font-size="12" font-weight="700" fill="#4338CA">SIN SERVIDOR · SIN CUENTA</text>
+    </g>
+
+    <g stroke="url(#flowLine)" stroke-width="2.5" stroke-dasharray="7 9" marker-end="url(#arrow)" opacity="0.7">
+      <path d="M190 178 H296">
+        <animate attributeName="stroke-dashoffset" values="0;-64" dur="1.6s" repeatCount="indefinite"/>
+      </path>
+      <path d="M415 178 H521">
+        <animate attributeName="stroke-dashoffset" values="0;-64" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M640 178 H746">
+        <animate attributeName="stroke-dashoffset" values="0;-64" dur="1.6s" begin="0.4s" repeatCount="indefinite"/>
+      </path>
+      <path d="M865 178 H971">
+        <animate attributeName="stroke-dashoffset" values="0;-64" dur="1.6s" begin="0.6s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <g fill="#7C3AED">
+      <circle r="5">
+        <animateMotion dur="2.8s" repeatCount="indefinite" path="M190 178 H296"/>
+      </circle>
+      <circle r="5">
+        <animateMotion dur="2.8s" begin="0.7s" repeatCount="indefinite" path="M415 178 H521"/>
+      </circle>
+      <circle r="5">
+        <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M640 178 H746"/>
+      </circle>
+      <circle r="5">
+        <animateMotion dur="2.8s" begin="2.1s" repeatCount="indefinite" path="M865 178 H971"/>
+      </circle>
+    </g>
+
+    <g font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+      <g transform="translate(130 178)">
+        <circle r="58" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" filter="url(#nodeShadow)"/>
+        <circle r="58" fill="none" stroke="#6366F1" stroke-width="1.5" opacity="0.28">
+          <animate attributeName="r" values="58;66;58" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.28;0;0.28" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <g stroke="#4338CA" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="-20" y="-26" width="40" height="52" rx="8"/>
+          <path d="M-11 -10 H11 M-11 0 H11 M-11 10 H4"/>
+        </g>
+        <text y="88" text-anchor="middle" font-size="19" font-weight="800" fill="#1E1B4B">Movimientos</text>
+        <text y="112" text-anchor="middle" font-size="13.5" fill="#6B73A8">Cuentas, metas, deudas</text>
+      </g>
+
+      <g transform="translate(355 178)">
+        <circle r="58" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" filter="url(#nodeShadow)"/>
+        <g stroke="#4338CA" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="0" cy="-17" rx="24" ry="9"/>
+          <path d="M-24 -17 V17 C-24 22 -13 26 0 26 S24 22 24 17 V-17"/>
+          <path d="M-24 0 C-24 5 -13 9 0 9 S24 5 24 0"/>
+        </g>
+        <text y="88" text-anchor="middle" font-size="19" font-weight="800" fill="#1E1B4B">IndexedDB</text>
+        <text y="112" text-anchor="middle" font-size="13.5" fill="#6B73A8">Almacenamiento privado</text>
+      </g>
+
+      <g transform="translate(580 178)">
+        <circle r="58" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" filter="url(#nodeShadow)"/>
+        <g stroke="#4338CA" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 -30 L24 -21 V0 C24 18 13 28 0 32 C-13 28 -24 18 -24 0 V-21 Z"/>
+          <rect x="-10" y="-3" width="20" height="16" rx="4"/>
+          <path d="M-6 -3 V-10 A6 6 0 0 1 6 -10 V-3"/>
+          <circle cx="0" cy="5" r="2" fill="#4338CA" stroke="none"/>
+        </g>
+        <text y="88" text-anchor="middle" font-size="19" font-weight="800" fill="#1E1B4B">Cifrado opcional</text>
+        <text y="112" text-anchor="middle" font-size="13.5" fill="#6B73A8">AES-256-GCM</text>
+      </g>
+
+      <g transform="translate(805 178)">
+        <circle r="58" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" filter="url(#nodeShadow)"/>
+        <g stroke="#4338CA" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-16 -28 H8 L22 -14 V28 H-16 Z"/>
+          <path d="M8 -28 V-14 H22"/>
+          <path d="M-8 6 H12 M-8 14 H6"/>
+        </g>
+        <text y="88" text-anchor="middle" font-size="19" font-weight="800" fill="#1E1B4B">Copia JSON</text>
+        <text y="112" text-anchor="middle" font-size="13.5" fill="#6B73A8">Manual o automática</text>
+      </g>
+
+      <g transform="translate(1030 178)">
+        <circle r="58" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2" filter="url(#nodeShadow)"/>
+        <g stroke="#4338CA" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="-25" y="-22" width="50" height="34" rx="6"/>
+          <path d="M-31 18 H31"/>
+          <path d="M-7 -22 V-27 H7 V-22"/>
+          <path d="M-13 -5 L-6 2 L8 -12" stroke="#10B981"/>
+        </g>
+        <text y="88" text-anchor="middle" font-size="19" font-weight="800" fill="#1E1B4B">Web y APK</text>
+        <text y="112" text-anchor="middle" font-size="13.5" fill="#6B73A8">Tú decides dónde</text>
+      </g>
+    </g>
+
+    <g transform="translate(600 356)" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+      <rect x="-205" y="-22" width="410" height="44" rx="22" fill="#FFFFFF" stroke="#C7D2FE"/>
+      <g transform="translate(-178 0)" stroke="#4338CA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-9 -8 H9 V8 H-9 Z"/>
+        <path d="M-5 -8 V-12 A5 5 0 0 1 5 -12 V-8"/>
+      </g>
+      <text x="-148" y="5" font-size="14" font-weight="700" fill="#312E81">Tus datos nunca se suben a ningún servidor</text>
+    </g>
+  </g>
+</svg>

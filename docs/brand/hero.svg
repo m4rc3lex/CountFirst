@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="CountFirst — tus finanzas, tu dispositivo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F9FF"/>
+      <stop offset="0.55" stop-color="#EEF2FF"/>
+      <stop offset="1" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#312E81" flood-opacity="0.14"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="1198" height="418" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect x="1" y="1" width="1198" height="418" rx="28" fill="url(#bg)"/>
+    <rect x="1" y="1" width="1198" height="418" rx="28" fill="none" stroke="#C7D2FE" stroke-width="2"/>
+
+    <circle cx="1120" cy="40" r="190" fill="#6366F1" opacity="0.06"/>
+    <circle cx="30" cy="400" r="170" fill="#7C3AED" opacity="0.05"/>
+    <circle cx="760" cy="390" r="110" fill="#34D399" opacity="0.05"/>
+
+    <path d="M0 350 C 220 300, 360 400, 560 350 S 900 300, 1200 350" fill="none" stroke="#6366F1" stroke-opacity="0.09" stroke-width="2"/>
+    <path d="M0 380 C 240 330, 390 430, 600 380 S 920 330, 1200 380" fill="none" stroke="#7C3AED" stroke-opacity="0.07" stroke-width="2"/>
+
+    <g transform="translate(80 100)">
+      <circle cx="110" cy="110" r="150" fill="url(#glow)">
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="110" cy="110" r="118" fill="none" stroke="#6366F1" stroke-width="2" opacity="0.35">
+        <animate attributeName="r" values="104;132;104" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.35;0.04;0.35" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="110" cy="110" r="132" fill="none" stroke="#7C3AED" stroke-width="2" opacity="0.22">
+        <animate attributeName="r" values="118;146;118" dur="4s" begin="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.22;0;0.22" dur="4s" begin="0.9s" repeatCount="indefinite"/>
+      </circle>
+
+      <g filter="url(#shadow)">
+        <rect x="10" y="10" width="200" height="200" rx="52" fill="url(#brand)"/>
+        <rect x="10" y="10" width="200" height="200" rx="52" fill="#FFFFFF" opacity="0.10"/>
+      </g>
+      <g fill="#FFFFFF">
+        <rect x="55" y="128" width="22" height="42" rx="8">
+          <animate attributeName="height" values="28;42;28" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="142;128;142" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="99" y="98" width="22" height="72" rx="8">
+          <animate attributeName="height" values="56;72;56" dur="3s" begin="0.25s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="114;98;114" dur="3s" begin="0.25s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="143" y="72" width="22" height="98" rx="8">
+          <animate attributeName="height" values="82;98;82" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="88;72;88" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+      <circle cx="158" cy="58" r="13" fill="#34D399">
+        <animate attributeName="r" values="11;15;11" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M152 58 L157 63 L166 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+      <text x="345" y="135" font-size="58" font-weight="800" letter-spacing="-2" fill="#1E1B4B">CountFirst</text>
+      <text x="348" y="176" font-size="23" font-weight="500" fill="#4338CA">Tus finanzas. Tu dispositivo.</text>
+
+      <g transform="translate(348 205)">
+        <rect x="0" y="0" width="105" height="34" rx="17" fill="#FFFFFF" stroke="#C7D2FE"/>
+        <circle cx="16" cy="17" r="5" fill="#10B981"/>
+        <text x="27" y="22" font-size="12.5" font-weight="700" fill="#312E81">100 % local</text>
+
+        <rect x="115" y="0" width="92" height="34" rx="17" fill="#FFFFFF" stroke="#C7D2FE"/>
+        <circle cx="131" cy="17" r="5" fill="#6366F1"/>
+        <text x="142" y="22" font-size="12.5" font-weight="700" fill="#312E81">Sin cuentas</text>
+
+        <rect x="217" y="0" width="128" height="34" rx="17" fill="#FFFFFF" stroke="#C7D2FE"/>
+        <circle cx="233" cy="17" r="5" fill="#7C3AED"/>
+        <text x="244" y="22" font-size="12.5" font-weight="700" fill="#312E81">Cifrado</text>
+      </g>
+
+      <text x="348" y="285" font-size="16" font-weight="600" fill="#6B73A8">Web · PWA · Android</text>
+      <text x="348" y="312" font-size="16" font-weight="600" fill="#6B73A8">Cuentas · movimientos · presupuestos · metas</text>
+    </g>
+
+    <g transform="translate(720 52)" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+      <rect x="0" y="0" width="420" height="316" rx="26" fill="#FFFFFF" stroke="#C7D2FE" filter="url(#shadow)"/>
+      <rect x="0" y="0" width="420" height="62" rx="26" fill="#EEF2FF"/>
+      <rect x="0" y="36" width="420" height="26" fill="#EEF2FF"/>
+      <circle cx="28" cy="31" r="6" fill="#6366F1"/>
+      <circle cx="48" cy="31" r="6" fill="#A5B4FC"/>
+      <circle cx="68" cy="31" r="6" fill="#C7D2FE"/>
+      <text x="392" y="37" text-anchor="end" font-size="13" font-weight="700" fill="#4338CA">Resumen</text>
+
+      <text x="28" y="96" font-size="14" font-weight="600" fill="#8D96C4">PATRIMONIO TOTAL</text>
+      <text x="28" y="136" font-size="34" font-weight="800" fill="#1E1B4B">12.480,50 €</text>
+      <rect x="300" y="108" width="92" height="30" rx="15" fill="#ECFDF5"/>
+      <text x="346" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">+ 2,4 %</text>
+
+      <g transform="translate(28 170)">
+        <line x1="0" y1="78" x2="364" y2="78" stroke="#E0E7FF" stroke-width="2"/>
+        <g fill="url(#brand)">
+          <rect x="12" y="42" width="42" height="36" rx="8">
+            <animate attributeName="height" values="22;36;22" dur="3.2s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="56;42;56" dur="3.2s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="78" y="24" width="42" height="54" rx="8" opacity="0.86">
+            <animate attributeName="height" values="38;54;38" dur="3.2s" begin="0.2s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="40;24;40" dur="3.2s" begin="0.2s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="144" y="48" width="42" height="30" rx="8" opacity="0.72">
+            <animate attributeName="height" values="18;30;18" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="60;48;60" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="210" y="8" width="42" height="70" rx="8" opacity="0.9">
+            <animate attributeName="height" values="52;70;52" dur="3.2s" begin="0.6s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="26;8;26" dur="3.2s" begin="0.6s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="276" y="32" width="42" height="46" rx="8" opacity="0.78">
+            <animate attributeName="height" values="30;46;30" dur="3.2s" begin="0.8s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="48;32;48" dur="3.2s" begin="0.8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <path d="M12 58 C 70 30, 110 66, 165 40 S 270 52, 318 14" fill="none" stroke="url(#mint)" stroke-width="3" stroke-linecap="round" stroke-dasharray="420">
+          <animate attributeName="stroke-dashoffset" values="420;0;420" dur="5s" repeatCount="indefinite"/>
+        </path>
+      </g>
+
+      <g transform="translate(28 270)">
+        <rect x="0" y="0" width="364" height="30" rx="15" fill="#F8F9FF" stroke="#E0E7FF"/>
+        <circle cx="18" cy="15" r="5" fill="#10B981"/>
+        <text x="31" y="20" font-size="13" font-weight="700" fill="#4338CA">Nada sale de tu dispositivo</text>
+        <circle cx="346" cy="15" r="5" fill="#10B981">
+          <animate attributeName="opacity" values="0.35;1;0.35" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </g>
+  </g>
+</svg>
